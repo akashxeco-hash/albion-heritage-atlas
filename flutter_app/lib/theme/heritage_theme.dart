@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Midnight White — Prestige Gallery Design System.
+/// White — Prestige Gallery Design System.
 /// Default: Gallery White (#FFFFFF) with Midnight Ink & Burnished Gold.
 /// Night:   Midnight Obsidian (#0A0C11) with Ivory Ink & Champagne Gold.
 class HeritageTheme {

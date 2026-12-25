@@ -1,0 +1,56 @@
+{
+  "edu_oxford.jpg": {
+    "file": "assets/images/education/edu_oxford.jpg",
+    "title": "Oriel College, Oxford, with St Mary's Church in the distance",
+    "artist": "Turner, William of Oxford",
+    "date": "",
+    "source": "Victoria & Albert Museum, London",
+    "system_number": "O1028285",
+    "bytes": 207548
+  },
+  "edu_library.jpg": {
+    "file": "assets/images/education/edu_library.jpg",
+    "title": "Interior of Library of Chesterfield House",
+    "artist": "Norman, Philip",
+    "date": "19th century",
+    "source": "Victoria & Albert Museum, London",
+    "system_number": "O915519",
+    "bytes": 117953
+  },
+  "edu_scholar.jpg": {
+    "file": "assets/images/education/edu_scholar.jpg",
+    "title": "Francis Williams, the Scholar of Jamaica",
+    "artist": "Unknown",
+    "date": "ca. 1760",
+    "source": "Victoria & Albert Museum, London",
+    "system_number": "O56347",
+    "bytes": 160117
+  },
+  "edu_italy_academy.jpg": {
+    "file": "assets/images/education/edu_italy_academy.jpg",
+    "title": "Imaginary Monument to William Cavendish, First Duke of Devonshire (1640-1707)",
+    "artist": "Ricci, Sebastiano",
+    "date": "18th century",
+    "source": "Victoria & Albert Museum, London",
+    "system_number": "O131998",
+    "bytes": 154908
+  },
+  "edu_astronomy.jpg": {
+    "file": "assets/images/education/edu_astronomy.jpg",
+    "title": "Untitled",
+    "artist": "Masson, Denis",
+    "date": "1746",
+    "source": "Victoria & Albert Museum, London",
+    "system_number": "O377098",
+    "bytes": 114221
+  },
+  "edu_tutorial.jpg": {
+    "file": "assets/images/education/edu_tutorial.jpg",
+    "title": "ECOLES MUNICIPALES Etudes de Dessins d\u2019apres l\u2019Antique et les Grands Ma\u00eetres",
+    "artist": "Bilordeaux, Adolphe",
+    "date": "1864",
+    "source": "Victoria & Albert Museum, London",
+    "system_number": "O1326519",
+    "bytes": 134348
+  }
+}

@@ -4,6 +4,7 @@ import '../data/heritage_repository.dart';
 import '../models/heritage_item.dart';
 import '../theme/heritage_theme.dart';
 import 'collection_screen.dart';
+import 'education_screen.dart';
 import 'focus_mode_screen.dart';
 import 'learn_screen.dart';
 import 'quiz_screen.dart';
@@ -43,6 +44,18 @@ class LibraryHubScreen extends StatelessWidget {
         .length;
 
     final cards = [
+      (
+        'History of Education',
+        'Oxford lecture · Italy age-14 fork · Classical track finder',
+        'assets/images/education/edu_oxford.jpg',
+        Icons.school_outlined,
+        () => _push(
+              context,
+              'History of Education',
+              const EducationScreen(),
+              immersive: true,
+            ),
+      ),
       (
         'Study Paths',
         '6 curated journeys over dramatic photography',

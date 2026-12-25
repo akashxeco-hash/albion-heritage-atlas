@@ -57,7 +57,7 @@ jobs:
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos
 
-      - name: Build White v3.0.1 Universal & ARM64 APKs
+      - name: Build White v3.1.0 Universal & ARM64 APKs
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -67,10 +67,10 @@ jobs:
           mkdir -p ../dist
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
           flutter build apk --release --dart-define="CARTO_API_KEY=$CARTO_API_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v3.0.1.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v3.1.0.apk
           flutter build apk --release --target-platform android-arm64 --dart-define="CARTO_API_KEY=$CARTO_API_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v3.0.1-arm64.apk
-          for PAIR in "white-v3.0.1" "white-v3.0.1-arm64"; do
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v3.1.0-arm64.apk
+          for PAIR in "white-v3.1.0" "white-v3.1.0-arm64"; do
             cp "../dist/${PAIR}.apk" "../dist/${PAIR}-src.apk"
             "$ANDROID_HOME/build-tools/$BT/zipalign" -f -P 16 4 "../dist/${PAIR}-src.apk" "../dist/${PAIR}-aligned.apk"
             "$ANDROID_HOME/build-tools/$BT/apksigner" sign \
@@ -92,7 +92,7 @@ jobs:
       - name: Verify APK signatures (v1 + v2 + v3) and 16KB alignment
         run: |
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
-          for APK in ../dist/white-v3.0.1.apk ../dist/white-v3.0.1-arm64.apk; do
+          for APK in ../dist/white-v3.1.0.apk ../dist/white-v3.1.0-arm64.apk; do
             echo "=== Verifying $APK ==="
             "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 4 "$APK"
             OUT=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --min-sdk-version 21 --verbose --print-certs "$APK")
@@ -107,29 +107,29 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: white-v3.0.1-apks
+          name: white-v3.1.0-apks
           path: dist/*.apk
 
-      - name: Publish GitHub Release v3.0.1
+      - name: Publish GitHub Release v3.1.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.0.1
-          name: White v3.0.1 (Android APK)
+          tag_name: v3.1.0
+          name: White v3.1.0 (Android APK)
           make_latest: "true"
+          fail_on_unmatched_files: true
           body: |
             Download the APK for your Android phone below:
-            - **Recommended for modern Android phones (`ARM64`, smaller & faster):** `white-v3.0.1-arm64.apk`
-            - **Universal APK (all Android devices):** `white-v3.0.1.apk`
+            - **Recommended for modern Android phones (`ARM64`, smaller & faster):** `white-v3.1.0-arm64.apk`
+            - **Universal APK (all Android devices):** `white-v3.1.0.apk`
 
-            ### What's New in White v3.0.1
-            - **New Name & Prestige Palette:** Renamed to **White** — defaults to **Gallery White** (`#FFFFFF` + Midnight Ink + Burnished Gold) with one-tap toggle to **Midnight Mode** (`#0A0C11` + Champagne Gold).
-            - **CARTO Basemaps API Connected:** Live watermark-free *Positron White*, *Voyager Classic*, and *Midnight Atlas* map tiles using your API key (injected securely at build time via GitHub Actions secret), plus *OpenTopoMap Relief*, *Offline Natural Earth 10m UK GeoJSON*, and **94 real GPS pins**.
-            - **20 Unique Real Museum Paintings:** Downloaded from the **Victoria & Albert Museum, London** — every single one of the **16 Victorian Morals** now has its **own distinct painting** (zero duplicate images!).
-            - **Dedicated Fine Art Gallery & Pinch-to-Zoom Viewer:** Interactive `InteractiveViewer` (`5×` zoom) with Hero shared-element transitions and museum provenance placards.
-            - **Modern Motion & Polish:** Animated prestige launch splash, auto-breathing parallax Hero Carousel, staggered entrance animations, animated virtue progress ring, haptic feedback, and clean 5-tab bar (`Home · Gallery · Morals · Atlas · Library`).
-            - **Verified Release Signing:** `v1 + v2 + v3` APK signatures with `targetSdkVersion = 35` and 16 KB alignment.
+            ### What's New in White v3.1.0
+            - **50-Painting British Canon (7 Curated Wings):** Gainsborough, Constable, Turner, Stubbs, Reynolds, Hogarth, Landseer, Millais, Waterhouse, Holman Hunt, Burne-Jones, Leighton, Whistler, Alma-Tadema, Rossetti, Sargent & more — with special spotlight on **Victorian & Pre-Raphaelite** masterpieces (*The Monarch of the Glen* curated once; in-copyright 20th-century masters displayed as Museum Catalogue Plates with official museum links).
+            - **Sacred, Celestial & Mythological Art Gallery (9 Wings + 10 World Museums):** Angels & Archangels (*Song of the Angels*, *Sistine Madonna*, *Fra Angelico*, *Guido Reni*), God & Divine Majesty, Christ & Holy Family, Heaven & Paradise (*John Martin*, *Doré*, *Rossetti*), Fallen Angels & Lucifer (*Blake*, *Cabanel*, *Bruegel*), Hell & Judgement, Biblical Saints, Classical Mythology (*Botticelli*, *Bernini*, *Leighton*, *Waterhouse*), and Victorian Spiritual Art — plus direct links to the National Gallery, Tate, V&A, Louvre, Vatican Museums, Prado, Uffizi, Met, NGA, and Royal Collection Trust.
+            - **History of Education & Oxford Lecture (`uol4V1Wa8B0`):** Features Kellogg College Emeritus Fellow **Chris Day's** lecture *History of Oxford University (or "If I were you I wouldn't start from here")* with official YouTube & Oxford Podcasts links, 900-year timeline (Bologna 1088 → Oxford 1096 → Halley/Newton → Jowett Tutorial System), **Italy's age-14 track choice** (`Liceo Classico`, `Scientifico`, `Linguistico`, `Artistico`, `Scienze Umane`, `Tecnico`, `Professionale` & 4+2 route), **Italy vs. Britain vs. Medieval** comparison, and interactive **Find Your Classical Track** explorer.
+            - **App Name `White` + Gallery White Default + Live CARTO UK Atlas + 16 Unique Victorian Moral Paintings.**
+            - **Verified Release Signing:** `v1 + v2 + v3` APK signatures, `targetSdkVersion = 35`, 16 KB alignment, and `fail_on_unmatched_files: true` so release assets are guaranteed attached.
           files: |
-            dist/midnight-white-v3.0.0.apk
-            dist/midnight-white-v3.0.0-arm64.apk
+            dist/white-v3.1.0.apk
+            dist/white-v3.1.0-arm64.apk
           draft: false
           prerelease: false

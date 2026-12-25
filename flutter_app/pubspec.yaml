@@ -1,7 +1,7 @@
 name: albion_heritage_atlas
-description: "White — British Heritage, Fine Art & Victorian Morals for iOS and Android."
+description: "White — British Heritage, Fine Art, Sacred Masters, Victorian Morals & History of Education."
 publish_to: "none"
-version: 3.0.1+6
+version: 3.1.0+7
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -25,6 +25,9 @@ flutter:
     - assets/data/heritage_catalog.json
     - assets/data/uk_subunits.geojson
     - assets/data/paintings_meta.json
+    - assets/data/education_history.json
+    - assets/data/canon_paintings.json
+    - assets/data/sacred_art.json
     - assets/images/app_logo.png
     - assets/images/hero_heritage_painting.jpg
     - assets/images/hero_cathedral.jpg
@@ -36,3 +39,6 @@ flutter:
     - assets/images/site_iona.jpg
     - assets/images/victorian_morals.jpg
     - assets/images/paintings/
+    - assets/images/education/
+    - assets/images/canon/
+    - assets/images/sacred/

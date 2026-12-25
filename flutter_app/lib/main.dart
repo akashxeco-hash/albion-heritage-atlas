@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'data/heritage_repository.dart';
 import 'models/heritage_item.dart';
 import 'screens/detail_screen.dart';
+import 'screens/education_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/gallery_screen.dart';
 import 'screens/library_hub_screen.dart';
@@ -12,17 +13,17 @@ import 'theme/heritage_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MidnightWhiteApp());
+  runApp(const WhiteApp());
 }
 
-class MidnightWhiteApp extends StatefulWidget {
-  const MidnightWhiteApp({super.key});
+class WhiteApp extends StatefulWidget {
+  const WhiteApp({super.key});
 
   @override
-  State<MidnightWhiteApp> createState() => _MidnightWhiteAppState();
+  State<WhiteApp> createState() => _WhiteAppState();
 }
 
-class _MidnightWhiteAppState extends State<MidnightWhiteApp> {
+class _WhiteAppState extends State<WhiteApp> {
   // Gallery White default — seamless toggle to Midnight Mode
   ThemeMode _themeMode = ThemeMode.light;
 
@@ -150,6 +151,11 @@ class _HomeShellState extends State<HomeShell> {
                   onOpenGallery: () => setState(() => _tab = 1),
                   onOpenMorals: () => setState(() => _tab = 2),
                   onOpenMap: () => setState(() => _tab = 3),
+                  onOpenEducation: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const EducationScreen(),
+                    ),
+                  ),
                 ),
                 const GalleryScreen(),
                 MoralsScreen(

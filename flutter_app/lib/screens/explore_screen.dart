@@ -5,7 +5,7 @@ import '../data/heritage_repository.dart';
 import '../models/heritage_item.dart';
 import '../theme/heritage_theme.dart';
 
-/// Midnight White — Home Showcase.
+/// White — Home Showcase.
 /// Gallery-grade minimalism inspired by classic museums and prestige editorial apps:
 /// auto-breathing parallax Hero Carousel, crisp category pills, real oil paintings,
 /// and smooth staggered visual shelves.
@@ -16,6 +16,7 @@ class ExploreScreen extends StatefulWidget {
   final VoidCallback onOpenGallery;
   final VoidCallback onOpenMorals;
   final VoidCallback onOpenMap;
+  final VoidCallback onOpenEducation;
 
   const ExploreScreen({
     super.key,
@@ -25,6 +26,7 @@ class ExploreScreen extends StatefulWidget {
     required this.onOpenGallery,
     required this.onOpenMorals,
     required this.onOpenMap,
+    required this.onOpenEducation,
   });
 
   @override
@@ -42,12 +44,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   final List<Map<String, String>> _heroes = const [
     {
-      'kicker': 'WHITE · BRITISH HERITAGE',
-      'title': 'Timeless Faith,\nArt & Tradition',
-      'sub': '122 curated works · 20 museum paintings · Live CARTO UK Atlas',
+      'kicker': 'WHITE · PERMANENT COLLECTION',
+      'title': 'British Canon,\nAngels & Sacred Art',
+      'sub': '150+ paintings across Pre-Raphaelite, Celestial & V&A wings',
       'image': 'assets/images/hero_heritage_painting.jpg',
       'action': 'gallery',
       'cta': 'Enter Gallery',
+    },
+    {
+      'kicker': 'OXFORD · BOLOGNA · ITALY',
+      'title': 'History of\nEducation',
+      'sub': 'Chris Day’s Oxford lecture & Italy’s age-14 track explorer',
+      'image': 'assets/images/education/edu_oxford.jpg',
+      'action': 'education',
+      'cta': 'Open Lecture & Guide',
     },
     {
       'kicker': 'SACRED ARCHITECTURE',
@@ -64,14 +74,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       'image': 'assets/images/paintings/m01_faith.jpg',
       'action': 'morals',
       'cta': 'Explore Virtues',
-    },
-    {
-      'kicker': 'VICTORIA & ALBERT COLLECTION',
-      'title': 'British Oil\nMasterpieces',
-      'sub': 'Constable, Gainsborough, Fantin-Latour & Canaletto in zoom',
-      'image': 'assets/images/paintings/art_constable.jpg',
-      'action': 'gallery',
-      'cta': 'View Paintings',
     },
   ];
 
@@ -214,6 +216,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                   if (act == 'gallery') widget.onOpenGallery();
                                   if (act == 'morals') widget.onOpenMorals();
                                   if (act == 'map') widget.onOpenMap();
+                                  if (act == 'education') {
+                                    widget.onOpenEducation();
+                                  }
                                 },
                                 icon: const Icon(Icons.arrow_forward_rounded,
                                     size: 16),
@@ -392,6 +397,150 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     );
                   }).toList(),
                 ),
+              ),
+            ),
+          ),
+
+          // Featured Prestigious Modules Strip: History of Education & Sacred/Canon Gallery
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 2),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        widget.onOpenEducation();
+                      },
+                      child: Container(
+                        height: 112,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(
+                                'assets/images/education/edu_oxford.jpg',
+                                fit: BoxFit.cover),
+                            Container(
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Color(0x440A0C11),
+                                    Color(0xE00A0C11)
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const Positioned(
+                              left: 12,
+                              right: 10,
+                              bottom: 11,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'OXFORD & ITALY',
+                                    style: TextStyle(
+                                      color: HeritageTheme.goldBright,
+                                      fontSize: 8.5,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.4,
+                                    ),
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    'History of Education',
+                                    style: TextStyle(
+                                      fontFamily: 'Georgia',
+                                      color: Colors.white,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.15,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        widget.onOpenGallery();
+                      },
+                      child: Container(
+                        height: 112,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(
+                                'assets/images/hero_heritage_painting.jpg',
+                                fit: BoxFit.cover),
+                            Container(
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Color(0x440A0C11),
+                                    Color(0xE00A0C11)
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const Positioned(
+                              left: 12,
+                              right: 10,
+                              bottom: 11,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'CANON · ANGELS · MYTH',
+                                    style: TextStyle(
+                                      color: HeritageTheme.goldBright,
+                                      fontSize: 8.5,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.4,
+                                    ),
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    'Fine Art Gallery',
+                                    style: TextStyle(
+                                      fontFamily: 'Georgia',
+                                      color: Colors.white,
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.w700,
+                                      height: 1.15,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

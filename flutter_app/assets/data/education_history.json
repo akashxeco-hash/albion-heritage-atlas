@@ -1,0 +1,279 @@
+{
+  "lecture": {
+    "title": "History of Oxford University",
+    "subtitle": "or \"If I were you I wouldn't start from here\"",
+    "speaker": "Christopher John \"Chris\" Day, MA, FSA (1946–2021)",
+    "affiliation": "Emeritus Fellow, Kellogg College · University of Oxford",
+    "recorded": "December 2018",
+    "duration": "1:04:37",
+    "youtubeUrl": "https://youtu.be/uol4V1Wa8B0?si=GPDAAwel1GqPD1Qs",
+    "oxfordPodcastUrl": "https://podcasts.ox.ac.uk/history-university-or-if-i-were-you-i-wouldnt-start-here",
+    "heroImage": "assets/images/education/edu_oxford.jpg",
+    "heroCaption": "Oriel College, Oxford, with St Mary's Church in the distance — William Turner of Oxford (Victoria & Albert Museum, London)",
+    "thesis": "No-one in their right mind would create, from scratch, a university on the seemingly unworkable Oxford model. Yet Oxford's achievements are undeniable and it remains one of our pre-eminent universities. The explanation of this paradox lies in its 800-year history.",
+    "highlights": [
+      {
+        "title": "No Founder, No Founding Charter",
+        "detail": "Unlike universities decreed by popes or emperors, Oxford grew organically by custom from c. 1096 and was confirmed by royal and papal statutes only decades later."
+      },
+      {
+        "title": "Edmond Halley & Newton's Principia",
+        "detail": "Chris Day recalls Oxford polymath Edmond Halley, who overcame Isaac Newton's reluctance to publish Principia Mathematica—when Newton cited cost as his final excuse, Halley paid for the printing out of his own pocket."
+      },
+      {
+        "title": "Paradox of Architecture & Scholarship",
+        "detail": "Behind Oxford's grand quadrangles and dreaming spires lies a centuries-long story of town-versus-gown friction, competing halls, eccentric statutes, and remarkable individual minds."
+      },
+      {
+        "title": "A Three-Dimensional Classroom",
+        "detail": "In his own words on teaching: \"No matter how many books you read at home, that interaction with the tutor and with other people in the class makes it a three-dimensional learning environment.\""
+      }
+    ],
+    "sourceNote": "Summary compiled from the official Kellogg College YouTube lecture description, University of Oxford Podcasts archive, and Oxfordshire Record Society tribute to Chris Day. Automated YouTube caption download is blocked on remote cloud servers; tap 'Watch Full Lecture' to view directly on YouTube."
+  },
+  "oxfordTimeline": [
+    {
+      "year": "1088",
+      "era": "European Cradle",
+      "title": "University of Bologna",
+      "detail": "Europe's oldest university emerges in northern Italy as a student-led guild (universitas) dedicated to Roman and canon law—setting the institutional spark for Paris and Oxford.",
+      "image": "assets/images/education/edu_italy_academy.jpg"
+    },
+    {
+      "year": "1096",
+      "era": "Origins",
+      "title": "First Teaching at Oxford",
+      "detail": "Earliest recorded evidence of scholarly teaching in the market town of Oxford, about 50 miles north-west of London along the upper Thames (the Isis).",
+      "image": "assets/images/education/edu_oxford.jpg"
+    },
+    {
+      "year": "1167",
+      "era": "Expansion",
+      "title": "Henry II Bans Study in Paris",
+      "detail": "English scholars recalled from the University of Paris settle in Oxford, transforming modest schools into a major centre of learning.",
+      "image": "assets/images/education/edu_oxford.jpg"
+    },
+    {
+      "year": "1249–1264",
+      "era": "Collegiate Birth",
+      "title": "The First Endowed Colleges",
+      "detail": "University College (1249), Balliol (c. 1263), and Merton (1264) establish self-governing residential houses built around chapel, hall, library, and quadrangle.",
+      "image": "assets/images/education/edu_library.jpg"
+    },
+    {
+      "year": "1355",
+      "era": "Town & Gown",
+      "title": "St Scholastica's Day Riot",
+      "detail": "A tavern quarrel erupts into bloody conflict between townspeople and scholars, leading Edward III to grant the university sweeping legal authority over Oxford city for five centuries.",
+      "image": "assets/images/education/edu_oxford.jpg"
+    },
+    {
+      "year": "1687",
+      "era": "Enlightenment",
+      "title": "Halley Finances Principia",
+      "detail": "Oxford astronomer Edmond Halley personally funds Isaac Newton's Principia Mathematica—a turning point in physics, astronomy, and mathematical philosophy.",
+      "image": "assets/images/education/edu_astronomy.jpg"
+    },
+    {
+      "year": "1882",
+      "era": "Modern Craft",
+      "title": "Jowett & The Tutorial System",
+      "detail": "Balliol Master Benjamin Jowett becomes Vice-Chancellor and establishes weekly one-on-one Socratic dialogue as Oxford's defining pedagogical hallmark.",
+      "image": "assets/images/education/edu_tutorial.jpg"
+    },
+    {
+      "year": "1920",
+      "era": "Full Fellowship",
+      "title": "Women Admitted to Degrees",
+      "detail": "Following the founding of Lady Margaret Hall (1878) and Somerville (1879), Oxford formally grants women full university membership and degrees.",
+      "image": "assets/images/education/edu_scholar.jpg"
+    }
+  ],
+  "classicalArts": [
+    {
+      "group": "THE TRIVIUM · THREE ROADS OF WORD",
+      "items": [
+        {"name": "Grammar", "latin": "Grammatica", "role": "Structure of language, literature & precise expression."},
+        {"name": "Logic", "latin": "Dialectica", "role": "Valid reasoning, disputation & discerning truth from fallacy."},
+        {"name": "Rhetoric", "latin": "Rhetorica", "role": "Persuasive eloquence in civic, legal & pastoral life."}
+      ]
+    },
+    {
+      "group": "THE QUADRIVIUM · FOUR ROADS OF NUMBER",
+      "items": [
+        {"name": "Arithmetic", "latin": "Arithmetica", "role": "Pure number theory and harmonious proportion."},
+        {"name": "Geometry", "latin": "Geometria", "role": "Space, architecture & Euclidean proof."},
+        {"name": "Music", "latin": "Musica", "role": "Acoustic ratio, sacred plainsong & polyphony."},
+        {"name": "Astronomy", "latin": "Astronomia", "role": "Motion of the heavens, calendar & navigation."}
+      ]
+    }
+  ],
+  "italySystem": {
+    "headline": "How Students in Italy Decide Their Path at Age 14",
+    "overview": "After five years of Scuola Primaria (ages 6–11) and three years of Scuola Media (11–14), every Italian pupil sits the Esame di Terza Media—and then makes the decisive fork into a five-year Scuola Secondaria di Secondo Grado (ages 14–19), culminating in the national Esame di Maturità.",
+    "historyMilestones": [
+      {"year": "1859", "label": "Casati Law", "note": "Laid the unified framework separating classical university-bound licei from technical schools."},
+      {"year": "1923", "label": "Gentile Reform", "note": "Elevated the Liceo Classico (Latin & Greek) as the pinnacle of civic and scholarly formation; created Liceo Scientifico."},
+      {"year": "1969", "label": "Open University Access", "note": "Opened every Italian university faculty to graduates holding any five-year Maturità diploma—not only Liceo Classico."},
+      {"year": "2026–27", "label": "4+2 Pathway & Made in Italy", "note": "Introduces the regular 4-year technical/vocational route linking into 2-year ITS academies alongside the new Liceo del Made in Italy."}
+    ],
+    "tracks": [
+      {
+        "id": "classico",
+        "family": "Liceo (Academic)",
+        "name": "Liceo Classico",
+        "focus": "Latin, Ancient Greek, Philosophy, Literature & History",
+        "outcome": "Traditional preparation for law, medicine, letters, diplomacy & academia.",
+        "weeklyVibe": "Deep textual translation & Socratic synthesis"
+      },
+      {
+        "id": "scientifico",
+        "family": "Liceo (Academic)",
+        "name": "Liceo Scientifico",
+        "focus": "Mathematics, Physics, Natural Sciences, Latin & Philosophy",
+        "outcome": "Ideal springboard for engineering, medicine, physics & economics.",
+        "weeklyVibe": "Proofs, laboratory inquiry & humanistic breadth"
+      },
+      {
+        "id": "linguistico",
+        "family": "Liceo (Academic)",
+        "name": "Liceo Linguistico",
+        "focus": "Three Modern Foreign Languages, Literature & Culture",
+        "outcome": "Strong path to international relations, translation & European business.",
+        "weeklyVibe": "Fluency, comparative literature & global exchange"
+      },
+      {
+        "id": "artistico",
+        "family": "Liceo (Academic)",
+        "name": "Liceo Artistico & Musicale",
+        "focus": "Architecture, Fine Art, Design, Restoration or Conservatory Music",
+        "outcome": "Leads to fine-art academies, architecture & heritage conservation.",
+        "weeklyVibe": "Studio craft grounded in Italian art history"
+      },
+      {
+        "id": "umano",
+        "family": "Liceo (Academic)",
+        "name": "Liceo delle Scienze Umane",
+        "focus": "Pedagogy, Psychology, Sociology, Law & Anthropology",
+        "outcome": "Prepares future educators, historians & social researchers.",
+        "weeklyVibe": "Understanding human thought, society & learning"
+      },
+      {
+        "id": "tecnico",
+        "family": "Istituto Tecnico",
+        "name": "Istituto Tecnico (Economic & Technological)",
+        "focus": "Computing, Mechanics, Electronics, Agraria, Finance & Tourism",
+        "outcome": "Balances strong theory with applied engineering labs; opens work or university.",
+        "weeklyVibe": "Real-world systems, code, drafting & industry projects"
+      },
+      {
+        "id": "professionale",
+        "family": "Istituto Professionale",
+        "name": "Istituto Professionale & IeFP",
+        "focus": "Hospitality, Culinary Craft, Mechanics, Healthcare & Artisanship",
+        "outcome": "Hands-on vocational mastery; 3–4 yr regional IeFP or 5 yr Maturità.",
+        "weeklyVibe": "Apprenticeship, workshop fluency & immediate craft"
+      }
+    ],
+    "howFamiliesDecide": [
+      "School Orientation Guidance (Consiglio Orientativo): Teachers in Terza Media offer a formal written recommendation balancing aptitude and work ethic.",
+      "Open Days Across Local Schools (November–January): Families visit multiple licei and istituti to sample Latin, physics, or workshop labs before enrolling online.",
+      "Not a Permanent Cage: Since the 1969 reform, any five-year Maturità unlocks Italian university entry—and students can switch tracks with bridging exams (esami integrativi)."
+    ]
+  },
+  "comparison": [
+    {
+      "dimension": "Major Decision Age",
+      "italy": "Age 14 (entering Liceo, Tecnico, or Professionale for 5 years)",
+      "uk": "Age 16 (GCSEs → A-Levels, T-Levels, Apprenticeships, or Scottish Highers)",
+      "medieval": "Age 14–16 (entering Faculty of Arts before Law, Medicine, or Theology)"
+    },
+    {
+      "dimension": "Curriculum Breadth",
+      "italy": "Broad: 9–12 mandatory subjects right up to the Maturità at 19",
+      "uk": "Deep: usually 3–4 specialised A-Levels focused on degree preparation",
+      "medieval": "Universal: Trivium & Quadrivium shared across all of Latin Christendom"
+    },
+    {
+      "dimension": "Signature Exam",
+      "italy": "Esame di Maturità (two written exams + oral defence across disciplines)",
+      "uk": "GCSEs (16) & A-Levels (18) / Scottish Highers — essay & problem papers",
+      "medieval": "Public Latin disputation & oral defence before masters"
+    },
+    {
+      "dimension": "Teaching Hallmark",
+      "italy": "Oral interrogazione at the desk + rigorous theoretical classwork",
+      "uk": "Oxbridge Tutorial / Supervision: 1–2 students debating with a Fellow",
+      "medieval": "Lectio (commentary on master text) & Disputatio (live argument)"
+    }
+  ],
+  "ukMilestones": [
+    {"year": "1696", "label": "Scotland's Parish Schools Act", "note": "Established a school in every Scottish parish—achieving near-universal literacy 200 years before England."},
+    {"year": "1811", "label": "Church National Schools", "note": "The Anglican National Society built thousands of parish schools across England and Wales prior to state involvement."},
+    {"year": "1870", "label": "Forster Education Act", "note": "Created the first state-funded elementary schools in England and Wales."},
+    {"year": "1944", "label": "The Butler Act", "note": "Made secondary schooling free for all, introducing the tripartite system (Grammar, Secondary Modern, Technical) and raising leaving age."},
+    {"year": "1951", "label": "O-Levels & A-Levels", "note": "Introduced rigorous national subject examinations preparing scholars for university admission."},
+    {"year": "1988", "label": "GCSEs & National Curriculum", "note": "Merged O-Levels and CSEs into GCSEs while Scotland preserved its own proud independent qualification system."}
+  ],
+  "trackQuiz": [
+    {
+      "question": "Which morning study session would excite you most?",
+      "options": [
+        {"label": "Translating Virgil, debating philosophy & history", "points": {"classico": 3, "scientifico": 1, "linguistico": 1, "tecnico": 0, "professionale": 0}},
+        {"label": "Solving mathematical proofs & running physics labs", "points": {"classico": 0, "scientifico": 3, "linguistico": 0, "tecnico": 2, "professionale": 0}},
+        {"label": "Speaking three living languages & reading foreign novels", "points": {"classico": 1, "scientifico": 0, "linguistico": 3, "tecnico": 0, "professionale": 0}},
+        {"label": "Building real software, engines, or architectural models", "points": {"classico": 0, "scientifico": 1, "linguistico": 0, "tecnico": 3, "professionale": 2}}
+      ]
+    },
+    {
+      "question": "How do you prefer to demonstrate mastery?",
+      "options": [
+        {"label": "Defending a reasoned essay aloud to a tutor", "points": {"classico": 3, "scientifico": 1, "linguistico": 2, "tecnico": 0, "professionale": 0}},
+        {"label": "Deriving an exact solution from first principles", "points": {"classico": 0, "scientifico": 3, "linguistico": 0, "tecnico": 2, "professionale": 0}},
+        {"label": "Creating a tangible working object or craft", "points": {"classico": 0, "scientifico": 0, "linguistico": 0, "tecnico": 2, "professionale": 3}},
+        {"label": "Leading conversation across cultures & traditions", "points": {"classico": 2, "scientifico": 0, "linguistico": 3, "tecnico": 0, "professionale": 1}}
+      ]
+    },
+    {
+      "question": "Which historical hall feels most like home?",
+      "options": [
+        {"label": "Bodleian Old Library, Oxford (1602)", "points": {"classico": 3, "scientifico": 1, "linguistico": 1, "tecnico": 0, "professionale": 0}},
+        {"label": "Royal Society & Halley's Observatory (1660s)", "points": {"classico": 0, "scientifico": 3, "linguistico": 0, "tecnico": 2, "professionale": 0}},
+        {"label": "University of Bologna's Archiginnasio (1088 tradition)", "points": {"classico": 2, "scientifico": 1, "linguistico": 2, "tecnico": 1, "professionale": 0}},
+        {"label": "A master guild workshop in Florence or Birmingham", "points": {"classico": 0, "scientifico": 0, "linguistico": 0, "tecnico": 2, "professionale": 3}}
+      ]
+    }
+  ],
+  "trackResults": {
+    "classico": {
+      "italian": "Liceo Classico",
+      "uk": "A-Levels: Classics, History, Philosophy & English → Oxford PPE / Literae Humaniores",
+      "medieval": "Trivium (Grammar, Logic, Rhetoric) → Faculty of Law or Theology",
+      "summary": "You thrive in deep reading, classical languages, philosophical argument, and enduring moral questions—the exact lineage shared by Oxford's Literae Humaniores and Italy's historic Liceo Classico."
+    },
+    "scientifico": {
+      "italian": "Liceo Scientifico",
+      "uk": "A-Levels: Mathematics, Further Maths & Physics → Natural Sciences / Engineering",
+      "medieval": "Quadrivium (Arithmetic, Geometry, Astronomy) → Natural Philosophy",
+      "summary": "You pair exact mathematical reasoning with curiosity about the natural order—walking in the footsteps of Roger Bacon, Edmond Halley, and Isaac Newton."
+    },
+    "linguistico": {
+      "italian": "Liceo Linguistico",
+      "uk": "A-Levels: Modern Languages, History & Literature → European Studies / Diplomacy",
+      "medieval": "Rhetoric & Comparative Letters → Scholastic Bridge Across Europe",
+      "summary": "You build bridges across borders, literatures, and diplomatic worlds—echoing the wandering medieval scholars who travelled freely between Bologna, Paris, and Oxford."
+    },
+    "tecnico": {
+      "italian": "Istituto Tecnico (Technological / Economic)",
+      "uk": "T-Levels, Engineering A-Levels or Higher Apprenticeship → Applied Sciences",
+      "medieval": "Geometry & Applied Architecture → Master Builders & Engineers",
+      "summary": "You turn theory into real-world infrastructure, code, finance, and precision systems—honouring the practical genius of Britain's industrial and architectural tradition."
+    },
+    "professionale": {
+      "italian": "Istituto Professionale / 4+2 Craft Route",
+      "uk": "Advanced Apprenticeship & Guild Qualification → Master Artisan",
+      "medieval": "Guild Apprenticeship → Journeyman & Master Craftsman",
+      "summary": "You learn through dedicated hands, judgement, and service—embodying the centuries-old dignity of skilled craft celebrated across British and Italian guild towns."
+    }
+  }
+}
