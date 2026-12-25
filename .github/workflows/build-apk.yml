@@ -58,12 +58,33 @@ jobs:
         run: flutter analyze --no-fatal-infos
 
       - name: Build Universal & ARM64 Release APKs
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           mkdir -p ../dist
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2-unsigned.apk
           flutter build apk --release --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2-arm64.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2-arm64-unsigned.apk
+          for PAIR in "albion-heritage-atlas-v1.0.2" "albion-heritage-atlas-v1.0.2-arm64"; do
+            "$ANDROID_HOME/build-tools/$BT/zipalign" -f -P 16 4 "../dist/${PAIR}-unsigned.apk" "../dist/${PAIR}-aligned.apk"
+            "$ANDROID_HOME/build-tools/$BT/apksigner" sign \
+              --ks android/app/release.jks \
+              --ks-pass "env:KEYSTORE_PASSWORD" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --key-pass "env:KEY_PASSWORD" \
+              --min-sdk-version 21 \
+              --v1-signing-enabled true \
+              --v2-signing-enabled true \
+              --v3-signing-enabled true \
+              --v4-signing-enabled false \
+              --out "../dist/${PAIR}.apk" \
+              "../dist/${PAIR}-aligned.apk"
+            rm -f "../dist/${PAIR}-unsigned.apk" "../dist/${PAIR}-aligned.apk" "../dist/${PAIR}.apk.idsig"
+          done
           rm -f android/app/release.jks android/key.properties
 
       - name: Verify APK signatures (v1 + v2 + v3) and 16KB alignment
@@ -72,7 +93,7 @@ jobs:
           for APK in ../dist/albion-heritage-atlas-v1.0.2.apk ../dist/albion-heritage-atlas-v1.0.2-arm64.apk; do
             echo "=== Verifying $APK ==="
             "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 4 "$APK"
-            OUT=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose --print-certs "$APK")
+            OUT=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --min-sdk-version 21 --verbose --print-certs "$APK")
             echo "$OUT"
             echo "$OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
             echo "$OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
