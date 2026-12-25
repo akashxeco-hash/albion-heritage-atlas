@@ -1,54 +1,47 @@
-# White
+# White — English Culture & Tradition Academy
 
-A prestige gallery & reference app exploring **traditional British and Christian heritage, the British & Sacred Art Canon, the 16 Victorian Morals, and the History of Education** across **England, Scotland, Wales, and Northern Ireland**.
+A prestigious digital museum, university-style cultural academy, documentary directory, and fine-art gallery dedicated to **English culture, traditions, history, civilisation, literature, everyday life, and British heritage** (with objective distinctions between England, Scotland, Wales, and Northern Ireland).
+
+> **Note:** BBC documentaries, Oxford, Cambridge, Harvard, and MIT serve as *quality inspirations*, not claims of institutional affiliation.
 
 ## Download Android APK
 
-Get the latest properly signed release APK directly from **[GitHub Releases](https://github.com/akashxeco-hash/albion-heritage-atlas/releases/latest)**:
-- **`white-v3.1.0-arm64.apk`** — recommended for modern Android phones (smaller download)
-- **`white-v3.1.0.apk`** — universal APK (all Android architectures)
+Get the latest verified release APK from **[GitHub Releases](https://github.com/akashxeco-hash/albion-heritage-atlas/releases/latest)**:
+- **`white-v4.0.0-arm64.apk`** — recommended for modern Android phones (smaller & faster)
+- **`white-v4.0.0.apk`** — universal APK (all Android devices)
 
-## What's Inside (`v3.1.0`)
+## Inside `White v4.0.0` (18 Sections · 161 Researched Courses)
 
-- **Gallery White & Midnight Modes**: Defaults to Gallery White (`#FFFFFF` + Midnight Ink + Burnished Gold) with one-tap toggle to Midnight Mode (`#0A0C11` + Champagne Gold).
-- **3-Collection Fine Art Gallery (`5×` pinch-to-zoom)**:
-  - **British Canon (7 Curated Wings, 49 Unique Works):** Royal & Classical, Romantic Landscapes, **Victorian & Pre-Raphaelite ★**, Historical & Moral, Aestheticism & Edwardian, Modern & Contemporary (*in-copyright 20th-century masters displayed as Museum Catalogue Plates with official Tate/IWM/Lowry links*), and Distinguished Additions (*The Monarch of the Glen* curated once).
-  - **Sacred, Celestial & Mythological Art (9 Wings + 10 World Museums):** Angels & Archangels, God & Divine Majesty, Christ & Holy Family, Heaven & Paradise, Fallen Angels & Lucifer, Hell & Judgement, Bible & Saints, Classical Mythology, and Victorian Spiritual Art.
-  - **V&A & 16 Virtue Studies:** 20 real oil paintings from the **Victoria & Albert Museum, London** — every single one of the **16 Victorian Morals** has its own unique painting.
-- **History of Education & Oxford Lecture (`uol4V1Wa8B0`)**:
-  - Featured lecture: *History of Oxford University (or "If I were you I wouldn't start from here")* by **Christopher "Chris" Day** (Kellogg College, University of Oxford) with direct YouTube & Oxford Podcasts links.
-  - 900-year interactive timeline (**Bologna 1088 → Oxford 1096 → Henry II 1167 → Colleges → Halley & Newton's *Principia* → Jowett Tutorial System → 1920**).
-  - **Italy's Age-14 Track Fork:** `Liceo Classico`, `Scientifico`, `Linguistico`, `Artistico`, `Scienze Umane`, `Tecnico`, `Professionale`, `IeFP` & the 4+2 model, plus Casati (1859), Gentile (1923), and 1969 reforms.
-  - **Italy vs. Britain vs. Medieval** comparison matrix and interactive **Find Your Classical Track** explorer.
-- **Live CARTO Basemaps UK Atlas**: *Positron White*, *Voyager Classic*, *Midnight Atlas*, *OpenTopoMap Relief*, and *Offline Natural Earth 10m UK GeoJSON* with **96 real GPS pins** (including Oxford & Keble College).
-- **124 curated heritage entries · 25-question Heritage Quiz · Focus Mode · Study Paths · Personal Collection Tracker.**
+### 14 Academic Departments (A–N)
+| Dept | Subject | Courses |
+|---|---|---:|
+| A | History & Civilisation (Ancient Britain → Modern Monarchy) | 15 |
+| B | Food & Culinary Culture (with traditional recipes) | 12 |
+| C | Clothing & Fashion (Victorian, Countryside & Savile Row) | 11 |
+| D | Manners & Etiquette (Victorian Morals, Tea, Dining & Letters) | 12 |
+| E | Architecture & Heritage (Cathedrals, Castles, Palaces & Gardens) | 12 |
+| F | Literature & Philosophy (Shakespeare, Austen, Dickens, Locke…) | 14 |
+| G | Art & Painting (Pre-Raphaelites, Romantics & Sacred Masters) | 10 |
+| H | Religion & Heritage (History vs. Modern Practice, Evensong) | 10 |
+| I | Weather & Geography (Climate, Seasons, Parks & Coasts) | 11 |
+| J | Music & Theatre (Composers, Folk, Opera, Proms & Globe) | 10 |
+| K | Education & Intellectual Life (Oxford `uol4V1Wa8B0` & Italy Age 14) | 11 |
+| L | Family & Everyday Life (Homes, Gardens, Village & Thrift) | 11 |
+| M | Festivals & Traditions (Christmas, Ascot, Wimbledon & May Day) | 11 |
+| N | English Language Academy (Beginner → Advanced via Culture) | 11 |
 
-## Project Structure
+### Additional Flagship Modules
+- **Documentary & Lecture Library (10 categories):** Legitimate links to BBC Radio 4 *In Our Time*, Kellogg College Oxford (`uol4V1Wa8B0`), HarvardX, MIT OpenCourseWare, Royal Collection Trust, Historic England, British Library, National Gallery, and V&A.
+- **Academic Library (20 verified sources):** OUP, CUP, Harvard, MIT OCW, British Library, Historic England, V&A, National Gallery, Tate, British Museum, Royal Collection Trust, Oxford & Cambridge.
+- **3-Collection Fine Art Gallery (`5×` zoom):** British Canon (7 wings), Sacred & Celestial Art (9 wings + 10 World Museums), and V&A / 16 Unique Victorian Morals.
+- **Interactive CARTO UK Atlas:** Live *Positron White*, *Voyager Classic*, *Midnight Atlas*, *OpenTopoMap Relief*, and *Offline Natural Earth 10m UK GeoJSON* with 96 real GPS pins.
+- **My Learning Progress (`Scholar's Folio`):** Overall mastery ring, pathway stats (Beginner / Intermediate / Advanced), per-department completion bars, quizzes, Focus Mode, and saved collection.
 
-```
-albion_heritage_atlas/
-├── .github/workflows/build-apk.yml # Signed ARM64 + Universal release APK CI (v1+v2+v3)
-├── data/                           # Reproducible dataset & museum metadata
-├── backend/                        # Zero-dependency Node.js REST API + SQLite DB
-└── flutter_app/                    # iOS + Android ready Flutter app ("White")
-    ├── assets/data/                # Catalog, GeoJSON, Education, Canon & Sacred Art JSONs
-    ├── assets/images/              # Generated heroes, V&A paintings, Education, Canon & Sacred art
-    └── lib/screens/                # Explore, Gallery, Morals, Education, UK Atlas, Library & Zoom Viewer
-```
-
-## Running Locally
-
-### Flutter App (iOS & Android)
+## Build & Verify
 ```bash
+python3 data/build_academy.py
 cd flutter_app
 flutter pub get
 flutter analyze --no-fatal-infos
 flutter run
-```
-
-### Backend API
-```bash
-cd backend
-npm start
-# Serves http://localhost:8080/api/health, /api/entries, /api/filters, /api/sites, /api/paths, /api/quiz
 ```

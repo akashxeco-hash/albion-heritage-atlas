@@ -1,7 +1,7 @@
 name: albion_heritage_atlas
-description: "White — British Heritage, Fine Art, Sacred Masters, Victorian Morals & History of Education."
+description: "White — English Culture & Tradition Academy, Fine Art Gallery, Sacred Masters & UK Heritage Atlas."
 publish_to: "none"
-version: 3.1.0+7
+version: 4.0.0+8
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -28,6 +28,7 @@ flutter:
     - assets/data/education_history.json
     - assets/data/canon_paintings.json
     - assets/data/sacred_art.json
+    - assets/data/academy_curriculum.json
     - assets/images/app_logo.png
     - assets/images/hero_heritage_painting.jpg
     - assets/images/hero_cathedral.jpg
@@ -42,3 +43,4 @@ flutter:
     - assets/images/education/
     - assets/images/canon/
     - assets/images/sacred/
+    - assets/images/academy/

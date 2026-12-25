@@ -57,7 +57,7 @@ jobs:
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos
 
-      - name: Build White v3.1.0 Universal & ARM64 APKs
+      - name: Build White v4.0.0 Universal & ARM64 APKs
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -67,10 +67,10 @@ jobs:
           mkdir -p ../dist
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
           flutter build apk --release --dart-define="CARTO_API_KEY=$CARTO_API_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v3.1.0.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v4.0.0.apk
           flutter build apk --release --target-platform android-arm64 --dart-define="CARTO_API_KEY=$CARTO_API_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v3.1.0-arm64.apk
-          for PAIR in "white-v3.1.0" "white-v3.1.0-arm64"; do
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/white-v4.0.0-arm64.apk
+          for PAIR in "white-v4.0.0" "white-v4.0.0-arm64"; do
             cp "../dist/${PAIR}.apk" "../dist/${PAIR}-src.apk"
             "$ANDROID_HOME/build-tools/$BT/zipalign" -f -P 16 4 "../dist/${PAIR}-src.apk" "../dist/${PAIR}-aligned.apk"
             "$ANDROID_HOME/build-tools/$BT/apksigner" sign \
@@ -92,7 +92,7 @@ jobs:
       - name: Verify APK signatures (v1 + v2 + v3) and 16KB alignment
         run: |
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
-          for APK in ../dist/white-v3.1.0.apk ../dist/white-v3.1.0-arm64.apk; do
+          for APK in ../dist/white-v4.0.0.apk ../dist/white-v4.0.0-arm64.apk; do
             echo "=== Verifying $APK ==="
             "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 4 "$APK"
             OUT=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --min-sdk-version 21 --verbose --print-certs "$APK")
@@ -107,29 +107,31 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: white-v3.1.0-apks
+          name: white-v4.0.0-apks
           path: dist/*.apk
 
-      - name: Publish GitHub Release v3.1.0
+      - name: Publish GitHub Release v4.0.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.1.0
-          name: White v3.1.0 (Android APK)
+          tag_name: v4.0.0
+          name: White v4.0.0 — English Culture & Tradition Academy (Android APK)
           make_latest: "true"
           fail_on_unmatched_files: true
           body: |
             Download the APK for your Android phone below:
-            - **Recommended for modern Android phones (`ARM64`, smaller & faster):** `white-v3.1.0-arm64.apk`
-            - **Universal APK (all Android devices):** `white-v3.1.0.apk`
+            - **Recommended for modern Android phones (`ARM64`, smaller & faster):** `white-v4.0.0-arm64.apk`
+            - **Universal APK (all Android devices):** `white-v4.0.0.apk`
 
-            ### What's New in White v3.1.0
-            - **50-Painting British Canon (7 Curated Wings):** Gainsborough, Constable, Turner, Stubbs, Reynolds, Hogarth, Landseer, Millais, Waterhouse, Holman Hunt, Burne-Jones, Leighton, Whistler, Alma-Tadema, Rossetti, Sargent & more — with special spotlight on **Victorian & Pre-Raphaelite** masterpieces (*The Monarch of the Glen* curated once; in-copyright 20th-century masters displayed as Museum Catalogue Plates with official museum links).
-            - **Sacred, Celestial & Mythological Art Gallery (9 Wings + 10 World Museums):** Angels & Archangels (*Song of the Angels*, *Sistine Madonna*, *Fra Angelico*, *Guido Reni*), God & Divine Majesty, Christ & Holy Family, Heaven & Paradise (*John Martin*, *Doré*, *Rossetti*), Fallen Angels & Lucifer (*Blake*, *Cabanel*, *Bruegel*), Hell & Judgement, Biblical Saints, Classical Mythology (*Botticelli*, *Bernini*, *Leighton*, *Waterhouse*), and Victorian Spiritual Art — plus direct links to the National Gallery, Tate, V&A, Louvre, Vatican Museums, Prado, Uffizi, Met, NGA, and Royal Collection Trust.
-            - **History of Education & Oxford Lecture (`uol4V1Wa8B0`):** Features Kellogg College Emeritus Fellow **Chris Day's** lecture *History of Oxford University (or "If I were you I wouldn't start from here")* with official YouTube & Oxford Podcasts links, 900-year timeline (Bologna 1088 → Oxford 1096 → Halley/Newton → Jowett Tutorial System), **Italy's age-14 track choice** (`Liceo Classico`, `Scientifico`, `Linguistico`, `Artistico`, `Scienze Umane`, `Tecnico`, `Professionale` & 4+2 route), **Italy vs. Britain vs. Medieval** comparison, and interactive **Find Your Classical Track** explorer.
-            - **App Name `White` + Gallery White Default + Live CARTO UK Atlas + 16 Unique Victorian Moral Paintings.**
-            - **Verified Release Signing:** `v1 + v2 + v3` APK signatures, `targetSdkVersion = 35`, 16 KB alignment, and `fail_on_unmatched_files: true` so release assets are guaranteed attached.
+            ### What's New in White v4.0.0 — English Culture & Tradition Academy
+            - **14 Complete Academic Departments · 161 Researched Courses (A–N):** History & Civilisation (15), Food & Culinary Culture with real recipes (12), Clothing & Fashion (11), Manners & Etiquette (12), Architecture & Heritage (12), Literature & Philosophy (14), Art & Painting (10), Religion & Heritage (10), Weather & Geography (11), Music & Theatre (10), Education & Intellectual Life (11), Family & Everyday Life (11), Festivals & Traditions (11), and Literature-Based English Language Academy (11).
+            - **12-Part Oxford Editorial Course Reader:** Every lesson includes Introduction, Historical Background, In-Depth Study, Authentic Photograph/Painting, Key Personalities, Cultural Significance, Real-World & UK Nations Nuance, Traditional Recipes (Food), Recommended Books, Verified Documentary & Academic Links, Interactive Knowledge Check Quiz, and Persistent Progress Tracking.
+            - **Documentary & Lecture Library (10 Categories) + Verified Academic Library (20 Official Sources):** BBC Radio 4 *In Our Time*, Oxford University Press, Cambridge University Press, Harvard University (Prof. Stephen Greenblatt), MIT OpenCourseWare, British Library, Historic England, V&A, National Gallery, Tate Britain, British Museum, Royal Collection Trust, and Kellogg College Oxford (`uol4V1Wa8B0`).
+            - **Oxford Ivory & Navy Editorial Palette:** Warm Ivory (`#FAF8F3`), Deep Oxford Navy (`#132238`), Heritage Burgundy (`#7A1B29`), Antique Gold (`#B08D3E`), and serif typography — plus one-tap **Bodleian Midnight** dark mode.
+            - **18 New Authentic English Cultural Photos** (Full English, Fish & Chips, Sunday Roast, Cream Tea, Christmas Pudding, Savile Row, Victorian Fashion, Lake District, Bibury Cotswolds, White Cliffs of Dover, Windsor Castle, King's College Chapel Cambridge, Westminster Abbey, Trooping the Colour, Wimbledon, Morris Dance, Shakespeare's Globe, Sissinghurst Garden) — alongside **141 bundled museum paintings & artworks**.
+            - **My Learning Progress Dashboard (`Scholar's Folio`):** Overall mastery ring, Beginner / Intermediate / Advanced pathway breakdowns, per-department progress bars, Heritage Quiz, Focus Mode, Saved Collection, and 16 Victorian Morals tracker.
+            - **Verified Release Signing:** `v1 + v2 + v3` APK signatures, `targetSdkVersion = 35`, 16 KB alignment, and `fail_on_unmatched_files: true`.
           files: |
-            dist/white-v3.1.0.apk
-            dist/white-v3.1.0-arm64.apk
+            dist/white-v4.0.0.apk
+            dist/white-v4.0.0-arm64.apk
           draft: false
           prerelease: false

@@ -17,6 +17,7 @@ class ExploreScreen extends StatefulWidget {
   final VoidCallback onOpenMorals;
   final VoidCallback onOpenMap;
   final VoidCallback onOpenEducation;
+  final VoidCallback onOpenAcademy;
 
   const ExploreScreen({
     super.key,
@@ -27,6 +28,7 @@ class ExploreScreen extends StatefulWidget {
     required this.onOpenMorals,
     required this.onOpenMap,
     required this.onOpenEducation,
+    required this.onOpenAcademy,
   });
 
   @override
@@ -43,6 +45,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
   bool _showSearch = false;
 
   final List<Map<String, String>> _heroes = const [
+    {
+      'kicker': 'ENGLISH CULTURE & TRADITION ACADEMY',
+      'title': '14 Departments,\n161 Courses',
+      'sub':
+          'History, Food, Fashion, Literature, Etiquette, Art, Music & Language',
+      'image': 'assets/images/academy/arch_cambridge_kings.jpg',
+      'action': 'academy',
+      'cta': 'Enter the Academy',
+    },
     {
       'kicker': 'WHITE · PERMANENT COLLECTION',
       'title': 'British Canon,\nAngels & Sacred Art',
@@ -213,6 +224,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                 onPressed: () {
                                   HapticFeedback.lightImpact();
                                   final act = h['action'];
+                                  if (act == 'academy') widget.onOpenAcademy();
                                   if (act == 'gallery') widget.onOpenGallery();
                                   if (act == 'morals') widget.onOpenMorals();
                                   if (act == 'map') widget.onOpenMap();
