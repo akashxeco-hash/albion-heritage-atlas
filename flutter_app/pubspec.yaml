@@ -1,7 +1,7 @@
 name: albion_heritage_atlas
 description: "Albion Heritage Atlas — Traditional British & Christian Heritage reference app for iOS and Android."
 publish_to: "none"
-version: 1.0.2+3
+version: 2.0.0+4
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
   url_launcher: ^6.3.0
   shared_preferences: ^2.3.2
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
 
 dev_dependencies:
   flutter_test:
@@ -21,5 +23,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/heritage_catalog.json
-    - assets/images/victorian_morals.jpg
+    - assets/data/uk_subunits.geojson
     - assets/images/app_logo.png
+    - assets/images/hero_heritage_painting.jpg
+    - assets/images/hero_cathedral.jpg
+    - assets/images/cat_literature.jpg
+    - assets/images/cat_hymns.jpg
+    - assets/images/cat_food.jpg
+    - assets/images/cat_countryside.jpg
+    - assets/images/cat_sports.jpg
+    - assets/images/site_iona.jpg
+    - assets/images/victorian_morals.jpg

@@ -66,10 +66,10 @@ jobs:
           mkdir -p ../dist
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2-unsigned.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v2.0.0-unsigned.apk
           flutter build apk --release --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2-arm64-unsigned.apk
-          for PAIR in "albion-heritage-atlas-v1.0.2" "albion-heritage-atlas-v1.0.2-arm64"; do
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v2.0.0-arm64-unsigned.apk
+          for PAIR in "albion-heritage-atlas-v2.0.0" "albion-heritage-atlas-v2.0.0-arm64"; do
             "$ANDROID_HOME/build-tools/$BT/zipalign" -f -P 16 4 "../dist/${PAIR}-unsigned.apk" "../dist/${PAIR}-aligned.apk"
             "$ANDROID_HOME/build-tools/$BT/apksigner" sign \
               --ks android/app/release.jks \
@@ -90,7 +90,7 @@ jobs:
       - name: Verify APK signatures (v1 + v2 + v3) and 16KB alignment
         run: |
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
-          for APK in ../dist/albion-heritage-atlas-v1.0.2.apk ../dist/albion-heritage-atlas-v1.0.2-arm64.apk; do
+          for APK in ../dist/albion-heritage-atlas-v2.0.0.apk ../dist/albion-heritage-atlas-v2.0.0-arm64.apk; do
             echo "=== Verifying $APK ==="
             "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 4 "$APK"
             OUT=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --min-sdk-version 21 --verbose --print-certs "$APK")
@@ -105,30 +105,28 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: albion-heritage-atlas-v1.0.2-apks
+          name: albion-heritage-atlas-v2.0.0-apks
           path: dist/*.apk
 
-      - name: Publish GitHub Release v1.0.2
+      - name: Publish GitHub Release v2.0.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2
-          name: Albion Heritage Atlas v1.0.2 (Android APK — Properly Signed)
+          tag_name: v2.0.0
+          name: Albion Heritage Atlas v2.0.0 (Android APK)
           make_latest: "true"
           body: |
             Download the APK for your Android phone below:
-            - **Recommended for modern Android phones (smaller & faster):** `albion-heritage-atlas-v1.0.2-arm64.apk`
-            - **Universal APK (all Android devices: arm64, armeabi-v7a, x86_64):** `albion-heritage-atlas-v1.0.2.apk`
+            - **Recommended for Android phones (ARM64, smaller & faster):** `albion-heritage-atlas-v2.0.0-arm64.apk`
+            - **Universal APK (all Android devices):** `albion-heritage-atlas-v2.0.0.apk`
 
-            ### What Was Fixed in v1.0.2
-            - Signed with a dedicated **release certificate** (`CN=Albion Heritage Atlas`) instead of the default debug certificate
-            - Enabled **all three APK signature schemes (v1 JAR + v2 + v3)** for full compatibility with Android 7–16 and strict OEM installers (OnePlus/OxygenOS, Oppo/ColorOS, Vivo, Realme, Samsung)
-            - Set `targetSdkVersion = 35` (Android 15) and verified **16 KB page alignment** (`zipalign -c -P 16 4`)
-            - Bumped `versionCode` to `3` (`versionName` `1.0.2`) and added a smaller ARM64 build
-            - Added the new **White Knight** adaptive & round Android launcher icon and in-app emblem
-
-            > If you downloaded an earlier build, delete the old `.apk` file from your Downloads folder and uninstall any partial copy before installing `v1.0.2`.
+            ### What's New in v2.0.0
+            - **Complete visual redesign:** Obsidian, Crimson, Gold & Crisp White (toggleable light/dark theme) with full-bleed painted heritage header, cathedral hero showcase, vibrant gradient category shelf cards, and 16:9 photo carousels.
+            - **Real UK Map:** Interactive pan/zoom map powered by `flutter_map` (CartoDB Voyager, Dark Heritage, OpenTopoMap Relief) plus **real Natural Earth 10m offline coastlines** and **94 real GPS-accurate pins** across England, Scotland, Wales & Northern Ireland.
+            - **Bundled Heritage Photography:** Real local imagery including painted English heritage landscape, Gothic cathedral nave, Oxford Bodleian Library, King's College Chapel, Yorkshire Dales, Iona Abbey, Lord's Cricket Ground, Afternoon Tea, and the 16 Victorian Morals chart.
+            - **Atmospheric Study Paths:** Split syllabus view over dramatic photography with live progress tracking.
+            - **Verified Release Signing:** `v1 + v2 + v3` APK signatures with `targetSdkVersion = 35` and 16 KB alignment.
           files: |
-            dist/albion-heritage-atlas-v1.0.2.apk
-            dist/albion-heritage-atlas-v1.0.2-arm64.apk
+            dist/albion-heritage-atlas-v2.0.0.apk
+            dist/albion-heritage-atlas-v2.0.0-arm64.apk
           draft: false
           prerelease: false

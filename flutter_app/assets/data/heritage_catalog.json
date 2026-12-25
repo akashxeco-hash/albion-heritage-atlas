@@ -2,7 +2,7 @@
   "app": {
     "name": "Albion Heritage Atlas",
     "subtitle": "Traditional British & Christian Heritage Across the United Kingdom",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "nations": [
       "England",
       "Scotland",
@@ -664,7 +664,10 @@
           "url": "https://www.bl.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.091,
+      "lon": 1.339,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-canterbury-tales",
@@ -704,7 +707,10 @@
           "url": "https://www.canterbury-cathedral.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.2798,
+      "lon": 1.083,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-king-james-bible",
@@ -744,7 +750,10 @@
           "url": "https://www.westminster-abbey.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.752,
+      "lon": -1.2577,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-shakespeare-folios",
@@ -783,7 +792,10 @@
           "url": "https://www.rsc.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.1917,
+      "lon": -1.7083,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-pilgrims-progress",
@@ -823,7 +835,10 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.1364,
+      "lon": -0.4667,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-pride-prejudice",
@@ -862,7 +877,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.1328,
+      "lon": -0.9888,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-christmas-carol",
@@ -902,7 +920,10 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5194,
+      "lon": -0.118,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-burns-poems",
@@ -941,7 +962,10 @@
           "url": "https://www.nts.org.uk/visit/places/robert-burns-birthplace-museum",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 55.4326,
+      "lon": -4.6348,
+      "image": "assets/images/cat_countryside.jpg"
     },
     {
       "id": "lit-under-milk-wood",
@@ -981,7 +1005,10 @@
           "url": "https://cadw.gov.wales/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.7706,
+      "lon": -4.4628,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "lit-narnia-lotr",
@@ -1020,7 +1047,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.7544,
+      "lon": -1.2591,
+      "image": "assets/images/cat_literature.jpg"
     },
     {
       "id": "hym-jerusalem",
@@ -1060,7 +1090,10 @@
           "url": "https://www.bbc.co.uk/proms",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 50.7932,
+      "lon": -0.6656,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-abide-with-me",
@@ -1099,7 +1132,10 @@
           "url": "https://www.westminster-abbey.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 50.3951,
+      "lon": -3.5139,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-guide-me",
@@ -1138,7 +1174,10 @@
           "url": "https://cadw.gov.wales/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.636,
+      "lon": -3.495,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-amazing-grace",
@@ -1177,7 +1216,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.1538,
+      "lon": -0.7013,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-nine-lessons",
@@ -1216,7 +1258,10 @@
           "url": "https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.2048,
+      "lon": 0.1165,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-once-in-royal",
@@ -1255,7 +1300,10 @@
           "url": "https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.828,
+      "lon": -7.469,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-bleak-midwinter",
@@ -1294,7 +1342,10 @@
           "url": "https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.8152,
+      "lon": -2.1597,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-dear-lord-father",
@@ -1333,7 +1384,10 @@
           "url": "https://www.westminster-abbey.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.839,
+      "lon": -1.529,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-crimond",
@@ -1372,7 +1426,10 @@
           "url": "https://www.nts.org.uk/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 57.599,
+      "lon": -1.918,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "hym-be-thou-my-vision",
@@ -1411,7 +1468,10 @@
           "url": "https://discovernorthernireland.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.3478,
+      "lon": -6.6562,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "mus-tallis-spem",
@@ -1450,7 +1510,10 @@
           "url": "https://www.westminster-abbey.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4826,
+      "lon": -0.0077,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-handel-messiah",
@@ -1489,7 +1552,10 @@
           "url": "https://www.royalalberthall.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5125,
+      "lon": -0.146,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-elgar-enigma",
@@ -1527,7 +1593,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.1112,
+      "lon": -2.3257,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-vaughan-williams-lark",
@@ -1566,7 +1635,10 @@
           "url": "https://www.english-heritage.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.1869,
+      "lon": -0.351,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-gilbert-sullivan",
@@ -1605,7 +1677,10 @@
           "url": "https://www.english-heritage.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.51,
+      "lon": -0.1206,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-purcell-dido",
@@ -1644,7 +1719,10 @@
           "url": "https://www.westminster-abbey.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4993,
+      "lon": -0.1273,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-britten-war-requiem",
@@ -1683,7 +1761,10 @@
           "url": "https://www.brittenpearsarts.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.1516,
+      "lon": 1.6004,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-greensleeves-folk",
@@ -1723,7 +1804,10 @@
           "url": "https://www.efdss.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.2797,
+      "lon": -0.4044,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "mus-welsh-male-choir",
@@ -1763,7 +1847,10 @@
           "url": "https://eisteddfod.wales/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.6596,
+      "lon": -3.5082,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "scr-brief-encounter",
@@ -1802,7 +1889,10 @@
           "url": "https://www.bfi.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.1278,
+      "lon": -2.7712,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "scr-chariots-fire",
@@ -1842,7 +1932,10 @@
           "url": "https://www.bfi.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 56.3484,
+      "lon": -2.8118,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "scr-man-all-seasons",
@@ -1882,7 +1975,10 @@
           "url": "https://www.hrp.org.uk/tower-of-london/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4832,
+      "lon": -0.1714,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "scr-all-creatures",
@@ -1921,7 +2017,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.2329,
+      "lon": -1.3446,
+      "image": "assets/images/cat_countryside.jpg"
     },
     {
       "id": "scr-songs-of-praise",
@@ -1960,7 +2059,10 @@
           "url": "https://www.bbc.co.uk/programmes/b006ttc5",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4816,
+      "lon": -3.1791,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "scr-choral-evensong",
@@ -1999,7 +2101,10 @@
           "url": "https://www.bbc.co.uk/programmes/b006tp7r",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4994,
+      "lon": -0.1274,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "scr-downton-brideshead",
@@ -2039,7 +2144,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.1213,
+      "lon": -0.9056,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "scr-railway-children",
@@ -2078,7 +2186,10 @@
           "url": "https://www.english-heritage.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.8397,
+      "lon": -1.9469,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "scr-shadowlands",
@@ -2117,7 +2228,10 @@
           "url": "https://www.bfi.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.7519,
+      "lon": -1.2465,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "gam-dear-esther",
@@ -2156,7 +2270,10 @@
           "url": "https://store.steampowered.com/app/520720/Dear_Esther_Landmark_Edition/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 57.318,
+      "lon": -7.368,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "gam-everybodys-gone",
@@ -2195,7 +2312,10 @@
           "url": "https://store.steampowered.com/app/417880/Everybodys_Gone_to_the_Rapture/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.5419,
+      "lon": -2.785,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "gam-total-war-britannia",
@@ -2234,7 +2354,10 @@
           "url": "https://store.steampowered.com/app/712100/Total_War_Saga_THRONES_OF_BRITANNIA/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.0642,
+      "lon": -0.3279,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "gam-sherlock-crimes",
@@ -2273,7 +2396,10 @@
           "url": "https://store.steampowered.com/app/241260/Sherlock_Holmes_Crimes_and_Punishments/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5238,
+      "lon": -0.1586,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "gam-80-days",
@@ -2312,7 +2438,10 @@
           "url": "https://www.inklestudios.com/80days/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.2053,
+      "lon": 0.1218,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "gam-the-room",
@@ -2351,7 +2480,10 @@
           "url": "https://www.fireproofgames.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.2362,
+      "lon": -0.5704,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "fes-christmas-day",
@@ -2386,7 +2518,8 @@
           "url": "https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-eastertide",
@@ -2421,7 +2554,8 @@
           "url": "https://www.royal.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-st-georges-day",
@@ -2460,7 +2594,10 @@
           "url": "https://www.english-heritage.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4839,
+      "lon": -0.6044,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-st-andrews-day",
@@ -2499,7 +2636,10 @@
           "url": "https://www.nts.org.uk/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 56.3398,
+      "lon": -2.7879,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-st-davids-day",
@@ -2538,7 +2678,10 @@
           "url": "https://cadw.gov.wales/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.882,
+      "lon": -5.2683,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-st-patricks-day",
@@ -2577,7 +2720,10 @@
           "url": "https://discovernorthernireland.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.3279,
+      "lon": -5.719,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-harvest-festival",
@@ -2616,7 +2762,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 50.9102,
+      "lon": -4.5579,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-remembrance",
@@ -2655,7 +2804,10 @@
           "url": "https://www.britishlegion.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5024,
+      "lon": -0.1262,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-bonfire-night",
@@ -2694,7 +2846,10 @@
           "url": "https://www.english-heritage.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 50.8736,
+      "lon": 0.0085,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "fes-eisteddfod",
@@ -2734,7 +2889,10 @@
           "url": "https://eisteddfod.wales/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.068,
+      "lon": -4.076,
+      "image": "assets/images/cat_hymns.jpg"
     },
     {
       "id": "roy-coronation",
@@ -2773,7 +2931,10 @@
           "url": "https://www.royal.uk/coronation",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4995,
+      "lon": -0.1275,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "roy-christmas-broadcast",
@@ -2812,7 +2973,10 @@
           "url": "https://www.royal.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.8295,
+      "lon": 0.5141,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "roy-royal-maundy",
@@ -2851,7 +3015,10 @@
           "url": "https://www.royal.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5014,
+      "lon": -0.1419,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "roy-trooping",
@@ -2889,7 +3056,10 @@
           "url": "https://www.royal.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5048,
+      "lon": -0.1282,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "roy-ceremony-keys",
@@ -2927,7 +3097,10 @@
           "url": "https://www.hrp.org.uk/tower-of-london/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5081,
+      "lon": -0.0759,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "roy-order-garter",
@@ -2966,7 +3139,10 @@
           "url": "https://www.rct.uk/collection/publications",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4836,
+      "lon": -0.6074,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "roy-swan-upping",
@@ -3006,7 +3182,10 @@
           "url": "https://www.royal.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.537,
+      "lon": -0.903,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-canterbury",
@@ -3045,7 +3224,10 @@
           "url": "https://www.canterbury-cathedral.org/shop/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.2798,
+      "lon": 1.083,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-westminster-abbey",
@@ -3085,7 +3267,10 @@
           "url": "https://shop.westminster-abbey.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4993,
+      "lon": -0.1273,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-york-minster",
@@ -3124,7 +3309,10 @@
           "url": "https://yorkminster.org/visit/plan-your-visit/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.9623,
+      "lon": -1.0819,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-durham",
@@ -3163,7 +3351,10 @@
           "url": "https://www.durhamcathedral.co.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.7732,
+      "lon": -1.5764,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-salisbury",
@@ -3202,7 +3393,10 @@
           "url": "https://www.salisburycathedral.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.0649,
+      "lon": -1.7975,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-st-pauls",
@@ -3241,7 +3435,10 @@
           "url": "https://www.stpauls.co.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5138,
+      "lon": -0.0984,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-lindisfarne",
@@ -3280,7 +3477,10 @@
           "url": "https://www.english-heritage.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 55.6693,
+      "lon": -1.7988,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "arc-fountains-abbey",
@@ -3319,7 +3519,10 @@
           "url": "https://shop.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.1095,
+      "lon": -1.5813,
+      "image": "assets/images/cat_countryside.jpg"
     },
     {
       "id": "arc-iona-abbey",
@@ -3358,7 +3561,10 @@
           "url": "https://www.historicenvironment.scot/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 56.3346,
+      "lon": -6.3913,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "arc-st-giles",
@@ -3397,7 +3603,10 @@
           "url": "https://www.nts.org.uk/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 55.9495,
+      "lon": -3.1909,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-st-davids",
@@ -3436,7 +3645,10 @@
           "url": "https://cadw.gov.wales/visit/whats-on/virtual-visits/virtual-visits-historic-homes",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.882,
+      "lon": -5.2683,
+      "image": "assets/images/site_iona.jpg"
     },
     {
       "id": "arc-conwy-tintern",
@@ -3476,7 +3688,10 @@
           "url": "https://cadw.gov.wales/visit/places-to-visit/plas-mawr",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.2801,
+      "lon": -3.8255,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-armagh-cathedrals",
@@ -3515,7 +3730,10 @@
           "url": "https://discovernorthernireland.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.3478,
+      "lon": -6.6562,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "arc-cotswold-churches",
@@ -3555,7 +3773,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.7185,
+      "lon": -1.9685,
+      "image": "assets/images/hero_cathedral.jpg"
     },
     {
       "id": "foo-sunday-roast",
@@ -3594,7 +3815,10 @@
           "url": "https://shop.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.9591,
+      "lon": -1.0815,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-afternoon-tea",
@@ -3632,7 +3856,10 @@
           "url": "https://www.fortnumandmason.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 50.7184,
+      "lon": -3.5339,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-christmas-pudding",
@@ -3667,7 +3894,8 @@
           "url": "https://shop.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-haggis-cranachan",
@@ -3706,7 +3934,10 @@
           "url": "https://www.nts.org.uk/visit/places/robert-burns-birthplace-museum/highlights/shop",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 56.395,
+      "lon": -3.4308,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-welsh-cawl",
@@ -3745,7 +3976,10 @@
           "url": "https://cadw.gov.wales/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.0685,
+      "lon": -4.0762,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-ulster-fry",
@@ -3784,7 +4018,10 @@
           "url": "https://discovernorthernireland.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.5973,
+      "lon": -5.9301,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-cheeses",
@@ -3823,7 +4060,10 @@
           "url": "https://www.nealsyarddairy.co.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.2816,
+      "lon": -2.7689,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-real-ale",
@@ -3862,7 +4102,10 @@
           "url": "https://camra.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.8069,
+      "lon": -1.6426,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "foo-cornish-pasty",
@@ -3901,7 +4144,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 50.2632,
+      "lon": -5.051,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "spo-cricket",
@@ -3940,7 +4186,10 @@
           "url": "https://www.lords.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5294,
+      "lon": -0.1727,
+      "image": "assets/images/cat_sports.jpg"
     },
     {
       "id": "spo-rugby",
@@ -3978,7 +4227,10 @@
           "url": "https://www.sixnationsrugby.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.3709,
+      "lon": -1.265,
+      "image": "assets/images/cat_sports.jpg"
     },
     {
       "id": "spo-wimbledon",
@@ -4017,7 +4269,10 @@
           "url": "https://www.wimbledon.com/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.4344,
+      "lon": -0.2144,
+      "image": "assets/images/cat_sports.jpg"
     },
     {
       "id": "spo-golf-st-andrews",
@@ -4056,7 +4311,10 @@
           "url": "https://www.randa.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 56.3435,
+      "lon": -2.8024,
+      "image": "assets/images/cat_sports.jpg"
     },
     {
       "id": "spo-boat-race-henley",
@@ -4095,7 +4353,10 @@
           "url": "https://www.hrr.co.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.539,
+      "lon": -0.8965,
+      "image": "assets/images/cat_sports.jpg"
     },
     {
       "id": "spo-highland-games",
@@ -4134,7 +4395,10 @@
           "url": "https://www.nts.org.uk/visit",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 57.0056,
+      "lon": -3.397,
+      "image": "assets/images/cat_sports.jpg"
     },
     {
       "id": "spo-campanology",
@@ -4170,7 +4434,8 @@
           "url": "https://cccbr.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_sports.jpg"
     },
     {
       "id": "spo-fell-walking",
@@ -4209,7 +4474,10 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 54.4609,
+      "lon": -3.0886,
+      "image": "assets/images/cat_countryside.jpg"
     },
     {
       "id": "civ-village-pub",
@@ -4249,7 +4517,10 @@
           "url": "https://camra.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 52.9548,
+      "lon": -1.1581,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "civ-womens-institute",
@@ -4289,7 +4560,10 @@
           "url": "https://www.thewi.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.2249,
+      "lon": -4.2033,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "civ-choral-societies",
@@ -4328,7 +4602,10 @@
           "url": "https://www.bbc.co.uk/proms",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 53.6458,
+      "lon": -1.785,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "civ-learned-clubs",
@@ -4367,7 +4644,10 @@
           "url": "https://www.bodleian.ox.ac.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5059,
+      "lon": -0.1322,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "civ-livery-companies",
@@ -4406,7 +4686,10 @@
           "url": "https://www.cityoflondon.gov.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 51.5155,
+      "lon": -0.0922,
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "civ-parish-councils",
@@ -4442,7 +4725,8 @@
           "url": "https://shop.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/hero_heritage_painting.jpg"
     },
     {
       "id": "eti-countryside-code",
@@ -4477,7 +4761,8 @@
           "url": "https://www.gov.uk/government/publications/the-countryside-code",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_countryside.jpg"
     },
     {
       "id": "eti-dining-manners",
@@ -4511,7 +4796,8 @@
           "url": "https://debretts.com/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "eti-correspondence",
@@ -4546,7 +4832,8 @@
           "url": "https://debretts.com/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "eti-queueing-politeness",
@@ -4581,7 +4868,8 @@
           "url": "https://debretts.com/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "eti-dress-codes",
@@ -4621,7 +4909,10 @@
           "url": "https://www.harristweed.org/",
           "type": "official"
         }
-      ]
+      ],
+      "lat": 55.589,
+      "lon": -2.785,
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "eti-forms-address",
@@ -4657,7 +4948,8 @@
           "url": "https://debretts.com/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "eti-church-etiquette",
@@ -4692,7 +4984,8 @@
           "url": "https://www.churchofengland.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "eti-hosting-punctuality",
@@ -4726,7 +5019,8 @@
           "url": "https://debretts.com/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/cat_food.jpg"
     },
     {
       "id": "mor-01-faith",
@@ -4761,7 +5055,8 @@
           "url": "https://www.churchofengland.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-02-obedience",
@@ -4796,7 +5091,8 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-03-respect",
@@ -4831,7 +5127,8 @@
           "url": "https://debretts.com/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-04-kindness",
@@ -4866,7 +5163,8 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-05-honesty",
@@ -4901,7 +5199,8 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-06-self-control",
@@ -4936,7 +5235,8 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-07-diligence",
@@ -4971,7 +5271,8 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-08-modesty",
@@ -5006,7 +5307,8 @@
           "url": "https://www.vam.ac.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-09-purity",
@@ -5041,7 +5343,8 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-10-charity",
@@ -5076,7 +5379,8 @@
           "url": "https://www.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-11-patience",
@@ -5111,7 +5415,8 @@
           "url": "https://www.gutenberg.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-12-gratitude",
@@ -5146,7 +5451,8 @@
           "url": "https://www.churchofengland.org/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-13-justice",
@@ -5181,7 +5487,8 @@
           "url": "https://www.salisburycathedral.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-14-hard-work",
@@ -5216,7 +5523,8 @@
           "url": "https://www.english-heritage.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-15-family-duty",
@@ -5251,7 +5559,8 @@
           "url": "https://shop.nationaltrust.org.uk/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     },
     {
       "id": "mor-16-good-manners",
@@ -5286,7 +5595,8 @@
           "url": "https://debretts.com/",
           "type": "official"
         }
-      ]
+      ],
+      "image": "assets/images/victorian_morals.jpg"
     }
   ]
 }

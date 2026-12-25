@@ -26,17 +26,19 @@ class _FocusModeScreenState extends State<FocusModeScreen> {
   int _readerIdx = 0;
 
   List<HeritageItem> get _filtered => widget.catalog.items.where((i) {
-    if (_nation != 'All' && i.nation != _nation && i.nation != 'All Britain') {
-      return false;
-    }
-    if (_county != 'All' && i.county != _county) return false;
-    if (_era != 'All' && i.era != _era) return false;
-    if (_occupation != 'All' && !i.occupations.contains(_occupation)) {
-      return false;
-    }
-    if (_category != 'All' && i.category != _category) return false;
-    return true;
-  }).toList();
+        if (_nation != 'All' &&
+            i.nation != _nation &&
+            i.nation != 'All Britain') {
+          return false;
+        }
+        if (_county != 'All' && i.county != _county) return false;
+        if (_era != 'All' && i.era != _era) return false;
+        if (_occupation != 'All' && !i.occupations.contains(_occupation)) {
+          return false;
+        }
+        if (_category != 'All' && i.category != _category) return false;
+        return true;
+      }).toList();
 
   @override
   Widget build(BuildContext context) {
@@ -52,9 +54,9 @@ class _FocusModeScreenState extends State<FocusModeScreen> {
               child: Text(
                 'Focus Mode',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontFamily: 'Georgia',
-                  fontWeight: FontWeight.w700,
-                ),
+                      fontFamily: 'Georgia',
+                      fontWeight: FontWeight.w700,
+                    ),
               ),
             ),
             SegmentedButton<bool>(
@@ -97,28 +99,44 @@ class _FocusModeScreenState extends State<FocusModeScreen> {
             padding: const EdgeInsets.all(12),
             child: Column(
               children: [
-                _dropdown('Nation', _nation, [
-                  'All',
-                  'England',
-                  'Scotland',
-                  'Wales',
-                  'Northern Ireland',
-                ], (v) => setState(() => _nation = v)),
+                _dropdown(
+                    'Nation',
+                    _nation,
+                    [
+                      'All',
+                      'England',
+                      'Scotland',
+                      'Wales',
+                      'Northern Ireland',
+                    ],
+                    (v) => setState(() => _nation = v)),
                 const SizedBox(height: 8),
-                _dropdown('Historic County', _county, [
-                  'All',
-                  ...widget.catalog.counties,
-                ], (v) => setState(() => _county = v)),
+                _dropdown(
+                    'Historic County',
+                    _county,
+                    [
+                      'All',
+                      ...widget.catalog.counties,
+                    ],
+                    (v) => setState(() => _county = v)),
                 const SizedBox(height: 8),
-                _dropdown('Historical Era', _era, [
-                  'All',
-                  ...widget.catalog.eras,
-                ], (v) => setState(() => _era = v)),
+                _dropdown(
+                    'Historical Era',
+                    _era,
+                    [
+                      'All',
+                      ...widget.catalog.eras,
+                    ],
+                    (v) => setState(() => _era = v)),
                 const SizedBox(height: 8),
-                _dropdown('Occupation / Vocation', _occupation, [
-                  'All',
-                  ...widget.catalog.occupations,
-                ], (v) => setState(() => _occupation = v)),
+                _dropdown(
+                    'Occupation / Vocation',
+                    _occupation,
+                    [
+                      'All',
+                      ...widget.catalog.occupations,
+                    ],
+                    (v) => setState(() => _occupation = v)),
                 const SizedBox(height: 8),
                 _dropdown(
                   'Category',
@@ -151,8 +169,19 @@ class _FocusModeScreenState extends State<FocusModeScreen> {
         else
           ...list.map(
             (it) => Card(
-              margin: const EdgeInsets.only(bottom: 8),
+              margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    it.image,
+                    width: 62,
+                    height: 52,
+                    fit: BoxFit.cover,
+                  ),
+                ),
                 title: Text(
                   it.title,
                   style: const TextStyle(
@@ -160,7 +189,8 @@ class _FocusModeScreenState extends State<FocusModeScreen> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                subtitle: Text('${it.nation} · ${it.county} · ${it.year}'),
+                subtitle: Text('${it.nation} · ${it.county} · ${it.year}',
+                    style: const TextStyle(fontSize: 12)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => widget.onOpenItem(it),
               ),
@@ -171,57 +201,68 @@ class _FocusModeScreenState extends State<FocusModeScreen> {
   }
 
   Widget _buildReader(HeritageItem it, int total) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${_readerIdx + 1} / $total · ${it.nation}',
-            style: Theme.of(context).textTheme.labelSmall,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            it.title,
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(fontFamily: 'Georgia', fontWeight: FontWeight.w700),
-          ),
-          Text(
-            '${it.subtitle} · ${it.year}',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 12),
-          Text(it.summary),
-          const SizedBox(height: 12),
-          Text(
-            'Heritage Note: ${it.christianHeritageNote}',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              OutlinedButton(
-                onPressed: () => setState(
-                  () => _readerIdx = (_readerIdx - 1 + total) % total,
-                ),
-                child: const Text('Prev'),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 175,
+              width: double.infinity,
+              child: Image.asset(it.image, fit: BoxFit.cover),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${_readerIdx + 1} / $total · ${it.nation}',
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    it.title,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        fontFamily: 'Georgia', fontWeight: FontWeight.w700),
+                  ),
+                  Text(
+                    '${it.subtitle} · ${it.year}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(it.summary),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Heritage Note: ${it.christianHeritageNote}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      OutlinedButton(
+                        onPressed: () => setState(
+                          () => _readerIdx = (_readerIdx - 1 + total) % total,
+                        ),
+                        child: const Text('Prev'),
+                      ),
+                      TextButton(
+                        onPressed: () => widget.onOpenItem(it),
+                        child: const Text('Links & Details'),
+                      ),
+                      FilledButton(
+                        onPressed: () => setState(
+                            () => _readerIdx = (_readerIdx + 1) % total),
+                        child: const Text('Next'),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              TextButton(
-                onPressed: () => widget.onOpenItem(it),
-                child: const Text('Links & Details'),
-              ),
-              FilledButton(
-                onPressed: () =>
-                    setState(() => _readerIdx = (_readerIdx + 1) % total),
-                child: const Text('Next'),
-              ),
-            ],
-          ),
-        ],
-      ),
-    ),
-  );
+            ),
+          ],
+        ),
+      );
 
   Widget _dropdown(
     String label,
@@ -229,27 +270,28 @@ class _FocusModeScreenState extends State<FocusModeScreen> {
     List<String> values,
     ValueChanged<String> onChanged, {
     String Function(String)? display,
-  }) => DropdownButtonFormField<String>(
-    initialValue: value,
-    isExpanded: true,
-    decoration: InputDecoration(
-      labelText: label,
-      isDense: true,
-      border: const OutlineInputBorder(),
-    ),
-    items: values
-        .map(
-          (v) => DropdownMenuItem(
-            value: v,
-            child: Text(
-              display != null ? display(v) : v,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        )
-        .toList(),
-    onChanged: (v) {
-      if (v != null) onChanged(v);
-    },
-  );
+  }) =>
+      DropdownButtonFormField<String>(
+        initialValue: value,
+        isExpanded: true,
+        decoration: InputDecoration(
+          labelText: label,
+          isDense: true,
+          border: const OutlineInputBorder(),
+        ),
+        items: values
+            .map(
+              (v) => DropdownMenuItem(
+                value: v,
+                child: Text(
+                  display != null ? display(v) : v,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            )
+            .toList(),
+        onChanged: (v) {
+          if (v != null) onChanged(v);
+        },
+      );
 }

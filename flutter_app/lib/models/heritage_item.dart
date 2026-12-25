@@ -3,13 +3,17 @@ class StoreLink {
   final String url;
   final String type;
 
-  const StoreLink({required this.label, required this.url, required this.type});
+  const StoreLink({
+    required this.label,
+    required this.url,
+    required this.type,
+  });
 
   factory StoreLink.fromJson(Map<String, dynamic> json) => StoreLink(
-    label: json['label'] as String? ?? 'Link',
-    url: json['url'] as String? ?? '',
-    type: json['type'] as String? ?? 'official',
-  );
+        label: json['label'] as String? ?? 'Link',
+        url: json['url'] as String? ?? '',
+        type: json['type'] as String? ?? 'official',
+      );
 }
 
 class HeritageCategory {
@@ -51,6 +55,9 @@ class HeritageItem {
   final List<String> tags;
   final double? mapX;
   final double? mapY;
+  final double? lat;
+  final double? lon;
+  final String image;
   final List<StoreLink> links;
 
   const HeritageItem({
@@ -70,6 +77,9 @@ class HeritageItem {
     required this.tags,
     required this.mapX,
     required this.mapY,
+    required this.lat,
+    required this.lon,
+    required this.image,
     required this.links,
   });
 
@@ -92,6 +102,10 @@ class HeritageItem {
       tags: List<String>.from(json['tags'] as List? ?? const []),
       mapX: (coords?['x'] as num?)?.toDouble(),
       mapY: (coords?['y'] as num?)?.toDouble(),
+      lat: (json['lat'] as num?)?.toDouble(),
+      lon: (json['lon'] as num?)?.toDouble(),
+      image: json['image'] as String? ??
+          'assets/images/hero_heritage_painting.jpg',
       links: (json['links'] as List? ?? const [])
           .map((e) => StoreLink.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -117,13 +131,13 @@ class StudyPath {
   });
 
   factory StudyPath.fromJson(Map<String, dynamic> json) => StudyPath(
-    id: json['id'] as String,
-    title: json['title'] as String,
-    subtitle: json['subtitle'] as String? ?? '',
-    duration: json['duration'] as String? ?? '',
-    level: json['level'] as String? ?? '',
-    itemIds: List<String>.from(json['itemIds'] as List? ?? const []),
-  );
+        id: json['id'] as String,
+        title: json['title'] as String,
+        subtitle: json['subtitle'] as String? ?? '',
+        duration: json['duration'] as String? ?? '',
+        level: json['level'] as String? ?? '',
+        itemIds: List<String>.from(json['itemIds'] as List? ?? const []),
+      );
 }
 
 class QuizQuestion {
@@ -146,14 +160,14 @@ class QuizQuestion {
   });
 
   factory QuizQuestion.fromJson(Map<String, dynamic> json) => QuizQuestion(
-    id: json['id'] as String,
-    category: json['category'] as String,
-    nation: json['nation'] as String? ?? 'All Britain',
-    question: json['question'] as String,
-    options: List<String>.from(json['options'] as List? ?? const []),
-    answer: json['answer'] as int? ?? 0,
-    explanation: json['explanation'] as String? ?? '',
-  );
+        id: json['id'] as String,
+        category: json['category'] as String,
+        nation: json['nation'] as String? ?? 'All Britain',
+        question: json['question'] as String,
+        options: List<String>.from(json['options'] as List? ?? const []),
+        answer: json['answer'] as int? ?? 0,
+        explanation: json['explanation'] as String? ?? '',
+      );
 }
 
 class FocusPreset {
@@ -176,14 +190,14 @@ class FocusPreset {
   });
 
   factory FocusPreset.fromJson(Map<String, dynamic> json) => FocusPreset(
-    id: json['id'] as String,
-    name: json['name'] as String,
-    desc: json['desc'] as String? ?? '',
-    nation: json['nation'] as String? ?? 'All',
-    era: json['era'] as String? ?? 'All',
-    occupation: json['occupation'] as String? ?? 'All',
-    category: json['category'] as String? ?? 'All',
-  );
+        id: json['id'] as String,
+        name: json['name'] as String,
+        desc: json['desc'] as String? ?? '',
+        nation: json['nation'] as String? ?? 'All',
+        era: json['era'] as String? ?? 'All',
+        occupation: json['occupation'] as String? ?? 'All',
+        category: json['category'] as String? ?? 'All',
+      );
 }
 
 class HeritageCatalog {
@@ -205,13 +219,12 @@ class HeritageCatalog {
     required this.items,
   });
 
-  List<String> get counties =>
-      items
-          .map((i) => i.county)
-          .where((c) => c != 'All Counties')
-          .toSet()
-          .toList()
-        ..sort();
+  List<String> get counties => items
+      .map((i) => i.county)
+      .where((c) => c != 'All Counties')
+      .toSet()
+      .toList()
+    ..sort();
 
   HeritageCategory? categoryById(String id) {
     for (final c in categories) {

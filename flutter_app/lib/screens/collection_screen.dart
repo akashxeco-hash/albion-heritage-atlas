@@ -35,7 +35,9 @@ class _CollectionScreenState extends State<CollectionScreen> {
       children: [
         Text(
           'My Collection',
-          style: Theme.of(context).textTheme.headlineSmall
+          style: Theme.of(context)
+              .textTheme
+              .headlineSmall
               ?.copyWith(fontFamily: 'Georgia', fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
@@ -80,8 +82,19 @@ class _CollectionScreenState extends State<CollectionScreen> {
             if (item == null) return const SizedBox.shrink();
             final rec = widget.collection[id]!;
             return Card(
-              margin: const EdgeInsets.only(bottom: 8),
+              margin: const EdgeInsets.only(bottom: 10),
               child: ListTile(
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    item.image,
+                    width: 62,
+                    height: 52,
+                    fit: BoxFit.cover,
+                  ),
+                ),
                 title: Text(
                   item.title,
                   style: const TextStyle(

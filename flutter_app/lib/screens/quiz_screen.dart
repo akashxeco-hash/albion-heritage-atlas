@@ -40,17 +40,17 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     final pool = _pool;
-    final cats = widget.catalog.quizQuestions
-        .map((q) => q.category)
-        .toSet()
-        .toList();
+    final cats =
+        widget.catalog.quizQuestions.map((q) => q.category).toSet().toList();
 
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         Text(
           'Heritage Quiz',
-          style: Theme.of(context).textTheme.headlineSmall
+          style: Theme.of(context)
+              .textTheme
+              .headlineSmall
               ?.copyWith(fontFamily: 'Georgia', fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
@@ -130,9 +130,9 @@ class _QuizScreenState extends State<QuizScreen> {
                   Text(
                     'Final Score: $_score / ${pool.length}',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontFamily: 'Georgia',
-                      fontWeight: FontWeight.w700,
-                    ),
+                          fontFamily: 'Georgia',
+                          fontWeight: FontWeight.w700,
+                        ),
                   ),
                   const SizedBox(height: 12),
                   FilledButton(
@@ -160,11 +160,11 @@ class _QuizScreenState extends State<QuizScreen> {
                       const SizedBox(height: 8),
                       Text(
                         cur.question,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              fontFamily: 'Georgia',
-                              fontWeight: FontWeight.w700,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontFamily: 'Georgia',
+                                  fontWeight: FontWeight.w700,
+                                ),
                       ),
                       const SizedBox(height: 12),
                       ...List.generate(cur.options.length, (i) {
