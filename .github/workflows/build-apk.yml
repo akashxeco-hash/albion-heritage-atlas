@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -32,42 +32,81 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Configure release keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "ERROR: RELEASE_KEYSTORE_BASE64 secret is missing!"
+            exit 1
+          fi
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+          cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=release.jks
+          EOF
+
       - name: Install dependencies
         run: flutter pub get
 
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos
 
-      - name: Build Android Release APK
-        run: flutter build apk --release
-
-      - name: Rename APK asset
+      - name: Build Universal & ARM64 Release APKs
         run: |
           mkdir -p ../dist
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.0.apk
-          ls -lh ../dist/albion-heritage-atlas-v1.0.0.apk
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.1.apk
+          flutter build apk --release --target-platform android-arm64
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.1-arm64.apk
+          rm -f android/app/release.jks android/key.properties
 
-      - name: Upload workflow artifact
+      - name: Verify APK signatures (v1 + v2 + v3) and 16KB alignment
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
+          for APK in ../dist/albion-heritage-atlas-v1.0.1.apk ../dist/albion-heritage-atlas-v1.0.1-arm64.apk; do
+            echo "=== Verifying $APK ==="
+            "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 4 "$APK"
+            OUT=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose --print-certs "$APK")
+            echo "$OUT"
+            echo "$OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
+            echo "$OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
+            echo "$OUT" | grep -q "Verified using v3 scheme (APK Signature Scheme v3): true"
+            "$ANDROID_HOME/build-tools/$BT/aapt" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdk|native-code"
+          done
+          ls -lh ../dist/
+
+      - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: albion-heritage-atlas-apk
-          path: dist/albion-heritage-atlas-v1.0.0.apk
+          name: albion-heritage-atlas-v1.0.1-apks
+          path: dist/*.apk
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release v1.0.1
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Albion Heritage Atlas v1.0.0 (Android APK)
+          tag_name: v1.0.1
+          name: Albion Heritage Atlas v1.0.1 (Android APK — Properly Signed)
+          make_latest: "true"
           body: |
-            Download **albion-heritage-atlas-v1.0.0.apk** below to install **Albion Heritage Atlas** on Android.
+            Download the APK for your Android phone below:
+            - **Recommended for modern Android phones (smaller & faster):** `albion-heritage-atlas-v1.0.1-arm64.apk`
+            - **Universal APK (all Android devices: arm64, armeabi-v7a, x86_64):** `albion-heritage-atlas-v1.0.1.apk`
 
-            ### Highlights
-            - 122 curated entries across 13 categories (England, Scotland, Wales & Northern Ireland)
-            - Includes all 16 **Victorian Morals** virtues with illustrated reference chart
-            - 5-layer Focus Mode (Nation, Historic County, Era, Occupation, Category) & Single-Card Reader
-            - Interactive layered UK map
-            - 6 guided Study Paths & 21-question Heritage Quiz
-            - Offline Collection tracker with personal notes & verified official / Amazon UK links
-          files: dist/albion-heritage-atlas-v1.0.0.apk
+            ### What Was Fixed in v1.0.1
+            - Signed with a dedicated **release certificate** (`CN=Albion Heritage Atlas`) instead of the default debug certificate
+            - Enabled **all three APK signature schemes (v1 JAR + v2 + v3)** for full compatibility with Android 7–16 and strict OEM installers (OnePlus/OxygenOS, Oppo/ColorOS, Vivo, Realme, Samsung)
+            - Set `targetSdkVersion = 35` (Android 15) and verified **16 KB page alignment** (`zipalign -c -P 16 4`)
+            - Bumped `versionCode` to `2` (`versionName` `1.0.1`) and added a smaller ARM64 build
+
+            > If you downloaded an earlier build, delete the old `.apk` file from your Downloads folder and uninstall any partial copy before installing `v1.0.1`.
+          files: |
+            dist/albion-heritage-atlas-v1.0.1.apk
+            dist/albion-heritage-atlas-v1.0.1-arm64.apk
           draft: false
           prerelease: false

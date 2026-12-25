@@ -4,7 +4,9 @@ A comprehensive reference app exploring **traditional British and Christian heri
 
 ## Download Android APK
 
-Get the latest release APK directly from **[GitHub Releases](https://github.com/akashxeco-hash/albion-heritage-atlas/releases/latest)** (`albion-heritage-atlas-v1.0.0.apk`).
+Get the latest properly signed release APK directly from **[GitHub Releases](https://github.com/akashxeco-hash/albion-heritage-atlas/releases/latest)**:
+- **`albion-heritage-atlas-v1.0.1-arm64.apk`** — recommended for modern Android phones (smaller download)
+- **`albion-heritage-atlas-v1.0.1.apk`** — universal APK (all Android architectures)
 
 ## What's Inside
 
