@@ -1,8 +1,8 @@
 {
   "app": {
-    "name": "Midnight White",
+    "name": "White",
     "subtitle": "British Heritage, Fine Art & Virtue",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "nations": [
       "England",
       "Scotland",

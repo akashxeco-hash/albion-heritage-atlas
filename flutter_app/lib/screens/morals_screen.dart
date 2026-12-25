@@ -436,7 +436,7 @@ class _MoralsScreenState extends State<MoralsScreen> {
                         title: 'Victorian Morals — Illustrated Charter',
                         artist: 'Complete 16-Virtue Reference Plate',
                         date: '1837–1901 Tradition',
-                        museum: 'Midnight White Archive',
+                        museum: 'White Archive',
                       ),
                       heroTag: 'charter-full',
                     ),

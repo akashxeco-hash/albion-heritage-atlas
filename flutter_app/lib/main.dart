@@ -37,7 +37,7 @@ class _MidnightWhiteAppState extends State<MidnightWhiteApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Midnight White',
+      title: 'White',
       debugShowCheckedModeBanner: false,
       theme: HeritageTheme.light(),
       darkTheme: HeritageTheme.dark(),
@@ -190,7 +190,7 @@ class _HomeShellState extends State<HomeShell> {
                 ),
                 const SizedBox(width: 10),
                 const Text(
-                  'Midnight White',
+                  'White',
                   style: TextStyle(
                     fontFamily: 'Georgia',
                     fontWeight: FontWeight.w700,
@@ -296,12 +296,12 @@ class _HomeShellState extends State<HomeShell> {
                     ),
                     const SizedBox(height: 18),
                     const Text(
-                      'MIDNIGHT WHITE',
+                      'WHITE',
                       style: TextStyle(
                         fontFamily: 'Georgia',
-                        fontSize: 22,
+                        fontSize: 24,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 3.4,
+                        letterSpacing: 5.0,
                         color: HeritageTheme.midnightInk,
                         decoration: TextDecoration.none,
                       ),

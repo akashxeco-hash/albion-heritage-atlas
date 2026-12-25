@@ -42,7 +42,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   final List<Map<String, String>> _heroes = const [
     {
-      'kicker': 'MIDNIGHT WHITE · BRITISH HERITAGE',
+      'kicker': 'WHITE · BRITISH HERITAGE',
       'title': 'Timeless Faith,\nArt & Tradition',
       'sub': '122 curated works · 20 museum paintings · Live CARTO UK Atlas',
       'image': 'assets/images/hero_heritage_painting.jpg',
