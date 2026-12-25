@@ -61,15 +61,15 @@ jobs:
         run: |
           mkdir -p ../dist
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.1.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2.apk
           flutter build apk --release --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.1-arm64.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.2-arm64.apk
           rm -f android/app/release.jks android/key.properties
 
       - name: Verify APK signatures (v1 + v2 + v3) and 16KB alignment
         run: |
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
-          for APK in ../dist/albion-heritage-atlas-v1.0.1.apk ../dist/albion-heritage-atlas-v1.0.1-arm64.apk; do
+          for APK in ../dist/albion-heritage-atlas-v1.0.2.apk ../dist/albion-heritage-atlas-v1.0.2-arm64.apk; do
             echo "=== Verifying $APK ==="
             "$ANDROID_HOME/build-tools/$BT/zipalign" -c -P 16 4 "$APK"
             OUT=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose --print-certs "$APK")
@@ -84,29 +84,30 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: albion-heritage-atlas-v1.0.1-apks
+          name: albion-heritage-atlas-v1.0.2-apks
           path: dist/*.apk
 
-      - name: Publish GitHub Release v1.0.1
+      - name: Publish GitHub Release v1.0.2
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: Albion Heritage Atlas v1.0.1 (Android APK — Properly Signed)
+          tag_name: v1.0.2
+          name: Albion Heritage Atlas v1.0.2 (Android APK — Properly Signed)
           make_latest: "true"
           body: |
             Download the APK for your Android phone below:
-            - **Recommended for modern Android phones (smaller & faster):** `albion-heritage-atlas-v1.0.1-arm64.apk`
-            - **Universal APK (all Android devices: arm64, armeabi-v7a, x86_64):** `albion-heritage-atlas-v1.0.1.apk`
+            - **Recommended for modern Android phones (smaller & faster):** `albion-heritage-atlas-v1.0.2-arm64.apk`
+            - **Universal APK (all Android devices: arm64, armeabi-v7a, x86_64):** `albion-heritage-atlas-v1.0.2.apk`
 
-            ### What Was Fixed in v1.0.1
+            ### What Was Fixed in v1.0.2
             - Signed with a dedicated **release certificate** (`CN=Albion Heritage Atlas`) instead of the default debug certificate
             - Enabled **all three APK signature schemes (v1 JAR + v2 + v3)** for full compatibility with Android 7–16 and strict OEM installers (OnePlus/OxygenOS, Oppo/ColorOS, Vivo, Realme, Samsung)
             - Set `targetSdkVersion = 35` (Android 15) and verified **16 KB page alignment** (`zipalign -c -P 16 4`)
-            - Bumped `versionCode` to `2` (`versionName` `1.0.1`) and added a smaller ARM64 build
+            - Bumped `versionCode` to `3` (`versionName` `1.0.2`) and added a smaller ARM64 build
+            - Added the new **White Knight** adaptive & round Android launcher icon and in-app emblem
 
-            > If you downloaded an earlier build, delete the old `.apk` file from your Downloads folder and uninstall any partial copy before installing `v1.0.1`.
+            > If you downloaded an earlier build, delete the old `.apk` file from your Downloads folder and uninstall any partial copy before installing `v1.0.2`.
           files: |
-            dist/albion-heritage-atlas-v1.0.1.apk
-            dist/albion-heritage-atlas-v1.0.1-arm64.apk
+            dist/albion-heritage-atlas-v1.0.2.apk
+            dist/albion-heritage-atlas-v1.0.2-arm64.apk
           draft: false
           prerelease: false
