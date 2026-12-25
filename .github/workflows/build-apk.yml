@@ -1,0 +1,73 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flutter_app
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Build Android Release APK
+        run: flutter build apk --release
+
+      - name: Rename APK asset
+        run: |
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/albion-heritage-atlas-v1.0.0.apk
+          ls -lh ../dist/albion-heritage-atlas-v1.0.0.apk
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: albion-heritage-atlas-apk
+          path: dist/albion-heritage-atlas-v1.0.0.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Albion Heritage Atlas v1.0.0 (Android APK)
+          body: |
+            Download **albion-heritage-atlas-v1.0.0.apk** below to install **Albion Heritage Atlas** on Android.
+
+            ### Highlights
+            - 122 curated entries across 13 categories (England, Scotland, Wales & Northern Ireland)
+            - Includes all 16 **Victorian Morals** virtues with illustrated reference chart
+            - 5-layer Focus Mode (Nation, Historic County, Era, Occupation, Category) & Single-Card Reader
+            - Interactive layered UK map
+            - 6 guided Study Paths & 21-question Heritage Quiz
+            - Offline Collection tracker with personal notes & verified official / Amazon UK links
+          files: dist/albion-heritage-atlas-v1.0.0.apk
+          draft: false
+          prerelease: false

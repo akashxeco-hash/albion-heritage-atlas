@@ -1,0 +1,19 @@
+# Flutter & Dart
+flutter_app/build/
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins*
+flutter_app/.packages
+flutter_app/pubspec.lock
+flutter_app/android/.gradle/
+flutter_app/android/local.properties
+flutter_app/android/app/build/
+flutter_app/android/captures/
+flutter_app/android/key.properties
+*.iml
+
+# Node & OS
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.env*

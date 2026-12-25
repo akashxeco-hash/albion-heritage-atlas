@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Albion Heritage Atlas — Traditional British &amp; Christian Heritage</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  .font-serif-display { font-family: Georgia, "Times New Roman", Palatino, serif; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  }
+  .map-pin { cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease; transform-box: fill-box; transform-origin: center; }
+  .map-pin:hover { transform: scale(1.38); }
+  .map-region { cursor: pointer; transition: opacity 0.15s ease, fill-opacity 0.15s ease; }
+  .map-region:hover { fill-opacity: 0.42; }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+
+<!-- Top Editorial Header -->
+<header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6">
+    <div class="flex items-center justify-between gap-3 py-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--card)] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 2v20M5 9h14M8 3h8M7 21h10" stroke-linecap="round"/>
+            <circle cx="12" cy="9" r="3" fill="currentColor" fill-opacity="0.16"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif-display text-base sm:text-lg font-semibold tracking-tight leading-tight truncate">Albion Heritage Atlas</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">Traditional British &amp; Christian Heritage across the United Kingdom</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-quick-search" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+          <span class="hidden sm:inline">Search</span>
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          <span id="hdr-collection-count" class="tabular-nums font-medium">0</span>
+          <span class="text-[var(--muted-foreground)] hidden sm:inline">saved</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Tabs -->
+    <nav id="main-nav" class="flex items-center gap-1 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 pb-0" aria-label="Primary navigation">
+      <button data-tab="explore" class="nav-tab whitespace-nowrap px-3 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors">Explore</button>
+      <button data-tab="focus" class="nav-tab whitespace-nowrap px-3 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors">Focus Mode</button>
+      <button data-tab="map" class="nav-tab whitespace-nowrap px-3 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors">UK Map</button>
+      <button data-tab="learn" class="nav-tab whitespace-nowrap px-3 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors">Learn</button>
+      <button data-tab="quiz" class="nav-tab whitespace-nowrap px-3 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors">Quiz</button>
+      <button data-tab="collection" class="nav-tab whitespace-nowrap px-3 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors">Collection</button>
+    </nav>
+  </div>
+</header>
+
+<!-- Main Content Container -->
+<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20">
+  <section id="view-explore" class="fade-in space-y-5"></section>
+  <section id="view-focus" class="fade-in hidden space-y-5"></section>
+  <section id="view-map" class="fade-in hidden space-y-5"></section>
+  <section id="view-learn" class="fade-in hidden space-y-5"></section>
+  <section id="view-quiz" class="fade-in hidden space-y-5"></section>
+  <section id="view-collection" class="fade-in hidden space-y-5"></section>
+</main>
+
+<!-- Item Detail Sheet / Modal -->
+<div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/55 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl shadow-2xl">
+    <div id="detail-modal-body" class="p-4 sm:p-6 space-y-4"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="border-t border-[var(--border)] bg-[var(--card)]/40">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+    <p><strong class="text-[var(--foreground)] font-serif-display">Albion Heritage Atlas</strong> — Curated reference to traditional British &amp; Christian heritage across England, Scotland, Wales &amp; Northern Ireland.</p>
+    <p id="footer-stats" class="tabular-nums shrink-0"></p>
+  </div>
+</footer>
+
+<script>
+// ---------- Compact Dataset Constructors ----------
+const amz = (q, label = "Amazon UK") => ({ label, url: "https://www.amazon.co.uk/s?k=" + encodeURIComponent(q), type: "store" });
+const off = (url, label = "Official Site") => ({ label, url, type: "official" });
+const mk = (id, title, subtitle, category, nation, region, county, era, occupations, year, summary, christianHeritageNote, etiquetteOrTip, tags, mapCoords, links) =>
+  ({ id, title, subtitle, category, nation, region, county, era, occupations, year, summary, christianHeritageNote, etiquetteOrTip, tags, mapCoords, links });
+
+const CATEGORIES = [
+  { id: "literature", name: "Literature & Poetry", short: "Literature", desc: "Epics, novels, verse, and Christian allegories across the Isles." },
+  { id: "hymns", name: "Hymns & Carols", short: "Hymns", desc: "Congregational hymnody, cathedral evensong, and seasonal carols." },
+  { id: "music", name: "Music & Opera", short: "Music", desc: "Choral polyphony, symphonies, comic opera, and traditional folk." },
+  { id: "screen", name: "Cinema, TV & Radio", short: "Screen", desc: "Classic British film, heritage television, and broadcast institutions." },
+  { id: "games", name: "Video Games", short: "Games", desc: "British-crafted interactive worlds rooted in landscape and folklore." },
+  { id: "festivals", name: "Festivals & Christmas", short: "Festivals", desc: "The Christian liturgical calendar, patron saints, and folk customs." },
+  { id: "royal", name: "Royal Traditions", short: "Royal", desc: "Coronations, sacred regalia, broadcasts, and ceremonial pageantry." },
+  { id: "architecture", name: "Architecture & Sites", short: "Sites", desc: "Cathedrals, abbeys, castles, parish churches, and stone wonders." },
+  { id: "food", name: "Food & Drink", short: "Food", desc: "Sunday roasts, seasonal bakes, regional cheeses, teas, and ales." },
+  { id: "sports", name: "Sports & Pastimes", short: "Sports", desc: "Cricket, rugby, rowing, golf, Highland games, and campanology." },
+  { id: "civic", name: "Pubs, Clubs & Civic", short: "Civic", desc: "Coaching inns, parish guilds, choral societies, and learned clubs." },
+  { id: "etiquette", name: "Etiquette & Country Code", short: "Etiquette", desc: "Proper manners, dining, correspondence, dress, and footpaths." },
+  { id: "morals", name: "Victorian Morals", short: "Morals", desc: "The 16 classic virtues: faith, discipline, honour, and self-control." }
+];
+
+const ERAS = [
+  "Anglo-Saxon & Early Christian (500–1066)",
+  "Medieval (1066–1485)",
+  "Tudor & Stuart (1485–1714)",
+  "Georgian & Enlightenment (1714–1837)",
+  "Victorian & Edwardian (1837–1914)",
+  "Modern Heritage (1914–Present)"
+];
+
+const OCCUPATIONS = [
+  "Clergy & Choir", "Poet & Scholar", "Composer & Musician",
+  "Statesman & Monarch", "Craftsman & Guildsman", "Farmer & Countryman",
+  "Household & Host", "Naturalist & Sportsman", "Mariner & Traveller"
+];
+
+const NATIONS = ["England", "Scotland", "Wales", "Northern Ireland", "All Britain"];
+
+const PRESETS = [
+  { id: "morals", name: "Victorian Morals", desc: "16 virtues of faith & honour", nation: "All", era: "All", occupation: "All", category: "morals" },
+  { id: "all", name: "All Britain Overview", desc: "All 4 nations, eras & categories", nation: "All", era: "All", occupation: "All", category: "All" },
+  { id: "choir", name: "Cathedral & Choir", desc: "Hymns, Evensong & sacred stone", nation: "All", era: "All", occupation: "Clergy & Choir", category: "All" },
+  { id: "scotland", name: "Scottish Heritage", desc: "Iona, Burns, Kirk & Highlands", nation: "Scotland", era: "All", occupation: "All", category: "All" },
+  { id: "wales", name: "Welsh Chapel & Coast", desc: "Choirs, Eisteddfod & Cadw sites", nation: "Wales", era: "All", occupation: "All", category: "All" },
+  { id: "ulster", name: "Northern Ireland", desc: "Armagh, St Patrick & Ulster", nation: "Northern Ireland", era: "All", occupation: "All", category: "All" },
+  { id: "victorian", name: "Victorian & Edwardian", desc: "Dickens, Tea, Wimbledon & Hymns", nation: "All", era: "Victorian & Edwardian (1837–1914)", occupation: "All", category: "All" },
+  { id: "country", name: "Countryside & Manners", desc: "Parish life, pubs & Country Code", nation: "All", era: "All", occupation: "Household & Host", category: "All" }
+];
+
+const MAP_REGIONS = [
+  { id: "Scotland", capital: "Edinburgh", patron: "St Andrew (30 Nov)", summary: "Celtic monasticism on Iona, St Andrews links, Burns Night, Kirk psalmody, Highland Games, and Edinburgh's Royal Mile." },
+  { id: "England", capital: "London", patron: "St George (23 Apr)", summary: "Gothic cathedrals, Tudor polyphony, Shakespeare, King's College carols, afternoon tea, cricket, and the Cotswolds." },
+  { id: "Wales", capital: "Cardiff", patron: "St David (1 Mar)", summary: "Male voice choirs, Eisteddfod strict-metre verse, chapel hymnody, St Davids Cathedral, Conwy Castle, and Welsh cawl." },
+  { id: "Northern Ireland", capital: "Belfast", patron: "St Patrick (17 Mar)", summary: "Armagh's twin hilltop cathedrals, St Patrick's Way, Ulster hymn writers, griddle soda bread, and warm farmhouse hospitality." }
+];
+
+const ITEMS = [
+  // LITERATURE
+  mk("lit-beowulf","Beowulf","Anonymous Old English Epic","literature","England","East Anglia & Kent","Suffolk",ERAS[0],["Poet & Scholar","Statesman & Monarch"],"c. 700–1000","The foundational heroic poem of Old English literature, weaving Germanic hall-culture with a distinctly Christian moral frame of Providence, stewardship, and mortal humility.","Preserved in the Nowell Codex, the poet repeatedly attributes victory and justice to the Almighty Father rather than blind fate.","Read Seamus Heaney's or J.R.R. Tolkien's translation aloud to appreciate the four-beat alliterative rhythm.",["Old English","Epic","Manuscript"],{x:510,y:540},[amz("Beowulf Seamus Heaney translation"),off("https://www.bl.uk/","British Library")]),
+  mk("lit-canterbury-tales","The Canterbury Tales","Geoffrey Chaucer","literature","England","London & Kent","Kent",ERAS[1],["Poet & Scholar","Clergy & Choir","Mariner & Traveller"],"c. 1387–1400","A vivid portrait of medieval English society told by pilgrims travelling from Southwark's Tabard Inn to the shrine of St Thomas Becket at Canterbury Cathedral.","Structured around Christian pilgrimage and concluding with Chaucer's Retraction asking mercy for his worldly tales.","The Pilgrims' Way from Winchester or Southwark to Canterbury remains one of Britain's classic heritage walks.",["Middle English","Pilgrimage","Verse"],{x:495,y:608},[amz("The Canterbury Tales Penguin Classics"),off("https://www.canterbury-cathedral.org/","Canterbury Cathedral")]),
+  mk("lit-king-james-bible","The King James Bible","Authorised Version (1611)","literature","All Britain","Oxford, Cambridge & Westminster","Oxfordshire",ERAS[2],["Clergy & Choir","Poet & Scholar","Statesman & Monarch"],"1611","Translated by 47 scholars across Westminster, Oxford, and Cambridge, it shaped English prose, cadence, idiom, and public worship for over four centuries.","Cornerstone of Anglican liturgy, literary allusion, and British constitutional history; drew heavily on William Tyndale's 1526 translation.","Compare Psalm 23 and 1 Corinthians 13 in the 1611 cadence alongside the 1662 Book of Common Prayer.",["Scripture","Prose","Reformation"],{x:405,y:575},[amz("King James Bible Cambridge University Press"),off("https://www.westminster-abbey.org/","Westminster Abbey")]),
+  mk("lit-shakespeare-folios","The First Folio","William Shakespeare","literature","England","Warwickshire & London","Warwickshire",ERAS[2],["Poet & Scholar","Craftsman & Guildsman"],"1623","Thirty-six plays compiled by Shakespeare's colleagues Heminges and Condell, preserving Macbeth, The Tempest, Twelfth Night, and the English history cycle.","Steeped in the Book of Common Prayer and English Bible, exploring mercy, repentance, conscience, and rightful kingship.","See an outdoor summer performance or visit Holy Trinity Church in Stratford-upon-Avon.",["Drama","Elizabethan","Stratford"],{x:388,y:532},[amz("William Shakespeare Complete Works Arden"),off("https://www.rsc.org.uk/","Royal Shakespeare Company")]),
+  mk("lit-pilgrims-progress","The Pilgrim's Progress","John Bunyan","literature","England","Bedfordshire","Bedfordshire",ERAS[2],["Clergy & Choir","Craftsman & Guildsman","Poet & Scholar"],"1678","Written during Bunyan's imprisonment in Bedford, this Christian allegory following Christian to the Celestial City became one of the most widely read books in English.","Coined 'Vanity Fair', 'Slough of Despond', and 'Delectable Mountains', and inspired the hymn 'He Who Would Valiant Be'.","Notice how Bunyan grounds cosmic theology in plain Bedfordshire roads, hills, and rural trades.",["Allegory","Devotional","Bedford"],{x:430,y:548},[amz("The Pilgrims Progress Oxford Worlds Classics"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("lit-pride-prejudice","Pride and Prejudice","Jane Austen","literature","England","Hampshire & Bath","Hampshire",ERAS[3],["Household & Host","Poet & Scholar"],"1813","Sharp-eyed Georgian novel of country parishes, assemblies, estate stewardship, self-knowledge, and social conduct written by a Hampshire clergyman's daughter.","Reflects Anglican moral virtues of humility, duty, charity, and honest amendment of character.","Observe how letter-writing, morning calls, and polite reserve function as instruments of character.",["Regency","Novel","Hampshire"],{x:388,y:612},[amz("Pride and Prejudice Penguin Clothbound"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("lit-christmas-carol","A Christmas Carol","Charles Dickens","literature","England","London","Greater London",ERAS[4],["Poet & Scholar","Household & Host","Clergy & Choir"],"1843","Dickens's enduring novella transformed Victorian Christmas into a season of hearth, repentance, reconciliation, charitable generosity, and family feasting.","Rooted in the Christian call to care for the poor; Scrooge's conversion embodies mercy and rebirth on Christmas morning.","Traditional custom: read the novella aloud on Christmas Eve beside candlelight and mince pies.",["Victorian","Christmas","London"],{x:452,y:592},[amz("A Christmas Carol Arthur Rackham"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("lit-burns-poems","Poems, Chiefly in the Scottish Dialect","Robert Burns","literature","Scotland","Ayrshire","Ayrshire",ERAS[3],["Farmer & Countryman","Poet & Scholar"],"1786","The Kilmarnock Edition launched Scotland's national bard, celebrating rural dignity, Kirk life, friendship, and Scots tongue in 'The Cotter's Saturday Night' and 'Auld Lang Syne'.","'The Cotter's Saturday Night' paints a tender portrait of a Scottish farming family gathering for evening Bible reading and psalm singing.","Recited every 25 January at Burns Suppers alongside the Selkirk Grace.",["Scots","Poetry","Ayrshire"],{x:270,y:292},[amz("Robert Burns Complete Poems"),off("https://www.nts.org.uk/visit/places/robert-burns-birthplace-museum","Burns Birthplace Museum")]),
+  mk("lit-under-milk-wood","Under Milk Wood","Dylan Thomas","literature","Wales","Carmarthenshire","Carmarthenshire",ERAS[5],["Poet & Scholar","Clergy & Choir","Mariner & Traveller"],"1954","A lyrical BBC radio 'play for voices' following a single spring day in the fictional Welsh coastal village of Llareggub, steeped in chapel cadence and sea air.","Echoes Welsh Nonconformist chapel rhetoric, biblical imagery, and the warmth of tight-knit parish community life.","Listen to the historic 1954 BBC recording featuring Richard Burton as First Voice.",["Radio Play","Welsh","Poetry"],{x:238,y:572},[amz("Under Milk Wood Dylan Thomas BBC"),off("https://cadw.gov.wales/visit","Cadw Heritage")]),
+  mk("lit-narnia-lotr","The Inklings: Narnia & Middle-earth","C.S. Lewis & J.R.R. Tolkien","literature","All Britain","Oxford & Belfast","Oxfordshire",ERAS[5],["Poet & Scholar","Clergy & Choir"],"1937–1956","Meeting weekly at The Eagle and Child pub in Oxford, Lewis (born in Belfast) and Tolkien created the defining Christian mythopoeic works of modern Britain.","Draws on Northern legend, Catholic and Anglican theology, sacrificial love, fellowship, and hope beyond despair.","Pair Narnia and The Lord of the Rings with Lewis's Mere Christianity for full context.",["Oxford","Mythopoeia","Fantasy"],{x:405,y:572},[amz("C S Lewis Chronicles of Narnia box set"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+
+  // HYMNS & CAROLS
+  mk("hym-jerusalem","Jerusalem (And Did Those Feet)","William Blake & Sir Hubert Parry","hymns","England","London & Sussex","Sussex",ERAS[5],["Composer & Musician","Poet & Scholar","Clergy & Choir"],"1916","Set by Parry during WWI to Blake's 1804 preface to Milton, 'Jerusalem' became England's unofficial anthem, sung at the Last Night of the Proms, cathedrals, and weddings.","References the medieval Glastonbury legend that Christ visited England, turning the poem into a prayer for spiritual renewal.","Traditionally sung in unison in the opening stanza, soaring with full choir and organ in the second.",["Anthem","Proms","Parry"],{x:438,y:635},[amz("Hubert Parry Jerusalem choral CD"),off("https://www.bbc.co.uk/proms","BBC Proms")]),
+  mk("hym-abide-with-me","Abide with Me","Henry Francis Lyte & W.H. Monk","hymns","England","Devon","Devon",ERAS[4],["Clergy & Choir","Composer & Musician"],"1847","Written by an Anglican clergyman in Brixham shortly before his death; sung at Remembrance services, Royal memorials, and before every FA Cup Final at Wembley since 1927.","Draws on Luke 24:29 ('Abide with us: for it is toward evening, and the day is far spent') on the road to Emmaus.","Stand quietly during the opening verse at Remembrance Sunday observances.",["FA Cup","Remembrance","Victorian"],{x:272,y:665},[amz("The New English Hymnal"),off("https://www.westminster-abbey.org/","Westminster Abbey")]),
+  mk("hym-guide-me","Guide Me, O Thou Great Redeemer","William Williams & John Hughes (Cwm Rhondda)","hymns","Wales","South Wales Valleys","Glamorgan",ERAS[3],["Clergy & Choir","Composer & Musician"],"1745 / 1907","Wales's most beloved hymn, written in Welsh as 'Arglwydd, arwain trwy'r anialwch' and set to John Hughes's tune Cwm Rhondda, echoing from chapels to rugby stadiums.","Reimagines the Exodus journey through the wilderness toward the promised land as the Christian pilgrim's life.","Listen for the soaring bass echo on 'Bread of heaven / Feed me till I want no more'.",["Welsh Hymn","Chapel","Rugby"],{x:278,y:588},[amz("Welsh Male Voice Choir Cwm Rhondda CD"),off("https://cadw.gov.wales/visit","Cadw Heritage")]),
+  mk("hym-amazing-grace","Amazing Grace","John Newton","hymns","England","Buckinghamshire","Buckinghamshire",ERAS[3],["Clergy & Choir","Mariner & Traveller"],"1779","Written by the Anglican curate of Olney—a former ship's captain turned ardent abolitionist alongside William Wilberforce—for his New Year's Day sermon in 1773.","Originally titled 'Faith's Review and Expectation', expressing gratitude for repentance, mercy, and redemption.","In Olney, the Cowper & Newton Museum preserves Newton's study and hymn-writing legacy.",["Olney Hymns","Redemption","Georgian"],{x:420,y:555},[amz("Amazing Grace John Newton biography"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("hym-nine-lessons","A Festival of Nine Lessons and Carols","King's College Chapel, Cambridge","hymns","England","East Anglia","Cambridgeshire",ERAS[5],["Clergy & Choir","Composer & Musician"],"1918","Held every Christmas Eve in King's College Chapel and broadcast worldwide by the BBC since 1928, pairing nine Bible readings with Tudor, Victorian, and newly commissioned carols.","Originated by Dean Eric Milner-White (adapted from Bishop Benson's 1880 Truro service) to tell 'the tale of the loving purposes of God'.","Always opens with a lone treble singing verse one of 'Once in Royal David's City' unaccompanied.",["Christmas Eve","Cambridge","Radio 4"],{x:470,y:538},[amz("Carols from Kings College Cambridge CD"),off("https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols","King's College Cambridge")]),
+  mk("hym-once-in-royal","Once in Royal David's City","Cecil Frances Alexander","hymns","Northern Ireland","Ulster","Tyrone",ERAS[4],["Clergy & Choir","Poet & Scholar"],"1848","Written by Ulster hymn-writer Cecil Frances Alexander (wife of the Bishop of Derry and later Archbishop of Armagh) in Hymns for Little Children.","Crafted to explain 'born of the Virgin Mary' from the Apostles' Creed to children in plain, lyrical language.","Alexander also wrote 'All Things Bright and Beautiful' and 'There Is a Green Hill Far Away'.",["Carols","Ulster","Choral"],{x:168,y:392},[amz("Hymns for Little Children Cecil Frances Alexander"),off("https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols","King's College Cambridge")]),
+  mk("hym-bleak-midwinter","In the Bleak Midwinter","Christina Rossetti (Holst & Darke)","hymns","England","London & Cotswolds","Gloucestershire",ERAS[4],["Poet & Scholar","Composer & Musician"],"1872 / 1906","One of the finest English winter carols, pairing Rossetti's crystalline verse with Gustav Holst's 'Cranham' melody or Harold Darke's poignant cathedral setting.","Turns from snowbound English winter to humble devotion: 'Yet what I can I give Him: Give my heart.'","Holst composed his tune in 1906 for the village parish of Cranham in the Cotswolds.",["Christmas","Cotswolds","Poetry"],{x:352,y:570},[amz("Choir of Kings College In the Bleak Midwinter"),off("https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols","King's College Cambridge")]),
+  mk("hym-dear-lord-father","Dear Lord and Father of Mankind","Tune: Repton (Sir Hubert Parry)","hymns","England","Derbyshire","Derbyshire",ERAS[4],["Clergy & Choir","Composer & Musician"],"1888","Consistently voted Britain's favourite hymn; Parry's contemplative tune Repton carries verses celebrating stillness, forgiveness, and peace amidst life's fever.","Alludes to Elijah hearing the 'still small voice of calm' at Mount Horeb (1 Kings 19).","A staple of BBC Songs of Praise and quiet Sunday Evensong across Britain.",["Evensong","Parry","Hymnody"],{x:376,y:478},[amz("Best Loved British Hymns CD"),off("https://www.westminster-abbey.org/","Westminster Abbey")]),
+  mk("hym-crimond","The Lord's My Shepherd (Crimond)","Scottish Psalter 1650 & J.S. Irvine","hymns","Scotland","Aberdeenshire","Aberdeenshire",ERAS[2],["Clergy & Choir","Composer & Musician"],"1650 / 1872","Scottish metrical setting of Psalm 23 sung to the haunting Aberdeenshire tune 'Crimond', famed for its descant at the 1947 Royal Wedding.","Reflects Scotland's rich Presbyterian metrical psalmody tradition stretching back to the Reformation.","Compare restrained unaccompanied Kirk singing with full cathedral organ settings.",["Psalm 23","Scotland","Psalter"],{x:352,y:195},[amz("Scottish Psalter Crimond CD"),off("https://www.nts.org.uk/visit","National Trust for Scotland")]),
+  mk("hym-be-thou-my-vision","Be Thou My Vision","Old Irish Hymn (Slane)","hymns","Northern Ireland","Ulster","Armagh",ERAS[0],["Clergy & Choir","Poet & Scholar"],"c. 6th–8th c.","Attributed to St Dallán Forgaill and translated by Mary Byrne and Eleanor Hull, sung to the serene melody 'Slane' across British and Irish churches.","Classic Celtic Christian prayer invoking Christ as 'High King of Heaven', protector, and wisdom.","Often sung with gentle harp or acoustic strings as well as cathedral choir.",["Celtic","Early Christian","Hymn"],{x:182,y:412},[amz("Celtic Hymns Be Thou My Vision"),off("https://discovernorthernireland.com/","Discover Northern Ireland")]),
+
+  // MUSIC & OPERA
+  mk("mus-tallis-spem","Spem in alium","Thomas Tallis","music","England","Kent & London","Kent",ERAS[2],["Composer & Musician","Clergy & Choir"],"c. 1570","An astonishing 40-part Renaissance motet written for eight choirs of five voices each, towering as a supreme peak of European sacred polyphony.","Composed for the Chapel Royal under Queen Elizabeth I; its Latin text prays for deliverance in God alone.","Best experienced live in the round inside a vaulted stone cathedral or abbey.",["Tudor","Polyphony","Choral"],{x:468,y:602},[amz("Tallis Spem in alium Tallis Scholars"),off("https://www.westminster-abbey.org/","Westminster Abbey")]),
+  mk("mus-handel-messiah","Messiah","George Frideric Handel","music","All Britain","London & Dublin","Greater London",ERAS[3],["Composer & Musician","Clergy & Choir"],"1741–1742","Handel's English oratorio—libretto drawn strictly from the King James Bible and Book of Common Prayer—remains a cornerstone of British Advent, Christmas, and Easter concert life.","Dedicated 'Soli Deo Gloria'; King George II standing for the Hallelujah Chorus began an enduring concert custom.","Performed every December at the Royal Albert Hall and dozens of regional choral societies.",["Oratorio","Baroque","Christmas"],{x:448,y:594},[amz("Handel Messiah Choir of Kings College"),off("https://www.royalalberthall.com/","Royal Albert Hall")]),
+  mk("mus-elgar-enigma","Enigma Variations & Gerontius","Sir Edward Elgar","music","England","Worcestershire & Malverns","Worcestershire",ERAS[4],["Composer & Musician"],"1899–1900","Elgar captured the nobility, elegy, and warmth of the English countryside in 'Nimrod' and his soaring choral masterpiece based on Cardinal Newman's poem.","The Dream of Gerontius is a deeply spiritual meditation on the soul's journey and mercy.","Walk the Malvern Hills where Elgar composed and attend the Three Choirs Festival.",["Romantic","Orchestral","Three Choirs"],{x:342,y:540},[amz("Elgar Enigma Variations LSO"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("mus-vaughan-williams-lark","The Lark Ascending & Tallis Fantasia","Ralph Vaughan Williams","music","England","Surrey & Gloucestershire","Surrey",ERAS[5],["Composer & Musician","Farmer & Countryman"],"1910–1914","Steeped in English folk-song collecting and Tudor church music, Vaughan Williams also edited The English Hymnal (1906), marrying sacred melody with pastoral beauty.","His work as hymnal editor revived tunes such as 'Sine Nomine' ('For All the Saints') and 'Kingsfold'.","Listen to the Tallis Fantasia in Gloucester Cathedral where it premiered.",["Pastoral","Folk Revival","Hymnal"],{x:428,y:620},[amz("Vaughan Williams Lark Ascending"),off("https://www.english-heritage.org.uk/","English Heritage")]),
+  mk("mus-gilbert-sullivan","The Savoy Operas","W.S. Gilbert & Sir Arthur Sullivan","music","England","London (Savoy Theatre)","Greater London",ERAS[4],["Composer & Musician","Poet & Scholar"],"1875–1896","The Mikado, HMS Pinafore, and Pirates of Penzance blended witty Victorian satire, sparkling melody, and joyful community amateur dramatics for 150 years.","Sullivan also composed major hymns including 'Onward, Christian Soldiers'.","Local Gilbert & Sullivan societies remain fixtures of British town-hall musical life.",["Opera","Victorian","Satire"],{x:454,y:590},[amz("Gilbert and Sullivan Best Of Savoy Operas"),off("https://www.english-heritage.org.uk/","English Heritage")]),
+  mk("mus-purcell-dido","Dido and Aeneas","Henry Purcell","music","England","Westminster, London","Greater London",ERAS[2],["Composer & Musician","Clergy & Choir"],"1689","Britain's first great English opera, famed for the poignant 'Dido's Lament' ('When I am laid in earth'), composed by the Organist of Westminster Abbey.","Purcell's sacred verse anthems and Funeral Music for Queen Mary remain central to royal state ceremonies.","Visit Purcell's memorial stone in the north choir aisle of Westminster Abbey.",["Baroque","Opera","Westminster"],{x:451,y:593},[amz("Purcell Dido and Aeneas CD"),off("https://www.westminster-abbey.org/","Westminster Abbey")]),
+  mk("mus-britten-war-requiem","War Requiem & Peter Grimes","Benjamin Britten","music","England","Suffolk (Aldeburgh)","Suffolk",ERAS[5],["Composer & Musician","Clergy & Choir"],"1945–1962","Peter Grimes evokes the Suffolk coast while the monumental War Requiem—written for the reconsecration of Coventry Cathedral—weaves the Latin Mass with Wilfred Owen's poems.","Powerful Christian witness for peace, mercy, and remembrance after the devastation of WWII.","The Aldeburgh Festival at Snape Maltings showcases Britten's coastal heritage each June.",["Opera","Requiem","Suffolk"],{x:520,y:532},[amz("Britten War Requiem LSO"),off("https://www.brittenpearsarts.org/","Britten Pears Arts")]),
+  mk("mus-greensleeves-folk","Traditional British Folk Ballads","Greensleeves, Scarborough Fair & Loch Lomond","music","All Britain","Yorkshire, Highlands & Borders","North Yorkshire",ERAS[1],["Composer & Musician","Farmer & Countryman","Mariner & Traveller"],"15th–19th c.","Centuries of oral ballads collected by Cecil Sharp, Vaughan Williams, and Hamish Henderson preserve love songs, sea shanties, border legends, and seasonal carols.","Many folk tunes—such as 'Greensleeves' becoming 'What Child Is This?'—moved seamlessly between hearth and church.","Acoustic folk sessions still gather weekly in village pubs across Yorkshire, Cornwall, Scotland, and Ulster.",["Folk","Ballads","Oral Tradition"],{x:388,y:395},[amz("English Folk Songs Vaughan Williams"),off("https://www.efdss.org/","EFDSS")]),
+  mk("mus-welsh-male-choir","Welsh Male Voice Choirs (Côr Meibion)","Treorchy, Morriston Orpheus & Pendyrus","music","Wales","Rhondda & Swansea","Glamorgan",ERAS[4],["Composer & Musician","Craftsman & Guildsman","Clergy & Choir"],"Late 19th c.","Forged in mining valleys and chapel vestries, four-part Welsh male voice singing remains one of Britain's most stirring communal musical traditions.","Built directly on the chapel Gymanfa Ganu (hymn-singing festival) and sol-fa sight-reading schools.","Attend a Gymanfa Ganu or the National Eisteddfod to hear massed four-part harmony live.",["Wales","Choral","Chapel"],{x:270,y:584},[amz("Treorchy Male Choir greatest hits CD"),off("https://eisteddfod.wales/","National Eisteddfod")]),
+
+  // SCREEN, TV & RADIO
+  mk("scr-brief-encounter","Brief Encounter","Dir. David Lean (Noël Coward)","screen","England","Lancashire (Carnforth)","Lancashire",ERAS[5],["Household & Host","Poet & Scholar"],"1945","Classic British film capturing restraint, duty, conscience, and quiet heartbreak in a steam-era railway refreshment room, scored to Rachmaninoff's Second Piano Concerto.","Celebrates moral fidelity and quiet sacrifice over self-indulgence in post-war British cinema.","Visit the restored Carnforth Station Heritage Centre & Refreshment Room in Lancashire.",["Cinema","Classic","Railway"],{x:328,y:408},[amz("Brief Encounter Criterion Blu-ray"),off("https://www.bfi.org.uk/","BFI")]),
+  mk("scr-chariots-fire","Chariots of Fire","Dir. Hugh Hudson","screen","Scotland","St Andrews & Edinburgh","Fife",ERAS[5],["Naturalist & Sportsman","Clergy & Choir","Poet & Scholar"],"1981","Academy Award–winning story of Scottish sprinter Eric Liddell—whose Christian conviction kept him from running on the Sabbath in 1924—and Harold Abrahams.","Liddell's quote 'God made me fast, and when I run, I feel His pleasure' remains iconic.","Walk West Sands beach at St Andrews, filmed for the celebrated opening run.",["Film","Olympics","Scotland"],{x:342,y:248},[amz("Chariots of Fire Blu-ray"),off("https://www.bfi.org.uk/","BFI")]),
+  mk("scr-man-all-seasons","A Man for All Seasons","Robert Bolt / Dir. Fred Zinnemann","screen","England","London & Chelsea","Greater London",ERAS[2],["Statesman & Monarch","Clergy & Choir","Poet & Scholar"],"1966","Paul Scofield portrays Sir Thomas More standing on conscience, law, and Christian faith during the reign of Henry VIII.","Landmark meditation on the rule of law and individual conscience before God.","Pair with Chelsea Old Church, where More worshipped, and the Tower of London.",["Tudor","Drama","Conscience"],{x:448,y:595},[amz("A Man for All Seasons 1966 Blu-ray"),off("https://www.hrp.org.uk/tower-of-london/","Tower of London")]),
+  mk("scr-all-creatures","All Creatures Great and Small","James Herriot (Yorkshire Dales)","screen","England","Yorkshire Dales","North Yorkshire",ERAS[5],["Farmer & Countryman","Naturalist & Sportsman"],"1978 / 2020","Beloved adaptations of veterinary surgeon Alf Wight's warm stories of Dales farming, parish loyalty, neighbourly decency, and dry Yorkshire humour.","Celebrates stewardship of creation, neighbourliness, and quiet fortitude in rural Britain.","Explore Thirsk ('Darrowby') and Grassington in the Yorkshire Dales National Park.",["TV Series","Yorkshire","Countryside"],{x:368,y:384},[amz("All Creatures Great and Small box set"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("scr-songs-of-praise","Songs of Praise (BBC One)","Weekly National Hymn Broadcast","screen","All Britain","Cardiff & Nationwide","Glamorgan",ERAS[5],["Clergy & Choir","Composer & Musician"],"1961–Present","First broadcast from Tabernacle Baptist Church in Cardiff, visiting cathedrals, village churches, and chapels across every nation of the UK.","Longest-running religious music TV programme in the world, uniting hymns and personal stories of faith.","Check annual BBC 'Big Sing' events held in historic UK halls and cathedrals.",["TV Channel","BBC","Hymns"],{x:286,y:594},[amz("Songs of Praise Classic Hymns CD"),off("https://www.bbc.co.uk/programmes/b006ttc5","BBC Songs of Praise")]),
+  mk("scr-choral-evensong","Choral Evensong (BBC Radio 3)","Live Cathedral Broadcast","screen","All Britain","Nationwide Cathedrals","Greater London",ERAS[5],["Clergy & Choir","Composer & Musician"],"1926–Present","Broadcasting live from British cathedrals and college chapels since 1926 (first from Westminster Abbey); the BBC's longest-running outside broadcast.","Follows the 1662 Book of Common Prayer order: Psalms, Magnificat, Nunc Dimittis, Collects, and Anthem.","A quiet 45-minute window of sacred stillness every Wednesday afternoon and Sunday.",["Radio","Evensong","Prayer Book"],{x:450,y:590},[amz("The Book of Common Prayer 1662"),off("https://www.bbc.co.uk/programmes/b006tp7r","BBC Choral Evensong")]),
+  mk("scr-downton-brideshead","Brideshead Revisited & Downton Abbey","Evelyn Waugh / Julian Fellowes","screen","England","Yorkshire & Berkshire","North Yorkshire",ERAS[5],["Household & Host","Statesman & Monarch","Poet & Scholar"],"1981 / 2010","Landmark period dramas chronicling country-house stewardship, etiquette, duty, social change, and faith across Edwardian and interwar Britain.","Waugh's Brideshead explores grace and providence ('a twitch upon the thread') in an English country estate.","Castle Howard served as Brideshead; Highclere Castle hosts Downton Abbey.",["Period Drama","Country House","TV"],{x:405,y:388},[amz("Brideshead Revisited Granada DVD"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("scr-railway-children","The Railway Children","E. Nesbit / Dir. Lionel Jeffries","screen","England","West Yorkshire (Keighley)","Yorkshire",ERAS[4],["Household & Host","Farmer & Countryman"],"1906 / 1970","Filmed on the preserved Keighley and Worth Valley Railway, celebrating family loyalty, moral courage, gratitude, and the romance of British steam.","Classic Edwardian storytelling emphasising kindness to strangers, honesty, and steadfast hope.","Ride the heritage steam train to Oakworth Station in West Yorkshire.",["Film","Steam Railway","Family"],{x:356,y:424},[amz("The Railway Children 1970 Blu-ray"),off("https://www.english-heritage.org.uk/","English Heritage")]),
+  mk("scr-shadowlands","Shadowlands","Dir. Richard Attenborough","screen","England","Oxfordshire","Oxfordshire",ERAS[5],["Poet & Scholar","Clergy & Choir"],"1993","Anthony Hopkins portrays C.S. Lewis in 1950s Oxford—amid Magdalen College quads, book-lined studies, and tea rooms—confronting love, grief, and Christian hope.","Illustrates Lewis's wrestling with suffering in light of The Problem of Pain and A Grief Observed.","Walk Addison's Walk around Magdalen College deer park, one of Lewis's daily routes.",["Biopic","Oxford","C.S. Lewis"],{x:406,y:574},[amz("Shadowlands 1993 Blu-ray"),off("https://www.bfi.org.uk/","BFI")]),
+
+  // VIDEO GAMES
+  mk("gam-dear-esther","Dear Esther","The Chinese Room (Brighton)","games","Scotland","Outer Hebrides","Inverness-shire",ERAS[5],["Poet & Scholar","Mariner & Traveller"],"2012","Landmark British literary exploration game set on a windswept Hebridean island, accompanied by Jess Curry's elegiac string score and epistolary narration.","Meditation on pilgrimage, guilt, Paul's Road to Damascus, and quiet reconciliation beneath northern skies.","Play with headphones in a quiet room as a 90-minute contemplative short story.",["Indie","Hebrides","Literary"],{x:162,y:195},[amz("Dear Esther Landmark Edition"),off("https://store.steampowered.com/app/520720/Dear_Esther_Landmark_Edition/","Steam Store")]),
+  mk("gam-everybodys-gone","Everybody's Gone to the Rapture","The Chinese Room (Brighton)","games","England","Shropshire","Shropshire",ERAS[5],["Clergy & Choir","Farmer & Countryman"],"2015","Exquisitely recreated 1984 Shropshire village—parish church, pub, red phone boxes, country lanes—scored with a soaring British choral soundtrack.","Centers heavily on Father Jeremy and the quiet solace of a rural Anglican parish church in crisis.","Notice the authentic village architecture: lychgate, churchyard yews, hedgerows, and noticeboards.",["Shropshire","Village","Choral Score"],{x:324,y:512},[amz("Everybodys Gone to the Rapture PS4"),off("https://store.steampowered.com/app/417880/Everybodys_Gone_to_the_Rapture/","Steam Store")]),
+  mk("gam-total-war-britannia","Total War: Medieval II — Britannia","Creative Assembly (Sussex)","games","All Britain","British Isles","Sussex",ERAS[1],["Statesman & Monarch","Mariner & Traveller"],"2007","Grand-strategy classic detailing 13th-century England, Scotland, Wales, Ireland, and Norse-Gaelic kingdoms with historical castles and abbeys.","Models medieval cathedrals, abbey patronage, and parish loyalties across the British Isles.","Also explore Total War Saga: Thrones of Britannia for Alfred the Great's Anglo-Saxon era.",["Strategy","Medieval","British Isles"],{x:420,y:465},[amz("Total War Thrones of Britannia PC"),off("https://store.steampowered.com/app/712100/Total_War_Saga_THRONES_OF_BRITANNIA/","Steam Store")]),
+  mk("gam-sherlock-crimes","Sherlock Holmes: Crimes & Punishments","Adapted from Conan Doyle","games","England","London (Baker Street)","Greater London",ERAS[4],["Poet & Scholar","Household & Host"],"2014","Atmospheric Victorian detective mystery featuring gaslit London streets, country estates, Anglican abbeys, and moral judgment over each culprit's fate.","Frames deduction alongside Victorian questions of justice, mercy, and moral responsibility.","Pair with Conan Doyle's original Strand Magazine short stories.",["Detective","Victorian","London"],{x:449,y:589},[amz("Sherlock Holmes Crimes and Punishments"),off("https://store.steampowered.com/app/241260/Sherlock_Holmes_Crimes_and_Punishments/","Steam Store")]),
+  mk("gam-80-days","80 Days","inkle (Cambridge)","games","England","Cambridge & London","Cambridgeshire",ERAS[4],["Mariner & Traveller","Household & Host"],"2014","Cambridge-developed interactive fiction departing London's Reform Club, celebrating classic Victorian manners, crisp British prose, and clockwork invention.","Grounded in the classic Victorian club-room ethos of composure, wit, and keeping one's word.","Available on iOS, Android, and desktop—an ideal companion for train journeys.",["Cambridge","Interactive Fiction","Mobile"],{x:472,y:542},[amz("Around the World in 80 Days Jules Verne"),off("https://www.inklestudios.com/80days/","inkle Studios")]),
+  mk("gam-the-room","The Room Series","Fireproof Games (Guildford)","games","England","Surrey","Surrey",ERAS[4],["Craftsman & Guildsman","Poet & Scholar"],"2012–2020","Tactile puzzle-box games from Guildford celebrating British horology, cabinetmaking, brass instruments, and Victorian Gothic atmosphere.","Showcases intricate craftsmanship traditions inherited from medieval clockmakers and guild artisans.","The Room: Old Sins offers a memorable Edwardian manor dollhouse setting.",["Craftsmanship","Puzzle","Mobile"],{x:430,y:608},[amz("British clockmaking horology history book"),off("https://www.fireproofgames.com/","Fireproof Games")]),
+
+  // FESTIVALS & CHRISTMAS
+  mk("fes-christmas-day","Traditional British Christmas","Advent to Twelfth Night","festivals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Clergy & Choir"],"Medieval–Present","Midnight Mass, holly and ivy, Stir-up Sunday pudding making, carol singing, stockings, crackers, Christmas dinner, and Twelfth Night wassailing.","The Twelve Days of Christmas celebrate the Nativity through Epiphany, when the Magi visited Bethlehem.","Traditional custom leaves decorations up until Twelfth Night (5/6 Jan), removed before Candlemas.",["Christmas","Liturgical","Winter"],null,[amz("The Oxford Book of Carols"),off("https://www.kings.cam.ac.uk/chapel/festival-nine-lessons-and-carols","King's College Cambridge")]),
+  mk("fes-eastertide","Holy Week & Eastertide","Maundy Thursday to Easter Day","festivals","All Britain","Nationwide","All Counties",ERAS[0],["Clergy & Choir","Household & Host"],"Ancient–Present","Palm Sunday crosses, Royal Maundy alms, Good Friday hot cross buns, Easter Vigil dawn lighting, simnel cake, and joyous peals of church bells.","Celebrates the Resurrection of Christ; the word 'Easter' is recorded since the Venerable Bede (AD 725).","Church bells in many parishes stay silent or muffled on Good Friday, bursting forth on Easter morning.",["Easter","Holy Week","Liturgical"],null,[amz("The English Year Steve Roud"),off("https://www.royal.uk/","The Royal Family")]),
+  mk("fes-st-georges-day","St George's Day (23 April)","Patron Saint of England","festivals","England","Nationwide","All Counties",ERAS[1],["Statesman & Monarch","Clergy & Choir"],"1348–Present","England's patron saint's feast, marked by the red cross banner, a red rose on the lapel, church bell peals, and Shakespeare's birthday in Stratford.","Adopted as England's patron saint by King Edward III alongside the Order of the Garter at Windsor.","Traditional badge: a single red rose worn on the lapel.",["Patron Saint","England","April"],{x:405,y:530},[amz("The Life and Legends of Saint George"),off("https://www.english-heritage.org.uk/","English Heritage")]),
+  mk("fes-st-andrews-day","St Andrew's Day (30 November)","Patron Saint of Scotland","festivals","Scotland","Fife & Nationwide","Fife",ERAS[0],["Clergy & Choir","Statesman & Monarch"],"8th c.–Present","Scotland's national day celebrating the apostle Andrew with ceilidhs, Scottish folk music, Saltire flags, Cullen skink, and Kirk services opening Advent.","St Andrew the fisherman was the first-called disciple; his diagonal cross forms the Saltire.","Attend a ceilidh or visit the ruins of St Andrews Cathedral in Fife.",["Patron Saint","Scotland","November"],{x:344,y:244},[amz("Scotland History Tom Devine"),off("https://www.nts.org.uk/visit","National Trust for Scotland")]),
+  mk("fes-st-davids-day","St David's Day (1 March)","Dydd Gŵyl Dewi — Wales","festivals","Wales","Pembrokeshire & Nationwide","Pembrokeshire",ERAS[0],["Clergy & Choir","Household & Host"],"6th c.–Present","Honouring 6th-century monastic leader Dewi Sant with daffodils, leeks, choral concerts, traditional dress, cawl, and Welsh cakes.","Remembered for his final words: 'Be joyful, keep the faith, and do the little things that you have seen me do.'","Visit St Davids Cathedral—Britain's smallest city, nestled in a Pembrokeshire hollow.",["Patron Saint","Wales","March"],{x:198,y:568},[amz("St David of Wales biography"),off("https://cadw.gov.wales/visit","Cadw Heritage")]),
+  mk("fes-st-patricks-day","St Patrick's Day (17 March)","Patron Saint of Ireland","festivals","Northern Ireland","Down & Armagh","Down",ERAS[0],["Clergy & Choir","Mariner & Traveller"],"5th c.–Present","Commemorating the Roman-British missionary who brought Christianity to Ireland, honoured in Armagh's twin cathedrals and Downpatrick.","St Patrick's Breastplate ('Christ with me, Christ before me') remains a treasured hymn across Britain and Ireland.","Walk the Saint Patrick's Way pilgrimage trail connecting Armagh and Downpatrick.",["Patron Saint","Northern Ireland","Pilgrimage"],{x:202,y:416},[amz("Confession of Saint Patrick"),off("https://discovernorthernireland.com/","Discover Northern Ireland")]),
+  mk("fes-harvest-festival","Harvest Festival","Parish Thanksgiving Tradition","festivals","All Britain","Cornwall & Rural Parishes","Cornwall",ERAS[4],["Farmer & Countryman","Clergy & Choir"],"1843","Revived in modern parish form by Rev. R.S. Hawker at Morwenstow, Cornwall: churches decorate altars with wheat, fruit, and loaves before donating food locally.","Pairs 'We Plough the Fields and Scatter' with gratitude for daily bread and creation.","Typically held on the Sunday nearest the Harvest Moon in late September or October.",["Autumn","Parish","Cornwall"],{x:212,y:668},[amz("A Year in the Country British customs"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("fes-remembrance","Remembrance Sunday & Armistice","Two Minutes' Silence (11th Hour)","festivals","All Britain","Whitehall & Nationwide","Greater London",ERAS[5],["Statesman & Monarch","Clergy & Choir"],"1919–Present","Poppies, the Last Post, two minutes of silence at 11am, wreath-laying at the Cenotaph and village memorials, and 'O God, Our Help in Ages Past'.","Draws on John 15:13 ('Greater love hath no man than this...') inscribed on parish memorials.","Poppies are traditionally worn from late October until Remembrance Sunday.",["Remembrance","Civic","November"],{x:452,y:593},[amz("They Shall Not Grow Old Blu-ray"),off("https://www.britishlegion.org.uk/","Royal British Legion")]),
+  mk("fes-bonfire-night","Bonfire Night (5 November)","Lewes & Nationwide","festivals","England","East Sussex & Nationwide","Sussex",ERAS[2],["Craftsman & Guildsman","Household & Host"],"1605–Present","Commemorating the foiling of the Gunpowder Plot with autumn bonfires, Yorkshire parkin, toffee apples, and torchlight processions.","Originally observed with a Book of Common Prayer thanksgiving service until 1859.","Lewes in East Sussex hosts Britain's most historic bonfire societies.",["Autumn","Tudor","Folklore"],{x:462,y:644},[amz("Gunpowder Plot Antonia Fraser"),off("https://www.english-heritage.org.uk/","English Heritage")]),
+  mk("fes-eisteddfod","National Eisteddfod & Well Dressing","Traditional Arts & Blessings","festivals","Wales","Wales & Peak District","Derbyshire",ERAS[1],["Poet & Scholar","Composer & Musician","Craftsman & Guildsman"],"1176–Present","Wales's annual festival of poetry, choral song, and strict-metre verse, alongside Derbyshire's custom of decorating village wells with flower mosaics.","Well dressings pair petal-work depicting biblical scenes with parish blessing services.","Check the Eisteddfod's rotating North/South Wales location each August.",["Poetry","Folk Custom","Summer"],{x:286,y:488},[amz("Traditional British folk calendar"),off("https://eisteddfod.wales/","National Eisteddfod")]),
+
+  // ROYAL TRADITIONS
+  mk("roy-coronation","The Coronation Service & Anointing","Westminster Abbey","royal","All Britain","Westminster, London","Greater London",ERAS[0],["Statesman & Monarch","Clergy & Choir"],"973 / 1066–Present","Conducted by the Archbishop of Canterbury for nearly a millennium: Oath, Anointing behind a screen to 'Zadok the Priest', Investiture with Regalia, and Crowning.","Derived from King Edgar's 973 Bath Abbey rite, modelled on the biblical anointing of King Solomon.","St Edward's Crown (1661) is reserved solely for the moment of crowning.",["Coronation","Regalia","Monarchy"],{x:451,y:592},[amz("The Coronation Service official guide"),off("https://www.royal.uk/coronation","Royal Family — Coronation")]),
+  mk("roy-christmas-broadcast","The Sovereign's Christmas Broadcast","3:00 pm GMT on Christmas Day","royal","All Britain","Sandringham & Buckingham Palace","Norfolk",ERAS[5],["Statesman & Monarch","Household & Host"],"1932–Present","Inaugurated by King George V (scripted by Rudyard Kipling) on BBC Radio in 1932 and televised since 1957; the focal moment of Christmas afternoon.","Traditionally anchors the year's reflections in Christian themes of hope, service, forgiveness, and light.","Watched together over tea, mince pies, or Christmas pudding before an afternoon walk.",["Christmas","Broadcast","BBC"],{x:500,y:496},[amz("History of the Royal Christmas Broadcast"),off("https://www.royal.uk/","The Royal Family")]),
+  mk("roy-royal-maundy","The Royal Maundy Service","Maundy Thursday Cathedral Alms","royal","All Britain","Rotating UK Cathedrals","Greater London",ERAS[1],["Statesman & Monarch","Clergy & Choir"],"13th c.–Present","Each Maundy Thursday the Sovereign distributes silver Maundy money in red and white leather purses to elderly recipients matching the Monarch's age.","Commemorates Christ's 'new commandment' (mandatum) at the Last Supper to serve and love one another.","Held in a different historic UK cathedral across all four nations each year.",["Easter","Charity","Ceremony"],{x:452,y:592},[amz("Royal Mint Maundy coins guide"),off("https://www.royal.uk/","The Royal Family")]),
+  mk("roy-trooping","Trooping the Colour","Horse Guards Parade, Whitehall","royal","England","London","Greater London",ERAS[3],["Statesman & Monarch"],"1748–Present","Precision parade of the Household Division marking the Sovereign's Official Birthday each June, concluding on the Buckingham Palace balcony.","Military regimental colours are consecrated in Christian services as rallying emblems.","Watch the Foot Guards' slow and quick marches in bearskin caps.",["Pageantry","London","June"],{x:450,y:591},[amz("British Royal Ceremonies book"),off("https://www.royal.uk/","The Royal Family")]),
+  mk("roy-ceremony-keys","Ceremony of the Keys","Tower of London (9:53 pm Nightly)","royal","England","Tower Hill, London","Greater London",ERAS[1],["Statesman & Monarch"],"c. 1340–Present","The oldest extant military ceremony in the world: nightly locking of the Tower's gates, ending 'God preserve the King!' — 'Amen!'","Its 700-year-old exchange ends in a shared prayer for the protection of the Sovereign and realm.","Book complimentary advance tickets months ahead via Historic Royal Palaces.",["Tower of London","Nightly","Medieval"],{x:458,y:592},[amz("Tower of London official guidebook"),off("https://www.hrp.org.uk/tower-of-london/","Historic Royal Palaces")]),
+  mk("roy-order-garter","The Order of the Garter Service","St George's Chapel, Windsor","royal","England","Berkshire","Berkshire",ERAS[1],["Statesman & Monarch","Clergy & Choir"],"1348–Present","Britain's oldest and highest order of chivalry processes in velvet mantles and plumed hats from Windsor Castle down to St George's Chapel each June.","St George's Chapel houses heraldic banners, carved choir stalls, and daily sung Evensong.","Royal Collection Trust publishes authoritative guides to Windsor Castle's chapels.",["Chivalry","Windsor","Heraldry"],{x:430,y:592},[amz("Windsor Castle official guidebook"),off("https://www.rct.uk/collection/publications","Royal Collection Trust")]),
+  mk("roy-swan-upping","Swan Upping on the Thames","Windsor to Abingdon","royal","England","Thames Valley","Oxfordshire",ERAS[1],["Naturalist & Sportsman","Craftsman & Guildsman","Statesman & Monarch"],"12th c.–Present","Each July, the Royal Swan Marker and the Vintners' and Dyers' Livery Companies row traditional skiffs up the Thames to count and weigh young cygnets.","Living partnership between Crown, ancient City livery guilds, and river conservation.","Watch from the Thames Path near Marlow, Henley, or Wallingford.",["Thames","Livery Guilds","July"],{x:418,y:584},[amz("Thames Path National Trail guide"),off("https://www.royal.uk/","The Royal Family")]),
+
+  // ARCHITECTURE & SITES
+  mk("arc-canterbury","Canterbury Cathedral","Mother Church of Anglicanism","architecture","England","Kent","Kent",ERAS[1],["Clergy & Choir","Craftsman & Guildsman"],"AD 597 / 1070","Founded by St Augustine in 597, rebuilt in Norman and Perpendicular Gothic stone with the Bell Harry Tower, ancient glass, and Becket's martyrdom site.","UNESCO World Heritage Site alongside St Augustine's Abbey and St Martin's—England's oldest parish church.","Enter quietly for daily 5:30 pm Choral Evensong.",["Cathedral","Gothic","UNESCO"],{x:506,y:608},[amz("Canterbury Cathedral architectural guide"),off("https://www.canterbury-cathedral.org/shop/","Canterbury Cathedral Shop")]),
+  mk("arc-westminster-abbey","Westminster Abbey","Collegiate Church of St Peter","architecture","England","Westminster, London","Greater London",ERAS[1],["Statesman & Monarch","Clergy & Choir","Poet & Scholar"],"1065 / 1245","Gothic masterpiece with England's highest medieval nave, Henry VII's fan-vaulted Lady Chapel, Poets' Corner, and the Coronation Chair.","Over 3,300 Britons are buried or commemorated here—monarchs, scientists, poets, and hymn writers.","Allow quiet time in the Cloisters and the Chapter House's medieval tiled floor.",["Abbey","Coronation","Poets' Corner"],{x:451,y:592},[amz("Westminster Abbey official guidebook"),off("https://shop.westminster-abbey.org/","Westminster Abbey Shop")]),
+  mk("arc-york-minster","York Minster","Northern Europe's Largest Gothic Cathedral","architecture","England","Yorkshire","Yorkshire",ERAS[1],["Clergy & Choir","Craftsman & Guildsman"],"627 / 1220–1472","Crowning walled York, famed for its vast Great East Window (1405–08), Five Sisters lancets, and octagonal Chapter House.","Seat of the Archbishop of York since Anglo-Saxon times, with a continuous choir and stonemasons' yard.","Climb the Central Tower on a clear afternoon and walk York's medieval walls.",["Cathedral","Stained Glass","York"],{x:398,y:396},[amz("York Minster history and stained glass"),off("https://yorkminster.org/visit/plan-your-visit/","York Minster")]),
+  mk("arc-durham","Durham Cathedral","Romanesque Jewel on the Wear","architecture","England","North East England","Durham",ERAS[1],["Clergy & Choir","Poet & Scholar"],"1093","Towering on a rocky peninsula, introducing Europe's earliest surviving large-scale rib vaulting and housing the shrines of St Cuthbert and the Venerable Bede.","Preserves the historic Sanctuary Knocker and medieval manuscripts of Anglo-Saxon Northumbria.","View from Prebends Bridge for the classic Turner painting perspective.",["Norman","UNESCO","Northumbria"],{x:388,y:338},[amz("Durham Cathedral Pevsner guide"),off("https://www.durhamcathedral.co.uk/","Durham Cathedral")]),
+  mk("arc-salisbury","Salisbury Cathedral","Early English Gothic & Magna Carta","architecture","England","Wiltshire","Wiltshire",ERAS[1],["Clergy & Choir","Statesman & Monarch"],"1220–1258","Built in one 38-year campaign: Britain's tallest church spire (123 m), largest cathedral close, and one of four surviving 1215 Magna Carta originals.","Also houses the world's oldest working mechanical clock (c. 1386), ringing daily prayer hours.","Pause in the water meadows painted by John Constable.",["Spire","Magna Carta","Constable"],{x:362,y:620},[amz("Salisbury Cathedral Constable art book"),off("https://www.salisburycathedral.org.uk/","Salisbury Cathedral")]),
+  mk("arc-st-pauls","St Paul's Cathedral","Sir Christopher Wren","architecture","England","City of London","Greater London",ERAS[2],["Craftsman & Guildsman","Clergy & Choir"],"1675–1710","Rebuilt after the Great Fire of 1666, Wren's English Baroque masterpiece with its triple dome became an enduring symbol of resilience during the Blitz.","Wren's epitaph reads: 'Lector, si monumentum requiris, circumspice' ('If you seek his monument, look around you').","Test the Whispering Gallery acoustics and climb to the Stone Gallery.",["Baroque","London","Wren"],{x:456,y:591},[amz("Christopher Wren St Pauls architecture"),off("https://www.stpauls.co.uk/","St Paul's Cathedral")]),
+  mk("arc-lindisfarne","Lindisfarne Priory (Holy Island)","Cradle of Northumbrian Christianity","architecture","England","Northumberland","Northumberland",ERAS[0],["Clergy & Choir","Mariner & Traveller"],"AD 635","Reached at low tide across a dramatic causeway; founded by St Aidan from Iona—birthplace of the illuminated Lindisfarne Gospels.","Bridged Celtic monasticism from Scotland with Anglo-Saxon England across the North.","Always check official Northumberland tide times before crossing the causeway.",["Holy Island","Pilgrimage","Celtic"],{x:384,y:292},[amz("The Lindisfarne Gospels Michelle Brown"),off("https://www.english-heritage.org.uk/","English Heritage")]),
+  mk("arc-fountains-abbey","Fountains Abbey & Studley Royal","Cistercian Ruins in Skell Valley","architecture","England","North Yorkshire","Yorkshire",ERAS[1],["Clergy & Choir","Farmer & Countryman"],"1132","England's largest and best-preserved ruined Cistercian monastery, dramatically paired with Georgian water gardens and deer park.","Cistercian monks transformed wild dales through prayer, stonecraft, wool-farming, and hospitality.","Check National Trust schedules for candlelit twilight walks.",["Abbey","UNESCO","Yorkshire"],{x:382,y:382},[amz("Fountains Abbey National Trust guide"),off("https://shop.nationaltrust.org.uk/","National Trust Shop")]),
+  mk("arc-iona-abbey","Iona Abbey","Inner Hebrides, Scotland","architecture","Scotland","Argyll & the Isles","Argyll",ERAS[0],["Clergy & Choir","Mariner & Traveller"],"AD 563","Founded by St Columba off the Isle of Mull; a beacon of Christian learning, illuminated manuscripts, Celtic high crosses, and royal Scottish burials.","Still hosts daily worship amidst restored medieval cloisters and carved stone crosses.","Travel via Oban ferry to Mull, then foot ferry from Fionnphort.",["Hebrides","Celtic","Monastery"],{x:195,y:248},[amz("Iona and Columba history"),off("https://www.historicenvironment.scot/","Historic Environment Scotland")]),
+  mk("arc-st-giles","St Giles' Cathedral & Royal Mile","Edinburgh High Kirk","architecture","Scotland","Edinburgh & Lothians","Midlothian",ERAS[1],["Clergy & Choir","Statesman & Monarch"],"1124","Crowned by its distinctive lantern steeple, housing the Thistle Chapel—Scotland's highest order of chivalry—and the legacy of the Scottish Reformation.","Historic High Kirk of Edinburgh since the 12th century, uniting Gothic stone and Presbyterian heritage.","Walk the Royal Mile from Edinburgh Castle to Holyrood Abbey.",["Scotland","Royal Mile","High Kirk"],{x:324,y:268},[amz("Edinburgh Royal Mile architecture guide"),off("https://www.nts.org.uk/visit","National Trust for Scotland")]),
+  mk("arc-st-davids","St Davids Cathedral & Bishop's Palace","Pembrokeshire, West Wales","architecture","Wales","Pembrokeshire","Pembrokeshire",ERAS[1],["Clergy & Choir","Mariner & Traveller"],"1181","Built from luminous purple-grey Caerbwdi sandstone in a sheltered hollow, crowned by an extraordinary carved Irish oak ceiling.","Two pilgrimages to St Davids were declared equal to one pilgrimage to Rome by Pope Calixtus II.","Explore the ruined Bishop's Palace directly across the stream.",["Wales","Cathedral","Pilgrimage"],{x:198,y:568},[amz("St Davids Cathedral guidebook"),off("https://cadw.gov.wales/visit/whats-on/virtual-visits/virtual-visits-historic-homes","Cadw Virtual Visits")]),
+  mk("arc-conwy-tintern","Conwy Castle & Tintern Abbey","North & South Wales Icons","architecture","Wales","Conwy & Wye Valley","Caernarfonshire",ERAS[1],["Statesman & Monarch","Poet & Scholar","Craftsman & Guildsman"],"1131 / 1283","Edward I's dramatic walled fortress at Conwy paired with the roofless Cistercian arches of Tintern Abbey—immortalised by Wordsworth and Turner.","Tintern's tracery stands as a poignant emblem of monastic beauty and Romantic reverence.", "In Conwy, combine the castle with intact Elizabethan townhouse Plas Mawr.",["Wales","Castle","Romantic"],{x:274,y:468},[amz("Castles and Abbeys of Wales Cadw"),off("https://cadw.gov.wales/visit/places-to-visit/plas-mawr","Cadw — Plas Mawr")]),
+  mk("arc-armagh-cathedrals","Twin Cathedrals of St Patrick","Armagh, Northern Ireland","architecture","Northern Ireland","Armagh","Armagh",ERAS[0],["Clergy & Choir","Poet & Scholar"],"AD 445 / 19th c.","Opposite hilltops above Georgian Armagh hold both the Church of Ireland and Roman Catholic Cathedrals of St Patrick, near the 1771 Robinson Library.","Continuous centre of Christian scholarship since St Patrick founded his first stone church on the hill.","Pair with Armagh's Georgian Mall and historic Observatory.",["Northern Ireland","St Patrick","Georgian"],{x:182,y:412},[amz("Historic Churches of Ulster book"),off("https://discovernorthernireland.com/","Discover Northern Ireland")]),
+  mk("arc-cotswold-churches","Cotswold 'Wool Churches'","Cirencester, Northleach & Fairford","architecture","England","The Cotswolds","Gloucestershire",ERAS[1],["Farmer & Countryman","Craftsman & Guildsman","Clergy & Choir"],"14th–15th c.","Built in honey limestone by prosperous medieval wool merchants, boasting superb medieval stained glass (Fairford) and engraved brasses.","Merchants financed parish churches in gratitude for livelihood and care for village souls.","Leave a small coin in the wall box to help maintain ancient bell towers and roofs.",["Parish Church","Limestone","Cotswolds"],{x:362,y:574},[amz("Englands Thousand Best Churches Simon Jenkins"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+
+  // FOOD & DRINK
+  mk("foo-sunday-roast","Sunday Roast & Yorkshire Pudding","Post-Church Family Table","food","All Britain","Yorkshire & Nationwide","Yorkshire",ERAS[3],["Household & Host","Farmer & Countryman"],"18th c.–Present","Roast beef (horseradish), lamb (mint sauce), or pork (apple sauce), roast potatoes, seasonal vegetables, rich gravy, and towering Yorkshire puddings.","Evolved from families leaving meat in the baker's oven or on the spit during Sunday morning service.","Yorkshire puddings were traditionally served first with gravy to stretch fine cuts of meat.",["Sunday","Family Table","Classic"],{x:388,y:412},[amz("Traditional British cookbook Jane Grigson"),off("https://shop.nationaltrust.org.uk/","National Trust Shop")]),
+  mk("foo-afternoon-tea","Afternoon Tea & Scones","Devon vs. Cornwall Tradition","food","England","Devon & Cornwall","Devon",ERAS[4],["Household & Host"],"c. 1840","Popularised by the 7th Duchess of Bedford: loose-leaf tea in china pots, finger sandwiches, warm scones with strawberry jam and clotted cream, and sponge cake.","Evolved as a gracious afternoon pause encouraging unhurried hospitality and conversation.","Devon spreads cream first, jam on top; Cornwall spreads jam first, cream on top.",["Tea","Hospitality","Victorian"],{x:268,y:642},[amz("Fortnum and Mason Afternoon Tea"),off("https://www.fortnumandmason.com/","Fortnum & Mason")]),
+  mk("foo-christmas-pudding","Christmas Pudding, Mince Pies & Buns","Seasonal Sacred Baking","food","All Britain","Nationwide","All Counties",ERAS[1],["Household & Host","Clergy & Choir"],"Medieval–Present","Spiced Christmas puddings stirred on Stir-up Sunday, mince pies historically crib-shaped, and Good Friday hot cross buns scored with the cross.","Spices symbolised the gifts of the Magi; the cross-marked bun commemorates Good Friday.","Stir-up Sunday takes its name from the Collect: 'Stir up, we beseech thee, O Lord...'",["Baking","Christmas","Easter"],null,[amz("Mary Berry Traditional Christmas book"),off("https://shop.nationaltrust.org.uk/","National Trust Shop")]),
+  mk("foo-haggis-cranachan","Haggis, Neeps & Cranachan","Scottish Culinary Heritage","food","Scotland","Lowlands & Highlands","Perthshire",ERAS[3],["Farmer & Countryman","Household & Host"],"15th c.–Present","Spiced oatmeal haggis piped in for Burns Night with swede and potato, followed by cranachan—toasted oats, Scottish raspberries, heather honey, cream, and whisky.","Paired at Burns Suppers with the Selkirk Grace: 'Some hae meat and canna eat...'", "Serve with oatcakes and a modest dram of single malt Scotch.",["Scotland","Burns Night","Traditional"],{x:300,y:225},[amz("Scottish Cookery Catherine Brown"),off("https://www.nts.org.uk/visit/places/robert-burns-birthplace-museum/highlights/shop","Burns Museum Shop")]),
+  mk("foo-welsh-cawl","Welsh Cawl & Bara Brith","Hearty Welsh Hearth Dishes","food","Wales","Snowdonia & West Wales","Gwynedd",ERAS[1],["Farmer & Countryman","Household & Host"],"14th c.–Present","Slow-simmered broth of Welsh lamb or beef with leeks and root veg served with Caerphilly cheese, alongside tea-soaked fruit loaf Bara Brith.","Classic farmhouse supper shared after chapel services and Eisteddfod gatherings.","Serve Bara Brith thinly sliced and buttered with salted Welsh butter.",["Wales","Farmhouse","Tea"],{x:252,y:524},[amz("Traditional Welsh recipes cookbook"),off("https://cadw.gov.wales/visit","Cadw Heritage")]),
+  mk("foo-ulster-fry","Ulster Fry & Soda Farls","Northern Irish Hospitality","food","Northern Ireland","Antrim & Belfast","Antrim",ERAS[4],["Farmer & Countryman","Household & Host"],"19th c.–Present","Distinguished by griddle-baked buttermilk soda farls and potato bread ('fadge'), served with bacon, sausages, eggs, tomatoes, and strong brewed tea.","A staple of rural Sunday gatherings and welcoming guests across Ulster farmhouses.","Pair leftover toasted soda farls with salted butter and blackberry jam.",["Ulster","Breakfast","Griddle"],{x:208,y:388},[amz("Irish traditional soda bread book"),off("https://discovernorthernireland.com/","Discover Northern Ireland")]),
+  mk("foo-cheeses","British Farmhouse Cheeses","Cheddar, Stilton, Wensleydale & Caerphilly","food","All Britain","Somerset & Yorkshire","Somerset",ERAS[1],["Farmer & Countryman","Craftsman & Guildsman"],"12th c.–Present","Cave-aged West Country Cheddar, Blue Stilton, crumbly Wensleydale (originated by Cistercians at Jervaulx), and bright Welsh Caerphilly.","Monastic orders such as the Cistercians pioneered fine British cheesemaking techniques.","Cut wedges cleanly toward the centre—never scoop out the nose of a Stilton.",["Cheese","Artisan","Regional"],{x:318,y:612},[amz("British cheese board guide"),off("https://www.nealsyarddairy.co.uk/","Neal's Yard Dairy")]),
+  mk("foo-real-ale","Cask-Conditioned Real Ale & Cider","Hand-Pumped Brewing","food","England","Burton, Kent & Hereford","Staffordshire",ERAS[1],["Craftsman & Guildsman","Farmer & Countryman"],"Medieval–Present","Unfiltered, naturally conditioned Bitter, Mild, Porter, and Stout drawn via handpumps, alongside orchard ciders from Herefordshire and Somerset.","Parish 'Church Ales' historically raised funds to maintain village churches and help the poor.","Discover historic breweries through CAMRA's annual Good Beer Guide.",["Brewing","Pub","Traditional"],{x:374,y:506},[amz("CAMRA Good Beer Guide"),off("https://camra.org.uk/","CAMRA")]),
+  mk("foo-cornish-pasty","Cornish Pasty & Fish and Chips","Working Britain's Classics","food","England","Cornwall & Coasts","Cornwall",ERAS[4],["Craftsman & Guildsman","Mariner & Traveller"],"19th c.","Crimped D-shaped Cornish pasties fed tin miners underground, while Friday fish and chips honoured fishing fleets and traditional Friday fasting.","Britain's Friday fish tradition originates directly in historic Christian abstaining from meat.", "Authentic Cornish pasties must be crimped strictly along one curved edge.",["Cornwall","Coastal","Heritage"],{x:195,y:688},[amz("Traditional Cornish baking recipes"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+
+  // SPORTS & PASTIMES
+  mk("spo-cricket","Cricket & Lord's Ground","The Spirit of Cricket","sports","England","London & Village Greens","Greater London",ERAS[3],["Naturalist & Sportsman","Farmer & Countryman"],"1787 (MCC)","From sunlit Test matches at Lord's to village greens framed by church spires, cricket embodies fairness, patience, tea intervals, and applauding good play.","The codified 'Spirit of Cricket' mirrors Victorian Christian ideals of honour and restraint.","Never walk across the sightscreen during a bowler's run-up.",["Cricket","Village Green","Summer"],{x:448,y:588},[amz("Wisden Cricketers Almanack"),off("https://www.lords.org/","Lord's Cricket Ground")]),
+  mk("spo-rugby","Rugby Union & Six Nations","Twickenham, Cardiff & Murrayfield","sports","All Britain","Warwickshire & Capitals","Warwickshire",ERAS[4],["Naturalist & Sportsman"],"1823 / 1871","Forged at Rugby School and cherished across Wales, Scotland, England, and Ireland, pairing fierce contest with respect for the referee.","Shaped in part by Dr Thomas Arnold's Rugby School ethos of character and integrity.","Observe respectful silence whenever a kicker lines up a conversion.",["Rugby","Six Nations","Sportsmanship"],{x:394,y:524},[amz("History of Rugby Union book"),off("https://www.sixnationsrugby.com/","Six Nations Rugby")]),
+  mk("spo-wimbledon","The Championships, Wimbledon","All England Lawn Tennis Club","sports","England","Wimbledon, London","Greater London",ERAS[4],["Naturalist & Sportsman","Household & Host"],"1877–Present","The world's oldest tennis tournament: grass courts, white attire, strawberries and cream, polite queues, and Kipling's 'If—' above Centre Court.","Historically observed 'Middle Sunday' as a day of rest and quiet.","Silence phones and stay seated until players change ends.",["Tennis","Summer","London"],{x:445,y:599},[amz("Wimbledon official annual"),off("https://www.wimbledon.com/","Wimbledon")]),
+  mk("spo-golf-st-andrews","Old Course, St Andrews","The Home of Golf","sports","Scotland","Fife","Fife",ERAS[1],["Naturalist & Sportsman","Mariner & Traveller"],"15th c.–Present","Played across coastal links beside St Andrews Cathedral ruins for six centuries, governed by self-enforcing rules of honesty and etiquette.","Players call penalties on themselves—integrity even when nobody is watching.","On non-tournament Sundays, the Old Course opens to the public for walking.",["Golf","Scotland","Links"],{x:344,y:244},[amz("St Andrews Old Course history"),off("https://www.randa.org/","The R&A")]),
+  mk("spo-boat-race-henley","Boat Race & Henley Regatta","Oxford vs. Cambridge on the Thames","sports","England","London & Oxfordshire","Oxfordshire",ERAS[4],["Naturalist & Sportsman","Poet & Scholar"],"1829 / 1839","Eight-oared rowing from Putney to Mortlake each spring, and Henley's blazer-and-panama-hat regatta every July along the Oxfordshire Thames.","Exemplifies selfless teamwork—eight rowers pulling as one.","Check Stewards' Enclosure dress code before attending Henley.",["Rowing","Thames","Spring"],{x:416,y:588},[amz("Oxford Cambridge Boat Race history"),off("https://www.hrr.co.uk/","Henley Royal Regatta")]),
+  mk("spo-highland-games","The Highland Games","Braemar Gathering & Piping","sports","Scotland","Aberdeenshire & Highlands","Aberdeenshire",ERAS[1],["Naturalist & Sportsman","Composer & Musician"],"1832 (Braemar)","Summer gatherings featuring massed pipe bands, caber tossing, hammer throw, tug o' war, and Highland dancing—attended by the Royal Family at Braemar.","Rooted in rural community fellowship, clan hospitality, and summer celebration.","Local games run May through September across Scotland.",["Highlands","Piping","Summer"],{x:304,y:208},[amz("Guide to Scottish Highland Games"),off("https://www.nts.org.uk/visit","National Trust for Scotland")]),
+  mk("spo-campanology","Change Ringing (Bell Ringing)","English Church Tower Art","sports","All Britain","Parish Towers Nationwide","All Counties",ERAS[2],["Clergy & Choir","Craftsman & Guildsman","Naturalist & Sportsman"],"17th c.–Present","Uniquely British mathematical and physical art of ringing full-circle church bells in shifting permutations across thousands of parishes.","Calls communities to Sunday worship, celebrates weddings, and tolls in solemn remembrance.","Many local parish towers welcome beginners to open evening practices.",["Bells","Parish","Craft"],null,[amz("Art of Change Ringing book"),off("https://cccbr.org.uk/","Bell Ringers Council")]),
+  mk("spo-fell-walking","Fell Walking & Lake District","Alfred Wainwright & Wordsworth","sports","England","Cumbria (Lake District)","Cumbria",ERAS[5],["Naturalist & Sportsman","Poet & Scholar"],"1955–1966","Hand-drawn Pictorial Guides to the Lakeland Fells inspired generations to ramble Cumbria's ridges, tarns, and valleys in reverence for nature.","Continues the Romantic tradition of finding quiet spiritual renewal in creation.","Carry waterproofs, a physical OS Explorer map, and greet fellow walkers.",["Walking","Lake District","OS Maps"],{x:318,y:362},[amz("Wainwright Pictorial Guides Lake District"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+
+  // CIVIC, PUBS & CLUBS
+  mk("civ-village-pub","Historic Village Pub & Coaching Inn","Hearth, Ales & Community Table","civic","All Britain","Nationwide","All Counties",ERAS[1],["Household & Host","Farmer & Countryman","Mariner & Traveller"],"12th c.–Present","Often right beside the parish church, Britain's coaching inns provide open fires, pub quizzes, acoustic music, darts, and unhurried conversation.","Many historic inns originally sheltered medieval pilgrims on monastic roads.","Order at the bar and participate fairly in buying your round.",["Pubs","Community","Historic Inn"],{x:392,y:496},[amz("Historic Pubs of Britain guide"),off("https://camra.org.uk/","CAMRA")]),
+  mk("civ-womens-institute","The Women's Institute (WI)","Jam, Jerusalem & Rural Service","civic","England","Anglesey & UK Villages","Anglesey",ERAS[5],["Household & Host","Farmer & Countryman","Craftsman & Guildsman"],"1915–Present","Founded at Llanfairpwll in Wales, the WI became a pillar of village halls—preserving baking, needlework, gardening, and local civic campaigns.","Opens annual meetings with Hubert Parry's 'Jerusalem' and embodies neighbourly service.","Look on village hall noticeboards for seasonal charity bake sales.",["Village Hall","Craft","Civic"],{x:252,y:462},[amz("WI Traditional Preserves and Baking"),off("https://www.thewi.org.uk/","The WI")]),
+  mk("civ-choral-societies","Choral & Brass Band Societies","Northern Brass & Town Choirs","civic","All Britain","Yorkshire & Midlands","Yorkshire",ERAS[4],["Composer & Musician","Craftsman & Guildsman"],"19th c.–Present","Huddersfield Choral Society, Black Dyke Band, Grimethorpe Colliery Band, and parish choirs make Britain's amateur music scene unmatched.","Unite towns each Christmas for carols in town squares and Messiah performances.","Seek out Whit Friday brass band marches in Saddleworth and Tameside.",["Brass Band","Choir","Community"],{x:362,y:438},[amz("Black Dyke Band classic marches CD"),off("https://www.bbc.co.uk/proms","BBC Proms")]),
+  mk("civ-learned-clubs","Learned Societies & Libraries","Royal Society & Bodleian","civic","All Britain","London, Edinburgh & Oxford","Greater London",ERAS[2],["Poet & Scholar","Naturalist & Sportsman"],"1660–Present","From the Royal Society (Nullius in verba) to the Society of Antiquaries and Bodleian Library—built on polite inquiry and preservation.","Early fellows like Boyle, Newton, and Faraday viewed science as studying God's handiwork.","Many historic libraries run free public exhibitions of manuscripts.",["Scholarship","Libraries","Heritage"],{x:450,y:593},[amz("Royal Society history Bill Bryson"),off("https://www.bodleian.ox.ac.uk/","Bodleian Libraries")]),
+  mk("civ-livery-companies","City of London Livery Companies","Ancient Trade Guilds","civic","England","City of London","Greater London",ERAS[1],["Craftsman & Guildsman","Statesman & Monarch"],"12th c.–Present","Medieval trade guilds guarding craft standards, hallmarks, apprenticeships, and charitable schools—now over 110 companies.","Historically linked to patron saints and parish churches, opening banquets with Latin grace.","Look for the Lord Mayor's Show processing each November.",["Guilds","Craft","London"],{x:456,y:590},[amz("City of London Livery Companies guide"),off("https://www.cityoflondon.gov.uk/","City of London")]),
+  mk("civ-parish-councils","Village Fêtes & Produce Shows","Summer Marquees & Tombolas","civic","All Britain","Rural Parishes Nationwide","All Counties",ERAS[4],["Farmer & Countryman","Household & Host","Clergy & Choir"],"19th c.–Present","Bunting across the rectory lawn, prize marrows, Victoria sponge contests, brass bands, second-hand books, and tea poured for the roof fund.","Traditionally organised around the village church garden to support parish upkeep.","Bring small change for the raffle, tombola, and cake stall.",["Village Fête","Summer","Parish"],null,[amz("English Village Life historic photos"),off("https://shop.nationaltrust.org.uk/","National Trust Shop")]),
+
+  // ETIQUETTE & MANNERS
+  mk("eti-countryside-code","The Countryside Code","Respect, Protect, Enjoy","etiquette","All Britain","National Parks & Footpaths","All Counties",ERAS[5],["Farmer & Countryman","Naturalist & Sportsman"],"1951–Present","Leave gates as you find them, keep dogs on leads near livestock, take litter home, stick to public footpaths, and never light disposable BBQs on moorland.","Reflects stewardly care for rural livelihoods, wildlife, and shared green heritage.","Offer a polite wave when drivers pass on single-track lanes.",["Footpaths","Stewardship","Rural"],null,[amz("Ordnance Survey Explorer map guide"),off("https://www.gov.uk/government/publications/the-countryside-code","UK Countryside Code")]),
+  mk("eti-dining-manners","Traditional British Table Manners","Cutlery, Conversation & Grace","etiquette","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host"],"Timeless","Work outside cutlery inward; fork tines down in left hand, knife in right; pass salt and pepper together; rest cutlery parallel at 6:30 when finished.","Many traditional households begin Sunday or festive meals with a brief spoken grace.","Never reach across a guest—ask politely for dishes to be passed.",["Dining","Protocol","Hosting"],null,[amz("Debretts New Guide to Etiquette"),off("https://debretts.com/","Debrett's")]),
+  mk("eti-correspondence","Letter Writing & Thank-You Notes","The Bread-and-Butter Letter","etiquette","All Britain","Nationwide","All Counties",ERAS[3],["Household & Host","Poet & Scholar"],"Timeless","Send a handwritten thank-you note within days of staying at someone's home or attending a formal dinner on quality correspondence cards.","Cultivates concrete gratitude, attentiveness, and lasting friendship.","Pair 'Dear Mr Smith' with 'Yours sincerely'; 'Dear Sir/Madam' with 'Yours faithfully'.",["Letters","Gratitude","Stationery"],null,[amz("Smythson correspondence cards"),off("https://debretts.com/","Debrett's")]),
+  mk("eti-queueing-politeness","Queueing & Understatement","Everyday British Civility","etiquette","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Mariner & Traveller"],"Timeless","Wait patiently in turn; hold doors open; say please, thank you, and excuse me; favour calm understatement over boastfulness.","Grounded in fairness, meekness, and treating strangers with quiet consideration.","Let passengers exit trains and lifts before stepping aboard.",["Civility","Daily Life","Fair Play"],null,[amz("Watching the English Kate Fox"),off("https://debretts.com/","Debrett's")]),
+  mk("eti-dress-codes","British Dress Codes & Tweed","Morning Dress, Black Tie & Country","etiquette","All Britain","Borders, Cotswolds & London","Berkshire",ERAS[4],["Statesman & Monarch","Naturalist & Sportsman","Household & Host"],"Timeless","Harris Tweed and waxed jackets in the countryside; lounge suits in town; Morning Dress at Royal Ascot or traditional weddings; Black Tie after 6 pm.","Removes hats upon entering a church or home; values durable, mended craftsmanship.","Maintain quality leather Oxford shoes or brogues for decades of wear.",["Dress Code","Tweed","Craft"],{x:318,y:292},[amz("Harris Tweed wool craft history"),off("https://www.harristweed.org/","Harris Tweed Authority")]),
+  mk("eti-forms-address","Forms of Address & Titles","Clergy, Civic & Royal Protocol","etiquette","All Britain","Nationwide","All Counties",ERAS[1],["Clergy & Choir","Statesman & Monarch","Household & Host"],"Timeless","A priest is 'The Revd' (with Christian name/title), a knight is 'Sir Firstname' (never 'Sir Surname'), a monarch is 'Your Majesty', then 'Sir'/'Ma'am'.","Clerical forms preserve centuries of ministry across Anglican, Catholic, and Kirk traditions.","When unsure, ask politely—good manners always aim to put others at ease.",["Protocol","Titles","Clergy"],null,[amz("Debretts Correct Form"),off("https://debretts.com/","Debrett's")]),
+  mk("eti-church-etiquette","Parish Church & Cathedral Etiquette","Evensong & Sacred Spaces","etiquette","All Britain","Nationwide","All Counties",ERAS[0],["Clergy & Choir","Household & Host"],"Timeless","Silence phones, lower voices inside the nave, remove hats (men), avoid flash photography during worship, and arrive ten minutes early for Evensong.","Britain's historic churches and cathedrals are living houses of prayer first.","Daily Choral Evensong is free of admission charge at almost every UK cathedral.",["Cathedrals","Evensong","Respect"],null,[amz("How to Read a Church Richard Taylor"),off("https://www.churchofengland.org/","Church of England")]),
+  mk("eti-hosting-punctuality","Hosting, Punctuality & Pub Rounds","Arriving Right on Time","etiquette","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host"],"Timeless","Arrive within 5–10 minutes of a dinner invitation, bring a modest host gift without expecting it opened immediately, and honour your turn in a pub round.","Rooted in consideration for a host's labour and reciprocity among friends.","Offer to help clear briefly while respecting a host who insists you stay seated.",["Hosting","Punctuality","Pubs"],null,[amz("Traditional British etiquette guide"),off("https://debretts.com/","Debrett's")]),
+
+  // VICTORIAN MORALS (16 Virtues — A Code of Virtue, Discipline and Honour)
+  mk("mor-01-faith","1. Faith and Religion","Victorian Moral Code — Virtue I","morals","All Britain","Nationwide","All Counties",ERAS[4],["Clergy & Choir","Household & Host"],"1837–1901","Believe in God, attend church, and live a Christian life. Faith gives strength and guidance.","Churchgoing, family prayers, and Scripture reading anchored Victorian civic conscience and parish life across Britain.","Observe Sunday as a day of worship, rest, gratitude, and unhurried fellowship with family.",["Victorian Morals","Faith","Virtue"],null,[amz("Victorian Virtues Christian heritage book"),off("https://www.churchofengland.org/","Church of England")]),
+  mk("mor-02-obedience","2. Obedience","Victorian Moral Code — Virtue II","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Clergy & Choir"],"1837–1901","Obey your parents, teachers and rightful authority. Obedience builds order and harmony.","Reflects the Fifth Commandment ('Honour thy father and thy mother') taught across Victorian homes and Sunday schools.","Respectful listening and prompt compliance without grumbling were considered marks of mature character.",["Victorian Morals","Discipline","Virtue"],null,[amz("Samuel Smiles Self Help Character"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("mor-03-respect","3. Respect","Victorian Moral Code — Virtue III","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Statesman & Monarch"],"1837–1901","Show respect to everyone, especially elders. Respect earns love and trust.","Honouring every person—young and old, humble and prominent—reflects Christian reverence for the dignity of others.","Stand when elders enter a room, offer your seat, and listen attentively without interrupting.",["Victorian Morals","Elders","Virtue"],null,[amz("Debretts New Guide to Etiquette"),off("https://debretts.com/","Debrett's")]),
+  mk("mor-04-kindness","4. Kindness","Victorian Moral Code — Virtue IV","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Farmer & Countryman"],"1837–1901","Be kind, helpful and considerate to others. Kindness makes the world better.","Rooted in the Golden Rule and Victorian ideals of gentleness toward children, neighbours, and animals alike.","Small unannounced courtesies—holding a door, checking on a neighbour, softening one's tone—define kindness.",["Victorian Morals","Kindness","Virtue"],null,[amz("Victorian conduct books anthologies"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("mor-05-honesty","5. Honesty","Victorian Moral Code — Virtue V","morals","All Britain","Nationwide","All Counties",ERAS[4],["Craftsman & Guildsman","Statesman & Monarch"],"1837–1901","Always tell the truth and be trustworthy. Honesty is the foundation of virtue.","Grounded in the Ninth Commandment; 'a man's word is his bond' shaped British trade, guilds, and civic trust.","Speak plainly, keep promises promptly, and own mistakes directly without evasion or excuses.",["Victorian Morals","Truth","Integrity"],null,[amz("Character by Samuel Smiles"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("mor-06-self-control","6. Self-Control","Victorian Moral Code — Virtue VI","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Naturalist & Sportsman"],"1837–1901","Control your temper, desires and actions. Self-control leads to true freedom.","Named among the fruits of the Spirit (Galatians 5:22–23); Victorian culture prized composure under pressure.","Pause before replying in anger; cultivate temperance in speech, spending, and daily habits.",["Victorian Morals","Temperance","Discipline"],null,[amz("Duty by Samuel Smiles"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("mor-07-diligence","7. Diligence","Victorian Moral Code — Virtue VII","morals","All Britain","Nationwide","All Counties",ERAS[4],["Poet & Scholar","Craftsman & Guildsman"],"1837–1901","Work hard, study well and do your best. Diligence brings success and honour.","Echoes Proverbs and Colossians 3:23—doing every honest task thoroughly and conscientiously.","Keep a tidy desk, prepare thoroughly before study or duty, and finish what you begin.",["Victorian Morals","Study","Honour"],null,[amz("Self-Help Samuel Smiles Oxford Worlds Classics"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("mor-08-modesty","8. Modesty","Victorian Moral Code — Virtue VIII","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Clergy & Choir"],"1837–1901","Be modest in dress, speech and behaviour. Modesty is true elegance.","Pairs Christian humility with traditional British understatement—letting character shine over vanity.","Dress thoughtfully for the occasion rather than seeking attention; avoid boasting or coarse speech.",["Victorian Morals","Humility","Elegance"],null,[amz("Victorian fashion and etiquette history"),off("https://www.vam.ac.uk/","Victoria & Albert Museum")]),
+  mk("mor-09-purity","9. Purity","Victorian Moral Code — Virtue IX","morals","All Britain","Nationwide","All Counties",ERAS[4],["Clergy & Choir","Household & Host"],"1837–1901","Keep your heart and mind pure. Purity leads to peace and happiness.","Echoes the Beatitude: 'Blessed are the pure in heart: for they shall see God' (Matthew 5:8).","Guard your attention with wholesome reading, sacred music, noble conversation, and honest motives.",["Victorian Morals","Purity","Peace"],null,[amz("Victorian poetry Tennyson Rossetti"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("mor-10-charity","10. Charity","Victorian Moral Code — Virtue X","morals","All Britain","Nationwide","All Counties",ERAS[4],["Clergy & Choir","Household & Host"],"1837–1901","Give to the poor, help those in need. Charity reflects the love of Christ.","Victorian Britain built countless parish hospitals, almshouses, libraries, and charities motivated by Christian love.","Practice discreet generosity—giving time, practical aid, or alms without seeking praise.",["Victorian Morals","Charity","Mercy"],null,[amz("Victorian philanthropy British history"),off("https://www.nationaltrust.org.uk/","National Trust")]),
+  mk("mor-11-patience","11. Patience","Victorian Moral Code — Virtue XI","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Farmer & Countryman"],"1837–1901","Be patient in hardship and with others. Patience brings inner strength.","Reflects Scripture's call to longsuffering and steadfast endurance through winter, sorrow, and slow toil.","Keep calm in queues, delays, and disagreements; grant others time to learn or speak.",["Victorian Morals","Endurance","Strength"],null,[amz("Book of Proverbs King James Bible"),off("https://www.gutenberg.org/","Project Gutenberg")]),
+  mk("mor-12-gratitude","12. Gratitude","Victorian Moral Code — Virtue XII","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Clergy & Choir"],"1837–1901","Be thankful for your blessings. Gratitude brings joy and humility.","Expressed in daily grace before meals, Harvest Festivals, and the General Thanksgiving of the Prayer Book.","Say 'thank you' sincerely and follow hospitality promptly with a handwritten note.",["Victorian Morals","Thankfulness","Grace"],null,[amz("The Book of Common Prayer 1662"),off("https://www.churchofengland.org/","Church of England")]),
+  mk("mor-13-justice","13. Justice","Victorian Moral Code — Virtue XIII","morals","All Britain","Nationwide","All Counties",ERAS[4],["Statesman & Monarch","Craftsman & Guildsman"],"1837–1901","Do what is right, and treat others fairly. Justice builds a righteous society.","Anchored in Micah 6:8 ('to do justly, and to love mercy, and to walk humbly') and British fair play.","Judge matters impartially, honour fair agreements, and defend the vulnerable.",["Victorian Morals","Fair Play","Law"],null,[amz("Magna Carta and British justice history"),off("https://www.salisburycathedral.org.uk/","Salisbury Cathedral")]),
+  mk("mor-14-hard-work","14. Hard Work","Victorian Moral Code — Virtue XIV","morals","All Britain","Nationwide","All Counties",ERAS[4],["Farmer & Countryman","Craftsman & Guildsman"],"1837–1901","Work diligently and avoid laziness. Hard work leads to prosperity.","Victorian industry honoured honest manual trades, craftsmanship, and stewardship of household and land.","Take quiet pride in dependable labour—whether mending, gardening, writing, or building.",["Victorian Morals","Industry","Stewardship"],null,[amz("Thrift by Samuel Smiles"),off("https://www.english-heritage.org.uk/","English Heritage")]),
+  mk("mor-15-family-duty","15. Family Duty","Victorian Moral Code — Virtue XV","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Farmer & Countryman"],"1837–1901","Love and care for your family always. Family is life's greatest treasure.","The hearth and family table served as the primary school of faith, loyalty, affection, and mutual care.","Prioritise shared Sunday meals, caring for elderly relatives, and keeping family traditions alive.",["Victorian Morals","Family","Hearth"],null,[amz("Victorian family life social history"),off("https://shop.nationaltrust.org.uk/","National Trust Shop")]),
+  mk("mor-16-good-manners","16. Good Manners","Victorian Moral Code — Virtue XVI","morals","All Britain","Nationwide","All Counties",ERAS[4],["Household & Host","Poet & Scholar"],"1837–1901","Use polite speech, be courteous and well-mannered. Good manners win respect.","William of Wykeham's motto—'Manners makyth man'—captures how courtesy expresses inner charity toward others.","Live righteously, love kindly, act with integrity, and strive for a better world.",["Victorian Morals","Courtesy","Manners"],null,[amz("Mrs Beetons Book of Household Management"),off("https://debretts.com/","Debrett's")])
+];
+
+const STUDY_PATHS = [
+  { id: "path-victorian-morals", title: "The 16 Victorian Morals", subtitle: "A Code of Virtue, Discipline and Honour", duration: "35 min", level: "Character", itemIds: ["mor-01-faith","mor-02-obedience","mor-03-respect","mor-04-kindness","mor-05-honesty","mor-06-self-control","mor-07-diligence","mor-08-modesty","mor-09-purity","mor-10-charity","mor-11-patience","mor-12-gratitude","mor-13-justice","mor-14-hard-work","mor-15-family-duty","mor-16-good-manners"] },
+  { id: "path-choral", title: "The British Choral Year", subtitle: "From Advent Carols to Eastertide Evensong", duration: "45 min", level: "Essential", itemIds: ["hym-nine-lessons","hym-once-in-royal","hym-bleak-midwinter","hym-dear-lord-father","scr-choral-evensong","hym-crimond","hym-abide-with-me","mus-handel-messiah"] },
+  { id: "path-stone", title: "A Thousand Years of Stone & Glass", subtitle: "Abbeys, Minsters, and Early Christian Islands", duration: "60 min", level: "Foundational", itemIds: ["arc-iona-abbey","arc-lindisfarne","arc-durham","arc-canterbury","arc-westminster-abbey","arc-salisbury","arc-york-minster","arc-st-davids","arc-st-pauls","arc-armagh-cathedrals"] },
+  { id: "path-lit", title: "Literary Isles & Sacred Verse", subtitle: "From Beowulf and Chaucer to Burns, Thomas & Lewis", duration: "55 min", level: "Classic", itemIds: ["lit-beowulf","lit-canterbury-tales","lit-king-james-bible","lit-shakespeare-folios","lit-pilgrims-progress","lit-burns-poems","lit-pride-prejudice","lit-christmas-carol","lit-under-milk-wood","lit-narnia-lotr"] },
+  { id: "path-royal", title: "Crown, Ceremony & Sacred Duty", subtitle: "Coronation Rite, Maundy Alms & State Pageantry", duration: "35 min", level: "Ceremonial", itemIds: ["roy-coronation","roy-royal-maundy","roy-christmas-broadcast","roy-ceremony-keys","roy-order-garter","roy-trooping","roy-swan-upping"] },
+  { id: "path-table", title: "Hearth, Parish & Country Code", subtitle: "Sunday Roasts, Village Life & Proper Manners", duration: "40 min", level: "Practical", itemIds: ["foo-sunday-roast","foo-afternoon-tea","foo-christmas-pudding","foo-haggis-cranachan","civ-village-pub","eti-countryside-code","eti-dining-manners","eti-correspondence","eti-church-etiquette"] }
+];
+
+const QUIZ = [
+  { id:"q19", category:"morals", nation:"All Britain", q:"In the 16 Victorian Morals code, which virtue teaches 'Honesty is the foundation of virtue'?", opts:["Purity","Honesty","Diligence","Patience"], a:1, exp:"Virtue V (Honesty): 'Always tell the truth and be trustworthy. Honesty is the foundation of virtue.'" },
+  { id:"q20", category:"morals", nation:"All Britain", q:"Which historic English motto expresses that outward courtesy reflects inner character?", opts:["Nullius in verba","Manners makyth man","Dieu et mon droit","Honi soit qui mal y pense"], a:1, exp:"William of Wykeham's motto 'Manners makyth man' captures the heart of polite British conduct." },
+  { id:"q21", category:"morals", nation:"All Britain", q:"In the Victorian Morals chart, which virtue 'reflects the love of Christ'?", opts:["Modesty","Charity","Self-Control","Diligence"], a:1, exp:"Virtue X (Charity): 'Give to the poor, help those in need. Charity reflects the love of Christ.'" },
+  { id:"q1", category:"hymns", nation:"England", q:"Which carol always opens A Festival of Nine Lessons and Carols at King's College Chapel, Cambridge?", opts:["Once in Royal David's City","Hark! The Herald Angels Sing","O Come, All Ye Faithful","In the Bleak Midwinter"], a:0, exp:"Since 1919, a lone boy treble sings verse one of 'Once in Royal David's City' unaccompanied to open the Christmas Eve service." },
+  { id:"q2", category:"architecture", nation:"England", q:"Which English cathedral boasts Britain's tallest medieval spire and houses a 1215 original Magna Carta?", opts:["York Minster","Salisbury Cathedral","Durham Cathedral","St Paul's Cathedral"], a:1, exp:"Salisbury's spire rises 123 m (404 ft), and its Chapter House preserves one of four surviving 1215 Magna Carta originals." },
+  { id:"q3", category:"royal", nation:"All Britain", q:"Which Handel anthem has accompanied the Anointing at every British Coronation since 1727?", opts:["Hallelujah Chorus","I Was Glad","Zadok the Priest","Jerusalem"], a:2, exp:"Handel composed 'Zadok the Priest' for George II's Coronation in 1727, and it has been sung at every Anointing since." },
+  { id:"q4", category:"literature", nation:"Scotland", q:"Which Robert Burns poem depicts a Scottish farming family gathering for evening Bible reading and psalm singing?", opts:["Tam o' Shanter","The Cotter's Saturday Night","To a Mouse","Auld Lang Syne"], a:1, exp:"'The Cotter's Saturday Night' (1786) honours the quiet piety and warmth of rural Scottish family worship." },
+  { id:"q5", category:"festivals", nation:"Wales", q:"Who is the patron saint of Wales, celebrated on 1 March with daffodils and leeks?", opts:["St Andrew","St Patrick","St David (Dewi Sant)","St Aidan"], a:2, exp:"St David founded the monastic community in Pembrokeshire where St Davids Cathedral now stands." },
+  { id:"q6", category:"architecture", nation:"Scotland", q:"Which Hebridean island abbey was founded by St Columba in AD 563?", opts:["Iona Abbey","Fountains Abbey","Lindisfarne Priory","Tintern Abbey"], a:0, exp:"St Columba founded Iona Abbey in 563; missionaries later travelled from Iona to establish Lindisfarne." },
+  { id:"q7", category:"hymns", nation:"Wales", q:"What famous Welsh tune by John Hughes sets 'Guide Me, O Thou Great Redeemer'?", opts:["Crimond","Repton","Cwm Rhondda","Slane"], a:2, exp:"'Cwm Rhondda' (1907) is sung with thunderous passion across Welsh chapels, cathedrals, and rugby stadiums." },
+  { id:"q8", category:"food", nation:"England", q:"Where does 'Stir-up Sunday' (Christmas pudding day) get its name?", opts:["Stirring east to west","The Book of Common Prayer Collect before Advent","A Victorian newspaper column","King George V's kitchen"], a:1, exp:"The Collect for the Sunday next before Advent begins: 'Stir up, we beseech thee, O Lord, the wills of thy faithful people...'" },
+  { id:"q9", category:"screen", nation:"All Britain", q:"What is the BBC's longest-running outside broadcast, first aired live from Westminster Abbey in 1926?", opts:["Songs of Praise","Choral Evensong","The Shipping Forecast","Desert Island Discs"], a:1, exp:"Choral Evensong has broadcast live from British cathedrals and college chapels since October 1926." },
+  { id:"q10", category:"etiquette", nation:"All Britain", q:"Under traditional British table manners, how do you position your knife and fork to signal you have finished?", opts:["Crossed in the centre","Parallel at roughly the 6:30 position","On the tablecloth","Inside the bowl"], a:1, exp:"Placing the knife and fork neatly parallel together (handles lower right, blade facing in) tells servers you have finished." },
+  { id:"q11", category:"hymns", nation:"England", q:"Which English hymn has been sung before every FA Cup Final at Wembley since 1927?", opts:["Abide with Me","Amazing Grace","Jerusalem","Be Thou My Vision"], a:0, exp:"Henry Francis Lyte's 1847 hymn 'Abide with Me' has opened Wembley's FA Cup Final ceremony since 1927." },
+  { id:"q12", category:"literature", nation:"Wales", q:"Which Welsh poet wrote the 1954 BBC radio 'play for voices' Under Milk Wood?", opts:["R.S. Thomas","Dylan Thomas","Geoffrey of Monmouth","T.S. Eliot"], a:1, exp:"Dylan Thomas authored Under Milk Wood, famously premiered by Richard Burton and a Welsh cast." },
+  { id:"q13", category:"architecture", nation:"Northern Ireland", q:"Which Northern Irish city holds twin hilltop cathedrals dedicated to St Patrick?", opts:["Belfast","Armagh","Enniskillen","Coleraine"], a:1, exp:"Armagh is regarded as the ecclesiastical capital of Ireland since St Patrick's 5th-century ministry." },
+  { id:"q14", category:"music", nation:"England", q:"Which Tudor composer created the 40-voice motet 'Spem in alium'?", opts:["Henry Purcell","Thomas Tallis","Edward Elgar","Arthur Sullivan"], a:1, exp:"Thomas Tallis composed 'Spem in alium' for eight choirs of five voices each around 1570." },
+  { id:"q15", category:"sports", nation:"Scotland", q:"What unique Sunday custom is observed at St Andrews' Old Course outside major tournaments?", opts:["Seniors only","Closed to golf and open to walkers as a park","Kilts required","Morning rounds only"], a:1, exp:"Historically the Old Course rests on Sundays, opening as a coastal park for town walkers." },
+  { id:"q16", category:"festivals", nation:"England", q:"In which Cornish village did Rev. R.S. Hawker revive the modern parish Harvest Festival in 1843?", opts:["St Ives","Morwenstow","Padstow","Tintagel"], a:1, exp:"Hawker gathered parishioners at Morwenstow in 1843 to share bread and thanksgiving in church." },
+  { id:"q17", category:"etiquette", nation:"All Britain", q:"When a British letter opens with 'Dear Mr Davies', which sign-off is traditionally correct?", opts:["Yours faithfully","Yours sincerely","Warmly truly","Best always"], a:1, exp:"Use 'Yours sincerely' when addressing someone by name; 'Yours faithfully' follows 'Dear Sir/Madam'." },
+  { id:"q18", category:"royal", nation:"England", q:"Which nightly 700-year-old Tower of London ritual ends with 'God preserve the King!'?", opts:["Swan Upping","Ceremony of the Keys","Royal Maundy","Changing of the Guard"], a:1, exp:"The Ceremony of the Keys has locked the Tower gates nightly at 9:53 pm since the 14th century." }
+];
+
+// ---------- State & Storage ----------
+const STORAGE_KEY = "albion_heritage_collection_v1";
+const loadCollection = () => {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+};
+const saveCollection = () => {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.collection)); } catch {}
+  updateHeaderCounts();
+};
+
+const state = {
+  tab: "explore",
+  search: "",
+  exploreCategory: "All",
+  exploreNation: "All",
+  focus: { nation: "All", county: "All", era: "All", occupation: "All", category: "All", readerMode: false, readerIndex: 0 },
+  mapLayers: { nations: true, labels: true, sites: true, allPins: true },
+  mapSelectedNation: "All",
+  mapSelectedId: "arc-westminster-abbey",
+  quiz: { nation: "All", category: "All", index: 0, score: 0, streak: 0, bestStreak: 0, answered: null, pool: [...QUIZ], finished: false },
+  collectionTab: "all",
+  collection: loadCollection(), // { [itemId]: { status: 'saved'|'studied'|'experienced', note: '' } }
+  modalItemId: null
+};
+
+const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+const itemMap = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const counties = [...new Set(ITEMS.map(i => i.county))].filter(c => c !== "All Counties").sort();
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+function nationColorVar(nation) {
+  if (nation === "Scotland") return "var(--chart-1)";
+  if (nation === "Wales") return "var(--chart-3)";
+  if (nation === "Northern Ireland") return "var(--chart-4)";
+  if (nation === "England") return "var(--chart-2)";
+  return "var(--primary)";
+}
+
+function getCollectionEntry(id) { return state.collection[id] || null; }
+
+function toggleStatus(id, status) {
+  const cur = state.collection[id];
+  if (cur && cur.status === status) {
+    delete state.collection[id];
+  } else {
+    state.collection[id] = { status, note: cur?.note || "", updatedAt: new Date().toISOString() };
+  }
+  saveCollection();
+  renderActiveTab();
+  if (state.modalItemId === id) openDetail(id);
+}
+
+function setNote(id, note) {
+  if (!state.collection[id]) state.collection[id] = { status: "saved", note: "", updatedAt: new Date().toISOString() };
+  state.collection[id].note = note;
+  state.collection[id].updatedAt = new Date().toISOString();
+  saveCollection();
+}
+
+function updateHeaderCounts() {
+  const count = Object.keys(state.collection).length;
+  document.getElementById("hdr-collection-count").textContent = count;
+  document.getElementById("footer-stats").textContent = `${ITEMS.length} entries · ${CATEGORIES.length} categories · ${QUIZ.length} quiz questions`;
+}
+
+// ---------- Daily Spotlight ----------
+function getDailySpotlight() {
+  const day = Math.floor(Date.now() / 86400000);
+  // Deterministic heritage highlight
+  return ITEMS[day % ITEMS.length];
+}
+
+// ---------- Reusable Card Renderer ----------
+function renderCard(item) {
+  const col = getCollectionEntry(item.id);
+  const cat = catMap[item.category];
+  const badgeColor = nationColorVar(item.nation);
+  const statusPill = col
+    ? `<span class="px-1.5 py-0.5 rounded text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--success)]">${col.status === "experienced" ? "Visited" : col.status === "studied" ? "Studied" : "Saved"}</span>`
+    : "";
+  return `
+    <article class="group bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-2.5 hover:border-[var(--primary)] transition-colors cursor-pointer" data-open="${item.id}">
+      <div class="flex items-start justify-between gap-2">
+        <span class="text-xs font-medium px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] truncate">${esc(cat.short)}</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${statusPill}
+          <span class="w-2 h-2 rounded-full" style="background:${badgeColor}" title="${esc(item.nation)}"></span>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <h3 class="font-serif-display text-base font-semibold leading-snug group-hover:text-[var(--primary)] transition-colors">${esc(item.title)}</h3>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${esc(item.subtitle)} · ${esc(item.year)}</p>
+      </div>
+      <p class="text-xs text-[var(--foreground)]/85 leading-relaxed line-clamp-3">${esc(item.summary)}</p>
+      <div class="mt-auto pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <span class="truncate">${esc(item.nation)} · ${esc(item.county)}</span>
+        <span class="text-[var(--primary)] font-medium shrink-0">Open →</span>
+      </div>
+    </article>`;
+}
+
+// ---------- TAB: EXPLORE ----------
+function renderExplore() {
+  const el = document.getElementById("view-explore");
+  const spot = getDailySpotlight();
+  const q = state.search.trim().toLowerCase();
+  const filtered = ITEMS.filter(i => {
+    if (state.exploreCategory !== "All" && i.category !== state.exploreCategory) return false;
+    if (state.exploreNation !== "All" && i.nation !== state.exploreNation && i.nation !== "All Britain") return false;
+    if (q) {
+      const hay = [i.title, i.subtitle, i.region, i.county, i.nation, i.era, i.summary, i.christianHeritageNote, ...i.tags, ...i.occupations].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  el.innerHTML = `
+    <!-- Daily Spotlight Banner -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-xs font-medium text-[var(--primary)] uppercase tracking-wider">Featured Heritage Entry</div>
+        <h2 class="font-serif-display text-xl sm:text-2xl font-semibold tracking-tight">${esc(spot.title)}</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">${esc(spot.summary)}</p>
+        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)]">${esc(spot.nation)}</span>
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)]">${esc(catMap[spot.category].name)}</span>
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)]">${esc(spot.year)}</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button data-open="${spot.id}" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition-opacity">Read Entry</button>
+        <button id="btn-go-focus" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] transition-colors">Open Focus Mode</button>
+      </div>
+    </div>
+
+    <!-- Search & Nation Row -->
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        <input id="explore-search" type="search" value="${esc(state.search)}" placeholder="Search hymns, cathedrals, authors, counties, customs, etiquette…" class="w-full pl-9 pr-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        ${["All", "England", "Scotland", "Wales", "Northern Ireland"].map(n => `
+          <button data-ex-nation="${n}" class="whitespace-nowrap px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${state.exploreNation === n ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${n === "All" ? "All UK" : n}</button>
+        `).join("")}
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+      <button data-ex-cat="All" class="whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${state.exploreCategory === "All" ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">All (${ITEMS.length})</button>
+      ${CATEGORIES.map(c => {
+        const cnt = ITEMS.filter(i => i.category === c.id).length;
+        const active = state.exploreCategory === c.id;
+        return `<button data-ex-cat="${c.id}" class="whitespace-nowrap px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${active ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${esc(c.short)} (${cnt})</button>`;
+      }).join("")}
+    </div>
+
+    <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+      <span>Showing <strong class="text-[var(--foreground)] tabular-nums">${filtered.length}</strong> ${filtered.length === 1 ? "entry" : "entries"}${state.exploreCategory !== "All" ? " in " + esc(catMap[state.exploreCategory].name) : ""}</span>
+      ${(state.search || state.exploreCategory !== "All" || state.exploreNation !== "All") ? `<button id="btn-reset-explore" class="text-[var(--link)] hover:underline">Reset filters</button>` : ""}
+    </div>
+
+    ${state.exploreCategory === "morals" ? `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 text-center space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">A Code of Virtue, Discipline and Honour</div>
+        <h3 class="font-serif-display text-xl sm:text-2xl font-semibold">The Essence of Victorian Morals</h3>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] italic max-w-2xl mx-auto">“Live righteously, love kindly, act with integrity, and strive for a better world. These are the true virtues of the Victorian way.”</p>
+      </div>
+    ` : ""}
+
+    ${filtered.length
+      ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${filtered.map(renderCard).join("")}</div>`
+      : `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-2">
+           <p class="font-serif-display text-base font-medium">No entries match your filters</p>
+           <p class="text-xs text-[var(--muted-foreground)]">Try broadening your search term, nation, or category.</p>
+         </div>`}
+  `;
+
+  document.getElementById("explore-search").addEventListener("input", e => {
+    state.search = e.target.value;
+    const pos = e.target.selectionStart;
+    renderExplore();
+    const inp = document.getElementById("explore-search");
+    inp.focus();
+    inp.setSelectionRange(pos, pos);
+  });
+  el.querySelectorAll("[data-ex-cat]").forEach(b => b.onclick = () => { state.exploreCategory = b.dataset.exCat; renderExplore(); });
+  el.querySelectorAll("[data-ex-nation]").forEach(b => b.onclick = () => { state.exploreNation = b.dataset.exNation; renderExplore(); });
+  document.getElementById("btn-go-focus")?.addEventListener("click", () => switchTab("focus"));
+  document.getElementById("btn-reset-explore")?.addEventListener("click", () => { state.search = ""; state.exploreCategory = "All"; state.exploreNation = "All"; renderExplore(); });
+  bindOpenCards(el);
+}
+
+// ---------- TAB: FOCUS MODE (Concentration / Multi-Layer Study Matrix) ----------
+function getFocusItems() {
+  const f = state.focus;
+  return ITEMS.filter(i => {
+    if (f.nation !== "All" && i.nation !== f.nation && i.nation !== "All Britain") return false;
+    if (f.county !== "All" && i.county !== f.county) return false;
+    if (f.era !== "All" && i.era !== f.era) return false;
+    if (f.occupation !== "All" && !i.occupations.includes(f.occupation)) return false;
+    if (f.category !== "All" && i.category !== f.category) return false;
+    return true;
+  });
+}
+
+function renderFocus() {
+  const el = document.getElementById("view-focus");
+  const f = state.focus;
+  const list = getFocusItems();
+  if (f.readerIndex >= list.length) f.readerIndex = 0;
+
+  const readerCard = list.length ? (() => {
+    const it = list[f.readerIndex];
+    const col = getCollectionEntry(it.id);
+    return `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 max-w-3xl mx-auto space-y-5">
+        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>${esc(catMap[it.category].name)} · ${esc(it.nation)}</span>
+          <span class="tabular-nums">${f.readerIndex + 1} / ${list.length}</span>
+        </div>
+        <div class="space-y-1">
+          <h3 class="font-serif-display text-2xl sm:text-3xl font-semibold tracking-tight">${esc(it.title)}</h3>
+          <p class="text-sm text-[var(--muted-foreground)]">${esc(it.subtitle)} · ${esc(it.region)} · ${esc(it.year)}</p>
+        </div>
+        <p class="text-sm sm:text-base leading-relaxed">${esc(it.summary)}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="text-xs font-semibold text-[var(--primary)]">Christian &amp; Historic Root</div>
+            <p class="text-xs leading-relaxed text-[var(--foreground)]/90">${esc(it.christianHeritageNote)}</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+            <div class="text-xs font-semibold text-[var(--foreground)]">Visiting, Listening &amp; Etiquette</div>
+            <p class="text-xs leading-relaxed text-[var(--foreground)]/90">${esc(it.etiquetteOrTip)}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+          <div class="flex flex-wrap gap-2">
+            <button data-reader-status="studied" data-id="${it.id}" class="px-3 py-1.5 rounded-lg border text-xs font-medium ${col?.status === "studied" ? "bg-[var(--success)] text-white border-[var(--success)]" : "border-[var(--border)] hover:border-[var(--primary)]"}">${col?.status === "studied" ? "✓ Studied" : "Mark Studied"}</button>
+            <button data-open="${it.id}" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:border-[var(--primary)]">Links &amp; Details</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="reader-prev" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:border-[var(--primary)]">← Prev</button>
+            <button id="reader-next" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Next →</button>
+          </div>
+        </div>
+      </div>`;
+  })() : `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">No entries match this exact Focus combination. Try clearing one layer below.</div>`;
+
+  el.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h2 class="font-serif-display text-xl sm:text-2xl font-semibold">Focus Mode</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Layer Nation, Historic County, Era, Occupation, and Category—or switch to distraction-free Reader View.</p>
+      </div>
+      <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 self-start">
+        <button id="btn-mode-grid" class="px-3 py-1.5 rounded-md text-xs font-medium ${!f.readerMode ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">Archive Grid</button>
+        <button id="btn-mode-reader" class="px-3 py-1.5 rounded-md text-xs font-medium ${f.readerMode ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}">Single-Card Reader</button>
+      </div>
+    </div>
+
+    <!-- One-Click Presets -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      ${PRESETS.map(p => `
+        <button data-preset="${p.id}" class="shrink-0 text-left px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors">
+          <div class="text-xs font-semibold">${esc(p.name)}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${esc(p.desc)}</div>
+        </button>
+      `).join("")}
+    </div>
+
+    <!-- 5-Layer Filter Matrix -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <label class="space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)] font-medium">Nation</span>
+        <select id="f-nation" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+          <option value="All">All Britain (4 Nations)</option>
+          ${["England","Scotland","Wales","Northern Ireland"].map(n => `<option value="${n}" ${f.nation === n ? "selected" : ""}>${n}</option>`).join("")}
+        </select>
+      </label>
+      <label class="space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)] font-medium">Historic County</span>
+        <select id="f-county" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+          <option value="All">All Counties</option>
+          ${counties.map(c => `<option value="${esc(c)}" ${f.county === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+        </select>
+      </label>
+      <label class="space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)] font-medium">Historical Era</span>
+        <select id="f-era" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+          <option value="All">All Eras</option>
+          ${ERAS.map(e => `<option value="${esc(e)}" ${f.era === e ? "selected" : ""}>${esc(e)}</option>`).join("")}
+        </select>
+      </label>
+      <label class="space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)] font-medium">Occupation / Vocation</span>
+        <select id="f-occ" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+          <option value="All">All Vocations</option>
+          ${OCCUPATIONS.map(o => `<option value="${esc(o)}" ${f.occupation === o ? "selected" : ""}>${esc(o)}</option>`).join("")}
+        </select>
+      </label>
+      <label class="space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)] font-medium">Category</span>
+        <select id="f-cat" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+          <option value="All">All 13 Categories</option>
+          ${CATEGORIES.map(c => `<option value="${c.id}" ${f.category === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+        </select>
+      </label>
+    </div>
+
+    <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+      <span><strong class="text-[var(--foreground)] tabular-nums">${list.length}</strong> entries in current focus</span>
+      <button id="f-clear" class="text-[var(--link)] hover:underline">Clear all layers</button>
+    </div>
+
+    ${f.readerMode ? readerCard : (list.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${list.map(renderCard).join("")}</div>` : `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-sm text-[var(--muted-foreground)]">No entries match that exact combination. Try clearing one layer.</div>`)}
+  `;
+
+  ["nation","county","era","occ","cat"].forEach(k => {
+    const id = "f-" + k;
+    const key = k === "occ" ? "occupation" : k === "cat" ? "category" : k;
+    document.getElementById(id).onchange = e => { state.focus[key] = e.target.value; state.focus.readerIndex = 0; renderFocus(); };
+  });
+  document.getElementById("f-clear").onclick = () => { state.focus = { ...state.focus, nation:"All", county:"All", era:"All", occupation:"All", category:"All", readerIndex:0 }; renderFocus(); };
+  document.getElementById("btn-mode-grid").onclick = () => { state.focus.readerMode = false; renderFocus(); };
+  document.getElementById("btn-mode-reader").onclick = () => { state.focus.readerMode = true; renderFocus(); };
+  el.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+    const p = PRESETS.find(x => x.id === b.dataset.preset);
+    if (p) { state.focus = { ...state.focus, nation:p.nation, county:"All", era:p.era, occupation:p.occupation, category:p.category, readerIndex:0 }; renderFocus(); }
+  });
+  document.getElementById("reader-prev")?.addEventListener("click", () => { state.focus.readerIndex = (state.focus.readerIndex - 1 + list.length) % list.length; renderFocus(); });
+  document.getElementById("reader-next")?.addEventListener("click", () => { state.focus.readerIndex = (state.focus.readerIndex + 1) % list.length; renderFocus(); });
+  el.querySelectorAll("[data-reader-status]").forEach(b => b.onclick = () => toggleStatus(b.dataset.id, b.dataset.readerStatus));
+  bindOpenCards(el);
+}
+
+// ---------- TAB: INTERACTIVE LAYERED UK MAP ----------
+function renderMap() {
+  const el = document.getElementById("view-map");
+  const L = state.mapLayers;
+  const mappedItems = ITEMS.filter(i => i.mapCoords).filter(i => {
+    if (state.mapSelectedNation !== "All" && i.nation !== state.mapSelectedNation && i.nation !== "All Britain") return false;
+    if (!L.allPins && i.category !== "architecture") return false;
+    if (!L.sites && i.category === "architecture") return false;
+    return true;
+  });
+  const sel = itemMap[state.mapSelectedId] || mappedItems[0] || ITEMS[0];
+  const regInfo = MAP_REGIONS.find(r => r.id === state.mapSelectedNation);
+
+  el.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h2 class="font-serif-display text-xl sm:text-2xl font-semibold">Interactive UK Heritage Map</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Toggle nations, regional labels, sacred sites, and cultural pins across England, Scotland, Wales &amp; Northern Ireland.</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        ${[["nations","Nations"],["labels","Regions"],["sites","Sacred Sites"],["allPins","All Heritage Pins"]].map(([k,lbl]) => `
+          <button data-layer="${k}" class="px-2.5 py-1.5 rounded-lg border font-medium transition-colors ${L[k] ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]"}">${lbl}</button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- SVG Map Panel -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4">
+        <div class="flex flex-wrap items-center gap-1.5 mb-3">
+          ${["All","Scotland","England","Wales","Northern Ireland"].map(n => `
+            <button data-map-nation="${n}" class="px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${state.mapSelectedNation === n ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${n === "All" ? "All UK" : n}</button>
+          `).join("")}
+        </div>
+        <div class="w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)]">
+          <svg id="uk-svg" viewBox="80 30 510 700" class="w-full h-auto max-h-[620px] block" role="img" aria-label="Interactive Heritage Map of the United Kingdom">
+            <!-- Subtle Compass Grid -->
+            <g stroke="var(--border)" stroke-width="0.6" stroke-dasharray="4 6" opacity="0.55">
+              <line x1="80" y1="200" x2="590" y2="200"/>
+              <line x1="80" y1="380" x2="590" y2="380"/>
+              <line x1="80" y1="560" x2="590" y2="560"/>
+              <line x1="250" y1="30" x2="250" y2="730"/>
+              <line x1="420" y1="30" x2="420" y2="730"/>
+            </g>
+
+            <!-- Orkney & Shetland (Stylised) -->
+            <g class="map-region" data-click-nation="Scotland" fill="${L.nations ? "var(--chart-1)" : "var(--muted-foreground)"}" fill-opacity="${L.nations ? 0.24 : 0.12}" stroke="var(--border)" stroke-width="1.2">
+              <ellipse cx="352" cy="82" rx="14" ry="8"/>
+              <ellipse cx="386" cy="56" rx="9" ry="12"/>
+              <ellipse cx="164" cy="194" rx="10" ry="22"/>
+              <ellipse cx="194" cy="248" rx="9" ry="12"/>
+            </g>
+
+            <!-- Scotland -->
+            <path class="map-region" data-click-nation="Scotland"
+              d="M225,112 L268,98 L314,104 L344,128 L334,158 L374,174 L388,205 L368,242 L346,246 L338,266 L372,276 L382,298 L342,318 L294,322 L252,326 L236,294 L216,272 L212,232 L202,190 L214,150 Z"
+              fill="${L.nations ? "var(--chart-1)" : "var(--muted-foreground)"}"
+              fill-opacity="${state.mapSelectedNation === "Scotland" ? 0.44 : (L.nations ? 0.24 : 0.12)}"
+              stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.4" />
+
+            <!-- Northern Ireland -->
+            <path class="map-region" data-click-nation="Northern Ireland"
+              d="M150,352 L192,342 L222,368 L224,404 L196,430 L160,420 L146,388 Z"
+              fill="${L.nations ? "var(--chart-4)" : "var(--muted-foreground)"}"
+              fill-opacity="${state.mapSelectedNation === "Northern Ireland" ? 0.44 : (L.nations ? 0.26 : 0.12)}"
+              stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.4" />
+
+            <!-- England -->
+            <path class="map-region" data-click-nation="England"
+              d="M294,322 L342,318 L382,298 L402,334 L424,378 L452,430 L470,468 L516,478 L536,522 L522,566 L500,582 L522,608 L492,638 L442,654 L388,656 L336,664 L276,678 L216,700 L182,690 L204,658 L254,622 L292,598 L296,554 L288,504 L294,458 L296,412 L286,368 Z"
+              fill="${L.nations ? "var(--chart-2)" : "var(--muted-foreground)"}"
+              fill-opacity="${state.mapSelectedNation === "England" ? 0.40 : (L.nations ? 0.22 : 0.12)}"
+              stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.4" />
+
+            <!-- Wales -->
+            <path class="map-region" data-click-nation="Wales"
+              d="M242,456 L294,458 L288,504 L296,554 L292,598 L248,596 L202,580 L192,554 L224,522 L228,488 Z"
+              fill="${L.nations ? "var(--chart-3)" : "var(--muted-foreground)"}"
+              fill-opacity="${state.mapSelectedNation === "Wales" ? 0.46 : (L.nations ? 0.28 : 0.12)}"
+              stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.4" />
+
+            <!-- Historic Region Labels -->
+            ${L.labels ? `
+              <g font-family="Georgia, serif" font-size="13" font-weight="600" fill="var(--foreground)" opacity="0.72" pointer-events="none">
+                <text x="278" y="182" text-anchor="middle">HIGHLANDS</text>
+                <text x="312" y="294" text-anchor="middle" font-size="12">LOWLANDS</text>
+                <text x="184" y="388" text-anchor="middle" font-size="12">ULSTER</text>
+                <text x="366" y="392" text-anchor="middle">YORKSHIRE</text>
+                <text x="248" y="542" text-anchor="middle">WALES</text>
+                <text x="380" y="508" text-anchor="middle" font-size="12">MIDLANDS</text>
+                <text x="488" y="534" text-anchor="middle" font-size="12">EAST ANGLIA</text>
+                <text x="378" y="618" text-anchor="middle" font-size="12">WESSEX</text>
+                <text x="242" y="676" text-anchor="middle" font-size="12">CORNWALL</text>
+              </g>
+            ` : ""}
+
+            <!-- Interactive Heritage Pins -->
+            ${mappedItems.map(it => {
+              const isSite = it.category === "architecture";
+              const selected = it.id === sel.id;
+              const col = isSite ? "var(--primary)" : nationColorVar(it.nation);
+              return `
+                <g class="map-pin" data-pin="${it.id}">
+                  <title>${esc(it.title)} (${esc(it.county)})</title>
+                  ${selected ? `<circle cx="${it.mapCoords.x}" cy="${it.mapCoords.y}" r="14" fill="var(--primary)" opacity="0.24"/>` : ""}
+                  <circle cx="${it.mapCoords.x}" cy="${it.mapCoords.y}" r="${selected ? 7.5 : (isSite ? 6 : 4.6)}" fill="${col}" stroke="var(--card)" stroke-width="1.8"/>
+                </g>`;
+            }).join("")}
+          </svg>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-[var(--muted-foreground)]">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-2)"></span>England</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-1)"></span>Scotland</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-3)"></span>Wales</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--chart-4)"></span>N. Ireland</span>
+          </div>
+          <span class="tabular-nums">${mappedItems.length} pins visible</span>
+        </div>
+      </div>
+
+      <!-- Inspector Panel -->
+      <div class="lg:col-span-5 space-y-3.5">
+        ${regInfo ? `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-serif-display text-base font-semibold">${esc(regInfo.id)}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Patron: ${esc(regInfo.patron)}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(regInfo.summary)}</p>
+          </div>
+        ` : ""}
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs text-[var(--primary)] font-medium">${esc(catMap[sel.category].name)} · ${esc(sel.county)}</div>
+              <h3 class="font-serif-display text-lg font-semibold mt-0.5">${esc(sel.title)}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${esc(sel.subtitle)} · ${esc(sel.year)}</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed">${esc(sel.summary)}</p>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs leading-relaxed">
+            <strong class="text-[var(--foreground)]">Visiting &amp; Custom:</strong> ${esc(sel.etiquetteOrTip)}
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button data-open="${sel.id}" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Full Entry &amp; Links</button>
+            ${sel.links.slice(0,2).map(lk => `<a href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:border-[var(--primary)]">${esc(lk.label)} ↗</a>`).join("")}
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Quick Jump — Mapped Historic Sites</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${mappedItems.filter(i => i.category === "architecture").slice(0, 14).map(it => `
+              <button data-pin-btn="${it.id}" class="px-2 py-1 rounded-md border text-xs transition-colors ${it.id === sel.id ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${esc(it.title.replace(/ Cathedral| Priory.*| &.*| Abbey/, ""))}</button>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll("[data-layer]").forEach(b => b.onclick = () => { state.mapLayers[b.dataset.layer] = !state.mapLayers[b.dataset.layer]; renderMap(); });
+  el.querySelectorAll("[data-map-nation],[data-click-nation]").forEach(b => b.onclick = () => {
+    const n = b.dataset.mapNation || b.dataset.clickNation;
+    state.mapSelectedNation = n;
+    const first = ITEMS.find(i => i.mapCoords && (n === "All" || i.nation === n));
+    if (first) state.mapSelectedId = first.id;
+    renderMap();
+  });
+  el.querySelectorAll("[data-pin],[data-pin-btn]").forEach(b => b.onclick = () => {
+    state.mapSelectedId = b.dataset.pin || b.dataset.pinBtn;
+    renderMap();
+  });
+  bindOpenCards(el);
+}
+
+// ---------- TAB: LEARN (Guided Study Paths) ----------
+function renderLearn() {
+  const el = document.getElementById("view-learn");
+  el.innerHTML = `
+    <div class="space-y-1">
+      <h2 class="font-serif-display text-xl sm:text-2xl font-semibold">Guided Study Paths</h2>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Structured journeys through British sacred music, cathedrals, literature, royal ritual, and countryside life.</p>
+    </div>
+    <div class="space-y-4">
+      ${STUDY_PATHS.map(p => {
+        const doneCount = p.itemIds.filter(id => {
+          const st = state.collection[id]?.status;
+          return st === "studied" || st === "experienced";
+        }).length;
+        const pct = Math.round((doneCount / p.itemIds.length) * 100);
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="text-xs text-[var(--primary)] font-medium">${esc(p.level)} · ${esc(p.duration)}</div>
+                <h3 class="font-serif-display text-lg font-semibold">${esc(p.title)}</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">${esc(p.subtitle)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 text-xs">
+                <div class="w-24 h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                  <div class="h-full bg-[var(--success)] transition-all" style="width:${pct}%"></div>
+                </div>
+                <span class="tabular-nums font-medium">${doneCount}/${p.itemIds.length}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              ${p.itemIds.map((id, idx) => {
+                const it = itemMap[id];
+                if (!it) return "";
+                const st = state.collection[id]?.status;
+                const done = st === "studied" || st === "experienced";
+                return `
+                  <button data-open="${id}" class="text-left p-2.5 rounded-xl border transition-colors flex items-start gap-2 ${done ? "border-[var(--success)]/50 bg-[var(--success)]/5" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]"}">
+                    <span class="w-5 h-5 rounded-full border text-xs flex items-center justify-center shrink-0 mt-0.5 tabular-nums ${done ? "bg-[var(--success)] text-white border-[var(--success)]" : "border-[var(--border)] text-[var(--muted-foreground)]"}">${done ? "✓" : idx + 1}</span>
+                    <span class="min-w-0">
+                      <span class="block text-xs font-medium leading-snug truncate">${esc(it.title)}</span>
+                      <span class="block text-xs text-[var(--muted-foreground)] truncate">${esc(it.year)}</span>
+                    </span>
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("")}
+    </div>
+  `;
+  bindOpenCards(el);
+}
+
+// ---------- TAB: QUIZ ----------
+function resetQuiz() {
+  const { nation, category } = state.quiz;
+  let pool = QUIZ.filter(q => {
+    if (nation !== "All" && q.nation !== nation && q.nation !== "All Britain") return false;
+    if (category !== "All" && q.category !== category) return false;
+    return true;
+  });
+  if (!pool.length) pool = [...QUIZ];
+  state.quiz = { ...state.quiz, index: 0, score: 0, streak: 0, answered: null, pool, finished: false };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const el = document.getElementById("view-quiz");
+  const qz = state.quiz;
+  const cur = qz.pool[qz.index];
+
+  el.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h2 class="font-serif-display text-xl sm:text-2xl font-semibold">Heritage Quiz</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Test your knowledge across hymns, cathedrals, literature, royal ceremony, and etiquette.</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <select id="qz-nation" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          <option value="All">All Nations</option>
+          ${["England","Scotland","Wales","Northern Ireland"].map(n => `<option value="${n}" ${qz.nation === n ? "selected" : ""}>${n}</option>`).join("")}
+        </select>
+        <select id="qz-cat" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          <option value="All">All Topics</option>
+          ${[...new Set(QUIZ.map(q => q.category))].map(c => `<option value="${c}" ${qz.category === c ? "selected" : ""}>${esc(catMap[c]?.name || c)}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+
+    <!-- Score Strip -->
+    <div class="grid grid-cols-3 gap-2.5 max-w-xl">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+        <div class="text-xs text-[var(--muted-foreground)]">Score</div>
+        <div class="text-lg font-semibold tabular-nums">${qz.score}/${qz.pool.length}</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+        <div class="text-xs text-[var(--muted-foreground)]">Streak</div>
+        <div class="text-lg font-semibold tabular-nums">${qz.streak}</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+        <div class="text-xs text-[var(--muted-foreground)]">Best Streak</div>
+        <div class="text-lg font-semibold tabular-nums">${qz.bestStreak}</div>
+      </div>
+    </div>
+
+    ${qz.finished ? `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 max-w-2xl space-y-4 text-center">
+        <div class="text-xs uppercase tracking-wider text-[var(--primary)] font-semibold">Quiz Complete</div>
+        <h3 class="font-serif-display text-2xl font-semibold">${qz.score === qz.pool.length ? "Distinguished Antiquary!" : qz.score >= Math.ceil(qz.pool.length * 0.7) ? "Well Read in the Isles" : "Keep Exploring the Archive"}</h3>
+        <p class="text-sm text-[var(--muted-foreground)]">You answered <strong class="text-[var(--foreground)]">${qz.score} of ${qz.pool.length}</strong> correctly (${Math.round((qz.score / qz.pool.length) * 100)}%).</p>
+        <button id="qz-restart" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">Take Quiz Again</button>
+      </div>
+    ` : `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>${esc(catMap[cur.category]?.name || cur.category)} · ${esc(cur.nation)}</span>
+          <span class="tabular-nums">Question ${qz.index + 1} of ${qz.pool.length}</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+          <div class="h-full bg-[var(--primary)] transition-all" style="width:${Math.round(((qz.index + (qz.answered !== null ? 1 : 0)) / qz.pool.length) * 100)}%"></div>
+        </div>
+        <h3 class="font-serif-display text-lg sm:text-xl font-semibold leading-snug">${esc(cur.q)}</h3>
+        <div class="space-y-2">
+          ${cur.opts.map((opt, i) => {
+            let cls = "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]";
+            if (qz.answered !== null) {
+              if (i === cur.a) cls = "border-[var(--success)] bg-[var(--success)]/12 text-[var(--foreground)]";
+              else if (i === qz.answered) cls = "border-[var(--error)] bg-[var(--error)]/12 text-[var(--foreground)]";
+              else cls = "border-[var(--border)] bg-[var(--background)] opacity-60";
+            }
+            return `<button data-ans="${i}" ${qz.answered !== null ? "disabled" : ""} class="w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors flex items-center gap-3 ${cls}">
+              <span class="w-6 h-6 rounded-full border border-[var(--border)] flex items-center justify-center text-xs font-medium shrink-0">${String.fromCharCode(65 + i)}</span>
+              <span>${esc(opt)}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        ${qz.answered !== null ? `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 text-xs leading-relaxed">
+            <strong class="${qz.answered === cur.a ? "text-[var(--success)]" : "text-[var(--error)]"}">${qz.answered === cur.a ? "Correct." : "Not quite."}</strong> ${esc(cur.exp)}
+          </div>
+          <div class="flex justify-end">
+            <button id="qz-next" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">${qz.index + 1 < qz.pool.length ? "Next Question →" : "See Final Score"}</button>
+          </div>
+        ` : ""}
+      </div>
+    `}
+  `;
+
+  document.getElementById("qz-nation").onchange = e => { state.quiz.nation = e.target.value; resetQuiz(); };
+  document.getElementById("qz-cat").onchange = e => { state.quiz.category = e.target.value; resetQuiz(); };
+  el.querySelectorAll("[data-ans]").forEach(b => b.onclick = () => {
+    const pick = Number(b.dataset.ans);
+    state.quiz.answered = pick;
+    if (pick === cur.a) {
+      state.quiz.score++;
+      state.quiz.streak++;
+      if (state.quiz.streak > state.quiz.bestStreak) state.quiz.bestStreak = state.quiz.streak;
+    } else {
+      state.quiz.streak = 0;
+    }
+    renderQuiz();
+  });
+  document.getElementById("qz-next")?.addEventListener("click", () => {
+    if (state.quiz.index + 1 < state.quiz.pool.length) {
+      state.quiz.index++;
+      state.quiz.answered = null;
+    } else {
+      state.quiz.finished = true;
+    }
+    renderQuiz();
+  });
+  document.getElementById("qz-restart")?.addEventListener("click", resetQuiz);
+}
+
+// ---------- TAB: COLLECTION ----------
+function renderCollection() {
+  const el = document.getElementById("view-collection");
+  const ids = Object.keys(state.collection);
+  const byStatus = (st) => ids.filter(id => state.collection[id].status === st && itemMap[id]);
+  const visibleIds = state.collectionTab === "all" ? ids.filter(id => itemMap[id]) : byStatus(state.collectionTab);
+  const pctTotal = Math.round((ids.length / ITEMS.length) * 100);
+
+  el.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h2 class="font-serif-display text-xl sm:text-2xl font-semibold">My Heritage Collection</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Saved locally in your browser. Track hymns sung, books read, cathedrals visited, and customs kept.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-export-col" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)]">Export JSON</button>
+        ${ids.length ? `<button id="btn-clear-col" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--error)] hover:border-[var(--error)]">Clear</button>` : ""}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Archive Progress</div>
+        <div class="text-xl font-semibold tabular-nums mt-0.5">${pctTotal}%</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Saved</div>
+        <div class="text-xl font-semibold tabular-nums mt-0.5">${byStatus("saved").length}</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Studied</div>
+        <div class="text-xl font-semibold tabular-nums mt-0.5">${byStatus("studied").length}</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Visited / Kept</div>
+        <div class="text-xl font-semibold tabular-nums mt-0.5">${byStatus("experienced").length}</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      ${[["all","All Tracked"],["saved","Saved"],["studied","Studied"],["experienced","Visited / Kept"]].map(([k,l]) => `
+        <button data-ctab="${k}" class="px-3 py-1.5 rounded-full border text-xs font-medium whitespace-nowrap ${state.collectionTab === k ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]"}">${l}</button>
+      `).join("")}
+    </div>
+
+    ${visibleIds.length ? `
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        ${visibleIds.map(id => renderCard(itemMap[id])).join("")}
+      </div>
+    ` : `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-2">
+        <p class="font-serif-display text-base font-medium">Your collection is empty</p>
+        <p class="text-xs text-[var(--muted-foreground)]">Open any entry in Explore, Focus Mode, or the UK Map to mark it Saved, Studied, or Visited / Kept.</p>
+        <button id="btn-col-explore" class="mt-2 px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium">Browse Archive</button>
+      </div>
+    `}
+  `;
+
+  el.querySelectorAll("[data-ctab]").forEach(b => b.onclick = () => { state.collectionTab = b.dataset.ctab; renderCollection(); });
+  document.getElementById("btn-col-explore")?.addEventListener("click", () => switchTab("explore"));
+  document.getElementById("btn-export-col")?.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), collection: state.collection }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "albion-heritage-collection.json";
+    a.click();
+  });
+  document.getElementById("btn-clear-col")?.addEventListener("click", () => {
+    if (confirm("Clear all saved entries and notes from your browser?")) {
+      state.collection = {};
+      saveCollection();
+      renderCollection();
+    }
+  });
+  bindOpenCards(el);
+}
+
+// ---------- Detail Modal ----------
+function openDetail(id) {
+  const it = itemMap[id];
+  if (!it) return;
+  state.modalItemId = id;
+  const col = getCollectionEntry(id);
+  const body = document.getElementById("detail-modal-body");
+  body.innerHTML = `
+    <div class="flex items-start justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+          <span class="font-medium text-[var(--primary)]">${esc(catMap[it.category].name)}</span>
+          <span>·</span>
+          <span>${esc(it.nation)}</span>
+          <span>·</span>
+          <span>${esc(it.county)}</span>
+        </div>
+        <h2 id="modal-title" class="font-serif-display text-xl sm:text-2xl font-semibold leading-tight">${esc(it.title)}</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${esc(it.subtitle)} · ${esc(it.year)}</p>
+      </div>
+      <button id="modal-close" aria-label="Close" class="w-8 h-8 rounded-lg border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">✕</button>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5">
+      <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)]">${esc(it.era)}</span>
+      ${it.occupations.map(o => `<span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)]">${esc(o)}</span>`).join("")}
+    </div>
+
+    <p class="text-sm leading-relaxed">${esc(it.summary)}</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+        <div class="text-xs font-semibold text-[var(--primary)]">Christian &amp; Historic Heritage</div>
+        <p class="text-xs leading-relaxed">${esc(it.christianHeritageNote)}</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+        <div class="text-xs font-semibold">Custom, Visiting &amp; Etiquette</div>
+        <p class="text-xs leading-relaxed">${esc(it.etiquetteOrTip)}</p>
+      </div>
+    </div>
+
+    <!-- Track Status -->
+    <div class="space-y-2 pt-1">
+      <div class="text-xs font-semibold text-[var(--muted-foreground)]">Track in My Collection</div>
+      <div class="flex flex-wrap gap-2">
+        ${[["saved","Bookmark / Save"],["studied","Mark Studied"],["experienced","Visited / Experienced"]].map(([st, lbl]) => `
+          <button data-set-status="${st}" class="px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${col?.status === st ? "bg-[var(--success)] text-white border-[var(--success)]" : "border-[var(--border)] hover:border-[var(--primary)]"}">${col?.status === st ? "✓ " : ""}${lbl}</button>
+        `).join("")}
+      </div>
+      <textarea id="modal-note" rows="2" placeholder="Personal reflection, hymn verse, visit date, or edition note…" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]">${esc(col?.note || "")}</textarea>
+    </div>
+
+    <!-- Verified Official & Buying Links -->
+    <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+      <div class="text-xs font-semibold text-[var(--muted-foreground)]">Official Archives &amp; Buying Links</div>
+      <div class="flex flex-wrap gap-2">
+        ${it.links.map(lk => `
+          <a href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${lk.type === "official" ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] hover:opacity-90" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]"}">
+            <span>${esc(lk.label)}</span><span>↗</span>
+          </a>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  const modal = document.getElementById("detail-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  document.getElementById("modal-close").onclick = closeModal;
+  body.querySelectorAll("[data-set-status]").forEach(b => b.onclick = () => toggleStatus(id, b.dataset.setStatus));
+  document.getElementById("modal-note").addEventListener("input", e => setNote(id, e.target.value));
+}
+
+function closeModal() {
+  state.modalItemId = null;
+  const modal = document.getElementById("detail-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+function bindOpenCards(scope) {
+  scope.querySelectorAll("[data-open]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      openDetail(el.dataset.open);
+    });
+  });
+}
+
+// ---------- Navigation & Boot ----------
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll("#main-nav .nav-tab").forEach(btn => {
+    const active = btn.dataset.tab === tab;
+    btn.className = `nav-tab whitespace-nowrap px-3 py-2 text-xs sm:text-sm font-medium border-b-2 transition-colors ${
+      active ? "border-[var(--primary)] text-[var(--primary)]" : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+    }`;
+  });
+  ["explore","focus","map","learn","quiz","collection"].forEach(k => {
+    document.getElementById("view-" + k).classList.toggle("hidden", k !== tab);
+  });
+  renderActiveTab();
+}
+
+function renderActiveTab() {
+  if (state.tab === "explore") renderExplore();
+  else if (state.tab === "focus") renderFocus();
+  else if (state.tab === "map") renderMap();
+  else if (state.tab === "learn") renderLearn();
+  else if (state.tab === "quiz") renderQuiz();
+  else if (state.tab === "collection") renderCollection();
+}
+
+document.querySelectorAll("#main-nav .nav-tab").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
+document.getElementById("detail-modal").addEventListener("click", e => { if (e.target.id === "detail-modal") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && state.modalItemId) closeModal(); });
+document.getElementById("btn-quick-search").onclick = () => {
+  switchTab("explore");
+  setTimeout(() => document.getElementById("explore-search")?.focus(), 40);
+};
+
+updateHeaderCounts();
+switchTab("explore");
+</script>
+</body>
+</html>
