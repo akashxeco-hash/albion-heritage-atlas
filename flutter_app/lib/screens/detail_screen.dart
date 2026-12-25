@@ -75,13 +75,16 @@ class _DetailScreenState extends State<DetailScreen> {
           SliverAppBar(
             expandedHeight: 260,
             pinned: true,
-            backgroundColor: HeritageTheme.obsidian,
+            backgroundColor: HeritageTheme.midnightBg,
             foregroundColor: Colors.white,
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(item.image, fit: BoxFit.cover),
+                  Hero(
+                    tag: 'item-${item.id}',
+                    child: Image.asset(item.image, fit: BoxFit.cover),
+                  ),
                   Container(
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(

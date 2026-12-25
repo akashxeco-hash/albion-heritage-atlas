@@ -1,42 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'data/heritage_repository.dart';
 import 'models/heritage_item.dart';
-import 'screens/collection_screen.dart';
 import 'screens/detail_screen.dart';
 import 'screens/explore_screen.dart';
-import 'screens/focus_mode_screen.dart';
-import 'screens/learn_screen.dart';
-import 'screens/quiz_screen.dart';
+import 'screens/gallery_screen.dart';
+import 'screens/library_hub_screen.dart';
+import 'screens/morals_screen.dart';
 import 'screens/uk_map_screen.dart';
 import 'theme/heritage_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const AlbionHeritageApp());
+  runApp(const MidnightWhiteApp());
 }
 
-class AlbionHeritageApp extends StatefulWidget {
-  const AlbionHeritageApp({super.key});
+class MidnightWhiteApp extends StatefulWidget {
+  const MidnightWhiteApp({super.key});
 
   @override
-  State<AlbionHeritageApp> createState() => _AlbionHeritageAppState();
+  State<MidnightWhiteApp> createState() => _MidnightWhiteAppState();
 }
 
-class _AlbionHeritageAppState extends State<AlbionHeritageApp> {
-  // Default to Harvard CS50-inspired dark cinema theme; user can toggle Crisp White anytime
-  ThemeMode _themeMode = ThemeMode.dark;
+class _MidnightWhiteAppState extends State<MidnightWhiteApp> {
+  // Gallery White default — seamless toggle to Midnight Mode
+  ThemeMode _themeMode = ThemeMode.light;
 
   void _toggleTheme() {
+    HapticFeedback.selectionClick();
     setState(() {
       _themeMode =
-          _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+          _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Albion Heritage Atlas',
+      title: 'Midnight White',
       debugShowCheckedModeBanner: false,
       theme: HeritageTheme.light(),
       darkTheme: HeritageTheme.dark(),
@@ -69,11 +70,15 @@ class _HomeShellState extends State<HomeShell> {
   Map<String, CollectionRecord> _collection = {};
   int _tab = 0;
   String? _focusMapItemId;
+  bool _showSplash = true;
 
   @override
   void initState() {
     super.initState();
     _load();
+    Future.delayed(const Duration(milliseconds: 1150), () {
+      if (mounted) setState(() => _showSplash = false);
+    });
   }
 
   Future<void> _load() async {
@@ -102,7 +107,7 @@ class _HomeShellState extends State<HomeShell> {
   void _viewOnMap(String itemId) {
     setState(() {
       _focusMapItemId = itemId;
-      _tab = 2; // Real UK Map tab
+      _tab = 3; // Atlas tab
     });
   }
 
@@ -110,15 +115,19 @@ class _HomeShellState extends State<HomeShell> {
     final cat = _catalog;
     if (cat == null) return;
     Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => DetailScreen(
-          item: item,
-          catalog: cat,
-          record: _collection[item.id],
-          onUpdateCollection: (st, note) =>
-              _updateCollection(item.id, st, note),
-          onRemoveCollection: () => _removeCollection(item.id),
-          onViewOnMap: _viewOnMap,
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 300),
+        pageBuilder: (_, anim, __) => FadeTransition(
+          opacity: anim,
+          child: DetailScreen(
+            item: item,
+            catalog: cat,
+            record: _collection[item.id],
+            onUpdateCollection: (st, note) =>
+                _updateCollection(item.id, st, note),
+            onRemoveCollection: () => _removeCollection(item.id),
+            onViewOnMap: _viewOnMap,
+          ),
         ),
       ),
     );
@@ -127,131 +136,200 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final catalog = _catalog;
-    if (catalog == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
-    }
-
-    final screens = [
-      ExploreScreen(
-        catalog: catalog,
-        collection: _collection,
-        onOpenItem: _openItem,
-        onOpenMap: () => setState(() => _tab = 2),
-        onOpenPaths: () => setState(() => _tab = 3),
-      ),
-      FocusModeScreen(catalog: catalog, onOpenItem: _openItem),
-      UkMapScreen(
-        key: ValueKey('map-${_focusMapItemId ?? "all"}'),
-        catalog: catalog,
-        onOpenItem: _openItem,
-        focusItemId: _focusMapItemId,
-      ),
-      LearnScreen(
-        catalog: catalog,
-        collection: _collection,
-        onOpenItem: _openItem,
-      ),
-      QuizScreen(catalog: catalog),
-      CollectionScreen(
-        catalog: catalog,
-        collection: _collection,
-        onOpenItem: _openItem,
-      ),
-    ];
-
-    return Scaffold(
-      appBar: _tab == 0 || _tab == 3
-          ? null // Explore & Paths use immersive full-bleed headers
-          : AppBar(
-              title: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(7),
-                    child: Image.asset(
-                      'assets/images/app_logo.png',
-                      width: 28,
-                      height: 28,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  const Flexible(
-                    child: Text(
-                      'Albion Heritage Atlas',
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                IconButton(
-                  tooltip: widget.isDark
-                      ? 'Switch to Light White'
-                      : 'Switch to Dark Cinema',
-                  onPressed: widget.onToggleTheme,
-                  icon: Icon(widget.isDark
-                      ? Icons.light_mode_outlined
-                      : Icons.dark_mode_outlined),
+    final body = catalog == null
+        ? const Center(child: CircularProgressIndicator())
+        : AnimatedSwitcher(
+            duration: const Duration(milliseconds: 240),
+            child: KeyedSubtree(
+              key: ValueKey('tab-$_tab-${_focusMapItemId ?? ""}'),
+              child: [
+                ExploreScreen(
+                  catalog: catalog,
+                  collection: _collection,
+                  onOpenItem: _openItem,
+                  onOpenGallery: () => setState(() => _tab = 1),
+                  onOpenMorals: () => setState(() => _tab = 2),
+                  onOpenMap: () => setState(() => _tab = 3),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: Chip(
-                    avatar: const Icon(Icons.bookmark, size: 14),
-                    label: Text('${_collection.length}'),
-                    visualDensity: VisualDensity.compact,
+                const GalleryScreen(),
+                MoralsScreen(
+                  catalog: catalog,
+                  collection: _collection,
+                  onOpenItem: _openItem,
+                  onTogglePracticed: _updateCollection,
+                ),
+                UkMapScreen(
+                  catalog: catalog,
+                  onOpenItem: _openItem,
+                  focusItemId: _focusMapItemId,
+                ),
+                LibraryHubScreen(
+                  catalog: catalog,
+                  collection: _collection,
+                  onOpenItem: _openItem,
+                ),
+              ][_tab],
+            ),
+          );
+
+    return Stack(
+      children: [
+        Scaffold(
+          appBar: AppBar(
+            title: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(7),
+                  child: Image.asset(
+                    'assets/images/app_logo.png',
+                    width: 26,
+                    height: 26,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                const Text(
+                  'Midnight White',
+                  style: TextStyle(
+                    fontFamily: 'Georgia',
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.6,
                   ),
                 ),
               ],
             ),
-      floatingActionButton: (_tab == 0 || _tab == 3)
-          ? FloatingActionButton.small(
-              heroTag: 'theme_toggle',
-              tooltip: widget.isDark ? 'Light theme' : 'Dark theme',
-              backgroundColor: const Color(0xCC161B24),
-              foregroundColor: Colors.white,
-              onPressed: widget.onToggleTheme,
-              child: Icon(widget.isDark
-                  ? Icons.light_mode_outlined
-                  : Icons.dark_mode_outlined),
-            )
-          : null,
-      body: screens[_tab],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() {
-          if (i != 2) _focusMapItemId = null;
-          _tab = i;
-        }),
-        destinations: const [
-          NavigationDestination(
-              icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore),
-              label: 'Explore'),
-          NavigationDestination(
-              icon: Icon(Icons.tune_rounded),
-              selectedIcon: Icon(Icons.tune_rounded),
-              label: 'Focus'),
-          NavigationDestination(
-              icon: Icon(Icons.map_outlined),
-              selectedIcon: Icon(Icons.map),
-              label: 'UK Map'),
-          NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              selectedIcon: Icon(Icons.menu_book),
-              label: 'Paths'),
-          NavigationDestination(
-              icon: Icon(Icons.quiz_outlined),
-              selectedIcon: Icon(Icons.quiz),
-              label: 'Quiz'),
-          NavigationDestination(
-              icon: Icon(Icons.bookmark_border),
-              selectedIcon: Icon(Icons.bookmark),
-              label: 'Saved'),
-        ],
-      ),
+            actions: [
+              IconButton(
+                tooltip: widget.isDark
+                    ? 'Switch to Gallery White'
+                    : 'Switch to Midnight',
+                onPressed: widget.onToggleTheme,
+                icon: Icon(widget.isDark
+                    ? Icons.light_mode_outlined
+                    : Icons.dark_mode_outlined),
+              ),
+              const SizedBox(width: 4),
+            ],
+          ),
+          body: body,
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(
+                  color: widget.isDark
+                      ? HeritageTheme.midnightBorder
+                      : HeritageTheme.warmHairline,
+                  width: 0.7,
+                ),
+              ),
+            ),
+            child: NavigationBar(
+              selectedIndex: _tab,
+              onDestinationSelected: (i) {
+                HapticFeedback.selectionClick();
+                setState(() {
+                  if (i != 3) _focusMapItemId = null;
+                  _tab = i;
+                });
+              },
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.home_outlined),
+                  selectedIcon: Icon(Icons.home_rounded),
+                  label: 'Home',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.collections_outlined),
+                  selectedIcon: Icon(Icons.collections_rounded),
+                  label: 'Gallery',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.auto_awesome_outlined),
+                  selectedIcon: Icon(Icons.auto_awesome_rounded),
+                  label: 'Morals',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.map_outlined),
+                  selectedIcon: Icon(Icons.map_rounded),
+                  label: 'Atlas',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.local_library_outlined),
+                  selectedIcon: Icon(Icons.local_library_rounded),
+                  label: 'Library',
+                ),
+              ],
+            ),
+          ),
+        ),
+        // Prestige animated opening overlay
+        IgnorePointer(
+          ignoring: !_showSplash,
+          child: AnimatedOpacity(
+            opacity: _showSplash ? 1 : 0,
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeOut,
+            child: GestureDetector(
+              onTap: () => setState(() => _showSplash = false),
+              child: Container(
+                color: HeritageTheme.pureWhite,
+                alignment: Alignment.center,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TweenAnimationBuilder<double>(
+                      duration: const Duration(milliseconds: 650),
+                      tween: Tween(begin: 0.88, end: 1),
+                      curve: Curves.easeOutCubic,
+                      builder: (_, s, child) =>
+                          Transform.scale(scale: s, child: child),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(18),
+                        child: Image.asset(
+                          'assets/images/app_logo.png',
+                          width: 78,
+                          height: 78,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    const Text(
+                      'MIDNIGHT WHITE',
+                      style: TextStyle(
+                        fontFamily: 'Georgia',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 3.4,
+                        color: HeritageTheme.midnightInk,
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      width: 44,
+                      height: 1.5,
+                      color: HeritageTheme.gold,
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'BRITISH HERITAGE · FINE ART · VIRTUE',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 2.0,
+                        color: HeritageTheme.slateMuted,
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

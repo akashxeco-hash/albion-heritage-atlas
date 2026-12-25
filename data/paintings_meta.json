@@ -1,0 +1,162 @@
+[
+  {
+    "key": "art_constable",
+    "path": "assets/images/paintings/art_constable.jpg",
+    "title": "Stoke-by-Nayland",
+    "artist": "Constable, John (RA)",
+    "date": "ca. 1830",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "art_gainsborough",
+    "path": "assets/images/paintings/art_gainsborough.jpg",
+    "title": "Landscape with Cows",
+    "artist": "Gainsborough, Thomas (RA)",
+    "date": "18th century to 19th century",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "art_preraph",
+    "path": "assets/images/paintings/art_preraph.jpg",
+    "title": "British Heritage Painting",
+    "artist": "Priestley, Frederick",
+    "date": "ca. 1860",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "art_turner",
+    "path": "assets/images/paintings/art_turner.jpg",
+    "title": "Venice: View of the Grand Canal from Palazzo Grimani to Palazzo Foscari",
+    "artist": "Canaletto, Giovanni Antonio",
+    "date": "early to mid 19th century",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m01_faith",
+    "path": "assets/images/paintings/m01_faith.jpg",
+    "title": "Interior of Antwerp Cathedral",
+    "artist": "Neefs, Pieter (the elder)",
+    "date": "ca. 1640",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m02_obedience",
+    "path": "assets/images/paintings/m02_obedience.jpg",
+    "title": "Mother and Child",
+    "artist": "Buck, Adam",
+    "date": "1808",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m03_respect",
+    "path": "assets/images/paintings/m03_respect.jpg",
+    "title": "Mary Gainsborough, copied from Thomas Gainsborough's portrait of his two daughters, Mary and Margaret (ca.1758) in the Victoria and Albert Museum",
+    "artist": "Potter, Beatrix",
+    "date": "ca.1895",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m04_kindness",
+    "path": "assets/images/paintings/m04_kindness.jpg",
+    "title": "Johnny Going to the Fair",
+    "artist": "Morland, George",
+    "date": "late 18th century",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m05_honesty",
+    "path": "assets/images/paintings/m05_honesty.jpg",
+    "title": "British Heritage Painting",
+    "artist": "unknown",
+    "date": "ca. 1776 - 1802",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m06_selfcontrol",
+    "path": "assets/images/paintings/m06_selfcontrol.jpg",
+    "title": "Ships off Shore in a Stormy Sea",
+    "artist": "Bakhuizen, Ludolf",
+    "date": "ca. 1665",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m07_diligence",
+    "path": "assets/images/paintings/m07_diligence.jpg",
+    "title": "Francis Williams, the Scholar of Jamaica",
+    "artist": "Unknown",
+    "date": "ca. 1760",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m08_modesty",
+    "path": "assets/images/paintings/m08_modesty.jpg",
+    "title": "British Heritage Painting",
+    "artist": "David Roentgen",
+    "date": "ca. 1774-1780",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m09_purity",
+    "path": "assets/images/paintings/m09_purity.jpg",
+    "title": "White Lilies",
+    "artist": "Fantin-Latour, Henri",
+    "date": "1877",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m10_charity",
+    "path": "assets/images/paintings/m10_charity.jpg",
+    "title": "British Heritage Painting",
+    "artist": "unknown",
+    "date": "about 1180-1200",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m11_patience",
+    "path": "assets/images/paintings/m11_patience.jpg",
+    "title": "Water meadows near Salisbury",
+    "artist": "Constable, John (RA)",
+    "date": "about 1829",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m12_gratitude",
+    "path": "assets/images/paintings/m12_gratitude.jpg",
+    "title": "The Harvest Field",
+    "artist": "Mrs Archibald Christie",
+    "date": "ca. 1920",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m13_justice",
+    "path": "assets/images/paintings/m13_justice.jpg",
+    "title": "British Heritage Painting",
+    "artist": "Unknown",
+    "date": "1780-1790",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m14_hardwork",
+    "path": "assets/images/paintings/m14_hardwork.jpg",
+    "title": "Labours of the Months",
+    "artist": "Unknown",
+    "date": "ca. 1450-1475",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m15_family",
+    "path": "assets/images/paintings/m15_family.jpg",
+    "title": "The Whole Cottage",
+    "artist": "Cozens-Walker, Mary",
+    "date": "1991",
+    "museum": "Victoria & Albert Museum, London"
+  },
+  {
+    "key": "m16_manners",
+    "path": "assets/images/paintings/m16_manners.jpg",
+    "title": "British Heritage Painting",
+    "artist": "Bow Porcelain Factory",
+    "date": "ca. 1756",
+    "museum": "Victoria & Albert Museum, London"
+  }
+]

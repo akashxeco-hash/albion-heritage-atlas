@@ -1,22 +1,30 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../data/heritage_repository.dart';
 import '../models/heritage_item.dart';
 import '../theme/heritage_theme.dart';
 
+/// Midnight White — Home Showcase.
+/// Gallery-grade minimalism inspired by classic museums and prestige editorial apps:
+/// auto-breathing parallax Hero Carousel, crisp category pills, real oil paintings,
+/// and smooth staggered visual shelves.
 class ExploreScreen extends StatefulWidget {
   final HeritageCatalog catalog;
   final Map<String, CollectionRecord> collection;
   final void Function(HeritageItem item) onOpenItem;
+  final VoidCallback onOpenGallery;
+  final VoidCallback onOpenMorals;
   final VoidCallback onOpenMap;
-  final VoidCallback onOpenPaths;
 
   const ExploreScreen({
     super.key,
     required this.catalog,
     required this.collection,
     required this.onOpenItem,
+    required this.onOpenGallery,
+    required this.onOpenMorals,
     required this.onOpenMap,
-    required this.onOpenPaths,
   });
 
   @override
@@ -24,30 +32,89 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
+  final PageController _heroCtrl = PageController();
+  Timer? _heroTimer;
+  int _heroIdx = 0;
   String _selectedCat = 'All';
   String _selectedNation = 'All';
   String _query = '';
   bool _showSearch = false;
 
-  static const _topTabs = [
-    ['All', 'Featured'],
+  final List<Map<String, String>> _heroes = const [
+    {
+      'kicker': 'MIDNIGHT WHITE · BRITISH HERITAGE',
+      'title': 'Timeless Faith,\nArt & Tradition',
+      'sub': '122 curated works · 20 museum paintings · Live CARTO UK Atlas',
+      'image': 'assets/images/hero_heritage_painting.jpg',
+      'action': 'gallery',
+      'cta': 'Enter Gallery',
+    },
+    {
+      'kicker': 'SACRED ARCHITECTURE',
+      'title': 'A Thousand Years\nof Stone & Choir',
+      'sub': 'Cathedrals, abbeys & Evensong across all four nations',
+      'image': 'assets/images/hero_cathedral.jpg',
+      'action': 'map',
+      'cta': 'Open UK Atlas',
+    },
+    {
+      'kicker': 'SIXTEEN UNIQUE PAINTINGS',
+      'title': 'The 16\nVictorian Morals',
+      'sub': 'Faith, honour, kindness, discipline & daily virtue tracker',
+      'image': 'assets/images/paintings/m01_faith.jpg',
+      'action': 'morals',
+      'cta': 'Explore Virtues',
+    },
+    {
+      'kicker': 'VICTORIA & ALBERT COLLECTION',
+      'title': 'British Oil\nMasterpieces',
+      'sub': 'Constable, Gainsborough, Fantin-Latour & Canaletto in zoom',
+      'image': 'assets/images/paintings/art_constable.jpg',
+      'action': 'gallery',
+      'cta': 'View Paintings',
+    },
+  ];
+
+  static const _tabs = [
+    ['All', 'Curated'],
     ['architecture', 'Cathedrals'],
     ['hymns', 'Hymns'],
     ['literature', 'Literature'],
-    ['morals', 'Morals'],
+    ['music', 'Music'],
     ['royal', 'Royal'],
-    ['food', 'Food'],
+    ['food', 'Table'],
     ['sports', 'Sports'],
-    ['etiquette', 'Etiquette'],
+    ['etiquette', 'Manners'],
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _heroTimer = Timer.periodic(const Duration(seconds: 6), (_) {
+      if (!mounted || !_heroCtrl.hasClients) return;
+      final next = (_heroIdx + 1) % _heroes.length;
+      _heroCtrl.animateToPage(
+        next,
+        duration: const Duration(milliseconds: 650),
+        curve: Curves.easeInOutCubic,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _heroTimer?.cancel();
+    _heroCtrl.dispose();
+    super.dispose();
+  }
 
   bool _matchesNation(HeritageItem i) =>
       _selectedNation == 'All' ||
       i.nation == _selectedNation ||
       i.nation == 'All Britain';
 
-  List<HeritageItem> _byCategory(String catId) => widget.catalog.items
-      .where((i) => i.category == catId && _matchesNation(i))
+  List<HeritageItem> _byCat(String id) => widget.catalog.items
+      .where((i) => i.category == id && _matchesNation(i))
       .toList();
 
   @override
@@ -69,105 +136,139 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     return CustomScrollView(
       slivers: [
-        // 1. Full-bleed Painted Heritage Header + Translucent Tab Bar (CS50 Style)
+        // 1. Minimalist Prestige Parallax Hero Carousel
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 225,
+            height: 285,
             child: Stack(
-              fit: StackFit.expand,
               children: [
-                Image.asset(
-                  'assets/images/hero_heritage_painting.jpg',
-                  fit: BoxFit.cover,
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.black.withValues(alpha: 0.25),
-                        Colors.black.withValues(alpha: 0.15),
-                        Colors.black.withValues(alpha: 0.78),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 16,
-                  right: 16,
-                  top: 14,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          'ALBION HERITAGE ATLAS',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 2.0,
-                            shadows: [
-                              Shadow(blurRadius: 8, color: Colors.black87)
+                PageView.builder(
+                  controller: _heroCtrl,
+                  itemCount: _heroes.length,
+                  onPageChanged: (i) => setState(() => _heroIdx = i),
+                  itemBuilder: (_, idx) {
+                    final h = _heroes[idx];
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(h['image']!, fit: BoxFit.cover),
+                        Container(
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0x550A0C11),
+                                Color(0x330A0C11),
+                                Color(0xE80A0C11),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 20,
+                          right: 20,
+                          bottom: 34,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                h['kicker']!,
+                                style: const TextStyle(
+                                  color: HeritageTheme.goldBright,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.8,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                h['title']!,
+                                style: const TextStyle(
+                                  fontFamily: 'Georgia',
+                                  fontSize: 28,
+                                  height: 1.1,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                h['sub']!,
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 12.5,
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              FilledButton.icon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: HeritageTheme.midnightInk,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 9),
+                                ),
+                                onPressed: () {
+                                  HapticFeedback.lightImpact();
+                                  final act = h['action'];
+                                  if (act == 'gallery') widget.onOpenGallery();
+                                  if (act == 'morals') widget.onOpenMorals();
+                                  if (act == 'map') widget.onOpenMap();
+                                },
+                                icon: const Icon(Icons.arrow_forward_rounded,
+                                    size: 16),
+                                label: Text(
+                                  h['cta']!,
+                                  style: const TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                      ),
-                      IconButton.filledTonal(
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.45),
-                          foregroundColor: Colors.white,
-                        ),
-                        onPressed: () =>
-                            setState(() => _showSearch = !_showSearch),
-                        icon: Icon(_showSearch ? Icons.close : Icons.search,
-                            size: 20),
-                      ),
-                    ],
+                      ],
+                    );
+                  },
+                ),
+                // Top Overlay Search Bar Trigger
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: IconButton.filled(
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.black.withValues(alpha: 0.42),
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () {
+                      HapticFeedback.selectionClick();
+                      setState(() => _showSearch = !_showSearch);
+                    },
+                    icon: Icon(_showSearch ? Icons.close : Icons.search,
+                        size: 20),
                   ),
                 ),
-                // Bottom translucent category nav strip
+                // Animated Page Indicator Dots
                 Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: Container(
-                    height: 46,
-                    color: const Color(0xCC12161E),
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      children: _topTabs.map((pair) {
-                        final active = _selectedCat == pair[0];
-                        return InkWell(
-                          onTap: () => setState(() => _selectedCat = pair[0]),
-                          child: Container(
-                            alignment: Alignment.center,
-                            padding: const EdgeInsets.symmetric(horizontal: 14),
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(
-                                  color: active
-                                      ? HeritageTheme.crimsonBright
-                                      : Colors.transparent,
-                                  width: 2.5,
-                                ),
-                              ),
-                            ),
-                            child: Text(
-                              pair[1],
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight:
-                                    active ? FontWeight.w700 : FontWeight.w500,
-                                color: active ? Colors.white : Colors.white70,
-                              ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
+                  bottom: 14,
+                  left: 20,
+                  child: Row(
+                    children: List.generate(_heroes.length, (i) {
+                      final active = i == _heroIdx;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 260),
+                        margin: const EdgeInsets.only(right: 6),
+                        width: active ? 22 : 6,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: active
+                              ? HeritageTheme.goldBright
+                              : Colors.white38,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      );
+                    }),
                   ),
                 ),
               ],
@@ -179,224 +280,83 @@ class _ExploreScreenState extends State<ExploreScreen> {
         if (_showSearch)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: TextField(
                 autofocus: true,
                 onChanged: (v) => setState(() => _query = v.trim()),
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search),
-                  hintText:
-                      'Search cathedrals, hymns, authors, counties, Victorian Morals…',
-                  filled: true,
+                  hintText: 'Search paintings, cathedrals, hymns, virtues…',
                   isDense: true,
                   border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12)),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
               ),
             ),
           ),
 
-        // 2. Dramatic Cathedral Hero Showcase (Only on Featured with empty search)
+        // Clean Category Underline Tabs
+        SliverToBoxAdapter(
+          child: Container(
+            height: 46,
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: isDark
+                      ? HeritageTheme.midnightBorder
+                      : HeritageTheme.warmHairline,
+                ),
+              ),
+            ),
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              children: _tabs.map((pair) {
+                final active = _selectedCat == pair[0];
+                return InkWell(
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _selectedCat = pair[0]);
+                  },
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: active
+                              ? (isDark
+                                  ? HeritageTheme.goldBright
+                                  : HeritageTheme.midnightInk)
+                              : Colors.transparent,
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Text(
+                      pair[1],
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                        color: active
+                            ? cs.onSurface
+                            : cs.onSurface.withValues(alpha: 0.55),
+                        letterSpacing: 0.3,
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+
         if (_selectedCat == 'All' && _query.isEmpty) ...[
-          SliverToBoxAdapter(
-            child: Container(
-              margin: const EdgeInsets.fromLTRB(14, 14, 14, 10),
-              height: 220,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.5 : 0.16),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset('assets/images/hero_cathedral.jpg',
-                      fit: BoxFit.cover),
-                  Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        colors: [
-                          Color(0xF50B0D12),
-                          Color(0xCC0B0D12),
-                          Color(0x330B0D12),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: HeritageTheme.crimson,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: const Text(
-                            'BRITISH & CHRISTIAN HERITAGE',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'A Thousand Years\nof Faith & Culture',
-                          style: TextStyle(
-                            fontFamily: 'Georgia',
-                            fontSize: 22,
-                            height: 1.15,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '${widget.catalog.items.length} curated entries · 13 collections · Real UK map',
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 12),
-                        ),
-                        const SizedBox(height: 14),
-                        Wrap(
-                          spacing: 8,
-                          children: [
-                            FilledButton.icon(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: HeritageTheme.crimson,
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 14, vertical: 8),
-                              ),
-                              onPressed: widget.onOpenPaths,
-                              icon: const Icon(Icons.play_arrow_rounded,
-                                  size: 18),
-                              label: const Text('Study Paths',
-                                  style: TextStyle(fontSize: 12)),
-                            ),
-                            OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                side: const BorderSide(color: Colors.white60),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 14, vertical: 8),
-                              ),
-                              onPressed: widget.onOpenMap,
-                              icon: const Icon(Icons.map_outlined, size: 16),
-                              label: const Text('Open Map',
-                                  style: TextStyle(fontSize: 12)),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // 3. Vibrant Gradient Category Shelf Cards (exact CS50 bottom strip feel)
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 106,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                itemCount: widget.catalog.categories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 10),
-                itemBuilder: (context, idx) {
-                  final c = widget.catalog.categories[idx];
-                  final grad = HeritageTheme.categoryGradient(c.id);
-                  final count = widget.catalog.items
-                      .where((i) => i.category == c.id)
-                      .length;
-                  return InkWell(
-                    onTap: () => setState(() => _selectedCat = c.id),
-                    borderRadius: BorderRadius.circular(14),
-                    child: Container(
-                      width: 164,
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: grad,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: grad.first.withValues(alpha: 0.35),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Stack(
-                        children: [
-                          Positioned(
-                            right: -6,
-                            bottom: -8,
-                            child: Icon(
-                              HeritageTheme.categoryIcon(c.id),
-                              size: 56,
-                              color: Colors.white.withValues(alpha: 0.16),
-                            ),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                '$count ENTRIES',
-                                style: const TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.8,
-                                ),
-                              ),
-                              Text(
-                                c.name,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontFamily: 'Georgia',
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.15,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-
-          // 4. Segmented Nation Pill Switcher
+          // Nation Segmented Switch
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 18, 14, 4),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 2),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -409,17 +369,25 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   ].map((n) {
                     final sel = _selectedNation == n;
                     return Padding(
-                      padding: const EdgeInsets.only(right: 6),
+                      padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
-                        label: Text(n == 'All' ? 'All Britain' : n,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: sel ? Colors.white : cs.onSurface,
-                            )),
+                        label: Text(
+                          n == 'All' ? 'All Britain' : n,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: sel
+                                ? (isDark
+                                    ? HeritageTheme.midnightBg
+                                    : Colors.white)
+                                : cs.onSurface,
+                          ),
+                        ),
                         selected: sel,
-                        selectedColor: HeritageTheme.crimson,
-                        onSelected: (_) => setState(() => _selectedNation = n),
+                        onSelected: (_) {
+                          HapticFeedback.selectionClick();
+                          setState(() => _selectedNation = n);
+                        },
                       ),
                     );
                   }).toList(),
@@ -428,41 +396,52 @@ class _ExploreScreenState extends State<ExploreScreen> {
             ),
           ),
 
-          // 5. Visual Media Carousels (CS50 16:9 Card Shelves)
-          _buildCarouselShelf(
-              'Sacred Cathedrals & Abbeys', _byCategory('architecture')),
-          _buildVictorianMoralsPosterBanner(),
-          _buildCarouselShelf('The 16 Victorian Morals', _byCategory('morals')),
-          _buildCarouselShelf('Hymns & Christmas Carols', _byCategory('hymns')),
-          _buildCarouselShelf(
-              'Literature & Classic Poetry', _byCategory('literature')),
-          _buildCarouselShelf(
-              'Royal Traditions & Ceremony', _byCategory('royal')),
-          _buildCarouselShelf(
-              'Festivals & Christian Calendar', _byCategory('festivals')),
-          _buildCarouselShelf('Music, Choral & Opera', _byCategory('music')),
-          _buildCarouselShelf(
-              'Food, Tea & Traditional Table', _byCategory('food')),
-          _buildCarouselShelf(
-              'Sports, Pastimes & Outdoors', _byCategory('sports')),
-          _buildCarouselShelf('Etiquette & Country Code',
-              [..._byCategory('etiquette'), ..._byCategory('civic')]),
+          // 16 Unique Victorian Morals Teaser Strip
+          _buildCarousel(
+            'The 16 Victorian Morals',
+            'Each virtue paired with its own museum painting',
+            _byCat('morals'),
+            onMore: widget.onOpenMorals,
+          ),
+          _buildCarousel(
+            'Sacred Cathedrals & Abbeys',
+            'Gothic stone, stained glass & daily Evensong',
+            _byCat('architecture'),
+            onMore: widget.onOpenMap,
+          ),
+          _buildCarousel(
+            'Literature, Poetry & Allegory',
+            'From Beowulf & Shakespeare to Austen & Lewis',
+            _byCat('literature'),
+          ),
+          _buildCarousel(
+            'Hymns, Carols & Choral Heritage',
+            'King’s College, Welsh chapels & Scottish Psalms',
+            [..._byCat('hymns'), ..._byCat('music')],
+          ),
+          _buildCarousel(
+            'Royal Ceremony & Calendar',
+            'Coronations, Maundy alms & patron saints',
+            [..._byCat('royal'), ..._byCat('festivals')],
+          ),
+          _buildCarousel(
+            'The British Table & Countryside',
+            'Tea, roasts, sports, pubs & proper etiquette',
+            [..._byCat('food'), ..._byCat('sports'), ..._byCat('etiquette')],
+          ),
           const SliverToBoxAdapter(child: SizedBox(height: 28)),
         ] else ...[
-          // Category / Search Visual Grid View
-          if (_selectedCat == 'morals') _buildVictorianMoralsPosterBanner(),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 24),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
             sliver: SliverGrid(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                mainAxisSpacing: 12,
+                mainAxisSpacing: 14,
                 crossAxisSpacing: 12,
-                childAspectRatio: 0.92,
+                childAspectRatio: 0.84,
               ),
               delegate: SliverChildBuilderDelegate(
-                (context, idx) =>
-                    _buildVisualCard(filtered[idx], compact: true),
+                (_, idx) => _buildCard(filtered[idx]),
                 childCount: filtered.length,
               ),
             ),
@@ -472,112 +451,64 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _buildVictorianMoralsPosterBanner() {
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 18, 14, 4),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () => setState(() => _selectedCat = 'morals'),
-          child: Container(
-            height: 185,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border:
-                  Border.all(color: HeritageTheme.gold.withValues(alpha: 0.45)),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  'assets/images/victorian_morals.jpg',
-                  fit: BoxFit.cover,
-                ),
-                Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, Color(0xE60B0D12)],
-                    ),
-                  ),
-                ),
-                const Positioned(
-                  left: 16,
-                  right: 16,
-                  bottom: 14,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'CODE OF VIRTUE, DISCIPLINE & HONOUR',
-                        style: TextStyle(
-                          color: HeritageTheme.gold,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.4,
-                        ),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        'The 16 Victorian Morals',
-                        style: TextStyle(
-                          fontFamily: 'Georgia',
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCarouselShelf(String title, List<HeritageItem> items) {
-    if (items.isEmpty)
+  Widget _buildCarousel(String title, String subtitle, List<HeritageItem> items,
+      {VoidCallback? onMore}) {
+    if (items.isEmpty) {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
+    }
     return SliverToBoxAdapter(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 10),
+            padding: const EdgeInsets.fromLTRB(18, 22, 14, 10),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontFamily: 'Georgia',
-                        fontWeight: FontWeight.w700,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontFamily: 'Georgia',
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                ),
-                Text(
-                  '${items.length}',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      const SizedBox(height: 1),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.58),
+                        ),
                       ),
+                    ],
+                  ),
                 ),
+                if (onMore != null)
+                  TextButton(
+                    onPressed: onMore,
+                    child:
+                        const Text('See all', style: TextStyle(fontSize: 12)),
+                  ),
               ],
             ),
           ),
           SizedBox(
-            height: 178,
+            height: 205,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: items.length,
               separatorBuilder: (_, __) => const SizedBox(width: 12),
               itemBuilder: (_, idx) => SizedBox(
-                width: 230,
-                child: _buildVisualCard(items[idx]),
+                width: 220,
+                child: _buildCard(items[idx]),
               ),
             ),
           ),
@@ -586,20 +517,23 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  Widget _buildVisualCard(HeritageItem item, {bool compact = false}) {
+  Widget _buildCard(HeritageItem item) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final rec = widget.collection[item.id];
-    final grad = HeritageTheme.categoryGradient(item.category);
     return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: () => widget.onOpenItem(item),
+      borderRadius: BorderRadius.circular(16),
+      onTap: () {
+        HapticFeedback.selectionClick();
+        widget.onOpenItem(item);
+      },
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
           color: Theme.of(context).cardTheme.color,
           border: Border.all(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? HeritageTheme.slateBorder
-                : const Color(0xFFE2E5EC),
+            color: isDark
+                ? HeritageTheme.midnightBorder
+                : HeritageTheme.warmHairline,
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -610,60 +544,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(
-                    item.image,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: grad),
-                      ),
-                    ),
-                  ),
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: 0.72),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    left: 8,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 7, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.6),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: HeritageTheme.nationColor(item.nation),
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            item.nation == 'All Britain' ? 'UK' : item.nation,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                  Hero(
+                    tag: 'item-${item.id}',
+                    child: Image.asset(item.image, fit: BoxFit.cover),
                   ),
                   if (rec != null)
                     const Positioned(
@@ -671,7 +554,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       right: 8,
                       child: CircleAvatar(
                         radius: 11,
-                        backgroundColor: HeritageTheme.crimson,
+                        backgroundColor: HeritageTheme.gold,
                         child:
                             Icon(Icons.bookmark, size: 12, color: Colors.white),
                       ),
@@ -680,29 +563,51 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.all(compact ? 9 : 10),
+              padding: const EdgeInsets.fromLTRB(11, 9, 11, 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: HeritageTheme.nationColor(item.nation),
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          item.county == 'All Counties'
+                              ? item.year
+                              : item.county,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.4,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.55),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 3),
                   Text(
                     item.title,
-                    maxLines: compact ? 2 : 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontFamily: 'Georgia',
-                      fontSize: 13,
+                      fontSize: 13.5,
                       fontWeight: FontWeight.w700,
-                      height: 1.2,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '${item.county == "All Counties" ? item.year : item.county}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      height: 1.18,
                     ),
                   ),
                 ],

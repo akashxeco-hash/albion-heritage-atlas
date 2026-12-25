@@ -1,190 +1,199 @@
 import 'package:flutter/material.dart';
 
-/// Harvard/Oxford-inspired editorial cinema palette:
-/// Obsidian Charcoal, Royal Crimson, Heritage Gold, and Crisp White.
+/// Midnight White — Prestige Gallery Design System.
+/// Default: Gallery White (#FFFFFF) with Midnight Ink & Burnished Gold.
+/// Night:   Midnight Obsidian (#0A0C11) with Ivory Ink & Champagne Gold.
 class HeritageTheme {
-  // Brand accents
+  static const Color burgundy = Color(0xFF7A1B29);
   static const Color crimson = Color(0xFFA51C30);
-  static const Color crimsonBright = Color(0xFFD6324B);
-  static const Color gold = Color(0xFFD4AF37);
-  static const Color emerald = Color(0xFF2E7D5B);
-  static const Color royalBlue = Color(0xFF1F4E79);
+  static const Color crimsonBright = Color(0xFFD0384E);
+  static const Color gold = Color(0xFFB08D3E);
+  static const Color goldBright = Color(0xFFD9B863);
+  static const Color emerald = Color(0xFF236B4E);
+  static const Color royalBlue = Color(0xFF1A3A63);
 
-  // Dark Cinema palette (default — inspired by CS50 / museum showcase apps)
-  static const Color obsidian = Color(0xFF0C0E13);
-  static const Color slateSurface = Color(0xFF151922);
-  static const Color slateElevated = Color(0xFF1E2431);
-  static const Color slateBorder = Color(0xFF2A3244);
+  // Gallery White (DEFAULT)
+  static const Color pureWhite = Color(0xFFFFFFFF);
+  static const Color alabaster = Color(0xFFF7F6F2);
+  static const Color warmHairline = Color(0xFFE6E2D8);
+  static const Color midnightInk = Color(0xFF101218);
+  static const Color slateMuted = Color(0xFF5D6270);
 
-  // Clean Crisp White palette (user-toggleable)
-  static const Color crispWhite = Color(0xFFFFFFFF);
-  static const Color alabaster = Color(0xFFF6F7F9);
-  static const Color inkDark = Color(0xFF12151C);
-
-  static ThemeData dark() {
-    final cs = ColorScheme.fromSeed(
-      seedColor: crimson,
-      brightness: Brightness.dark,
-      primary: crimsonBright,
-      onPrimary: Colors.white,
-      secondary: gold,
-      onSecondary: obsidian,
-      tertiary: const Color(0xFF5FA8D3),
-      surface: slateSurface,
-      onSurface: Colors.white,
-    );
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      colorScheme: cs,
-      scaffoldBackgroundColor: obsidian,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xE60C0E13),
-        foregroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        titleTextStyle: TextStyle(
-          fontFamily: 'Georgia',
-          fontSize: 19,
-          fontWeight: FontWeight.w700,
-          color: Colors.white,
-          letterSpacing: 0.2,
-        ),
-      ),
-      cardTheme: CardThemeData(
-        color: slateSurface,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: slateBorder),
-        ),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: const Color(0xF50E1117),
-        indicatorColor: crimson.withValues(alpha: 0.35),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final sel = states.contains(WidgetState.selected);
-          return TextStyle(
-            fontSize: 11,
-            fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
-            color: sel ? Colors.white : const Color(0xFF98A2B3),
-          );
-        }),
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          final sel = states.contains(WidgetState.selected);
-          return IconThemeData(
-            color: sel ? Colors.white : const Color(0xFF98A2B3),
-            size: 22,
-          );
-        }),
-      ),
-      chipTheme: ChipThemeData(
-        backgroundColor: slateElevated,
-        selectedColor: crimson,
-        labelStyle: const TextStyle(color: Colors.white, fontSize: 12),
-        side: const BorderSide(color: slateBorder),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      ),
-    );
-  }
+  // Midnight Mode
+  static const Color midnightBg = Color(0xFF0A0C11);
+  static const Color midnightSurface = Color(0xFF131720);
+  static const Color midnightElevated = Color(0xFF1B202D);
+  static const Color midnightBorder = Color(0xFF272F40);
+  static const Color ivory = Color(0xFFFAF8F4);
 
   static ThemeData light() {
     final cs = ColorScheme.fromSeed(
-      seedColor: crimson,
+      seedColor: burgundy,
       brightness: Brightness.light,
-      primary: crimson,
+      primary: midnightInk,
       onPrimary: Colors.white,
       secondary: gold,
-      onSecondary: inkDark,
-      tertiary: royalBlue,
-      surface: crispWhite,
-      onSurface: inkDark,
+      onSecondary: Colors.white,
+      tertiary: burgundy,
+      surface: pureWhite,
+      onSurface: midnightInk,
     );
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: cs,
-      scaffoldBackgroundColor: crispWhite,
+      scaffoldBackgroundColor: pureWhite,
       appBarTheme: const AppBarTheme(
-        backgroundColor: crispWhite,
-        foregroundColor: inkDark,
+        backgroundColor: pureWhite,
+        foregroundColor: midnightInk,
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0.5,
         titleTextStyle: TextStyle(
           fontFamily: 'Georgia',
           fontSize: 19,
           fontWeight: FontWeight.w700,
-          color: inkDark,
-          letterSpacing: 0.2,
+          color: midnightInk,
+          letterSpacing: 0.8,
         ),
       ),
       cardTheme: CardThemeData(
         color: alabaster,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: Color(0xFFE2E5EC)),
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: warmHairline, width: 0.9),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: crispWhite,
-        indicatorColor: crimson.withValues(alpha: 0.14),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final sel = states.contains(WidgetState.selected);
+        backgroundColor: const Color(0xFAFFFFFF),
+        elevation: 0,
+        height: 64,
+        indicatorColor: gold.withValues(alpha: 0.16),
+        labelTextStyle: WidgetStateProperty.resolveWith((s) {
+          final sel = s.contains(WidgetState.selected);
           return TextStyle(
             fontSize: 11,
             fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
-            color: sel ? crimson : const Color(0xFF5D6575),
+            color: sel ? midnightInk : slateMuted,
+            letterSpacing: 0.3,
           );
         }),
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          final sel = states.contains(WidgetState.selected);
+        iconTheme: WidgetStateProperty.resolveWith((s) {
+          final sel = s.contains(WidgetState.selected);
           return IconThemeData(
-            color: sel ? crimson : const Color(0xFF5D6575),
+            color: sel ? midnightInk : slateMuted,
             size: 22,
           );
         }),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: alabaster,
-        selectedColor: crimson,
-        side: const BorderSide(color: Color(0xFFD8DCE5)),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        selectedColor: midnightInk,
+        side: const BorderSide(color: warmHairline),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
     );
   }
 
-  /// Vibrant CS50-style gradient pairs per heritage category
+  static ThemeData dark() {
+    final cs = ColorScheme.fromSeed(
+      seedColor: goldBright,
+      brightness: Brightness.dark,
+      primary: goldBright,
+      onPrimary: midnightBg,
+      secondary: crimsonBright,
+      onSecondary: Colors.white,
+      tertiary: const Color(0xFF7CA5D6),
+      surface: midnightSurface,
+      onSurface: ivory,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      colorScheme: cs,
+      scaffoldBackgroundColor: midnightBg,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xF00A0C11),
+        foregroundColor: ivory,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        titleTextStyle: TextStyle(
+          fontFamily: 'Georgia',
+          fontSize: 19,
+          fontWeight: FontWeight.w700,
+          color: ivory,
+          letterSpacing: 0.8,
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: midnightSurface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: midnightBorder, width: 0.9),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: const Color(0xF50C0F16),
+        elevation: 0,
+        height: 64,
+        indicatorColor: goldBright.withValues(alpha: 0.18),
+        labelTextStyle: WidgetStateProperty.resolveWith((s) {
+          final sel = s.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 11,
+            fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
+            color: sel ? goldBright : const Color(0xFF8C96A8),
+            letterSpacing: 0.3,
+          );
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((s) {
+          final sel = s.contains(WidgetState.selected);
+          return IconThemeData(
+            color: sel ? goldBright : const Color(0xFF8C96A8),
+            size: 22,
+          );
+        }),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: midnightElevated,
+        selectedColor: goldBright,
+        side: const BorderSide(color: midnightBorder),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+    );
+  }
+
   static List<Color> categoryGradient(String id) {
     switch (id) {
       case 'literature':
-        return const [Color(0xFF7A1224), Color(0xFFB83A4B)];
+        return const [Color(0xFF6B1626), Color(0xFF9E3446)];
       case 'hymns':
-        return const [Color(0xFF1A2F5A), Color(0xFF3E63A8)];
+        return const [Color(0xFF16284F), Color(0xFF34568F)];
       case 'music':
-        return const [Color(0xFF5A2A0C), Color(0xFFB56E25)];
+        return const [Color(0xFF4F2B11), Color(0xFF9B682C)];
       case 'screen':
-        return const [Color(0xFF1B1F2A), Color(0xFF47516B)];
+        return const [Color(0xFF1B1F29), Color(0xFF454E63)];
       case 'games':
-        return const [Color(0xFF144D3E), Color(0xFF2B8A6E)];
+        return const [Color(0xFF134436), Color(0xFF287D64)];
       case 'festivals':
-        return const [Color(0xFF7C1D1D), Color(0xFFC87D28)];
+        return const [Color(0xFF701D1D), Color(0xFFB57228)];
       case 'royal':
-        return const [Color(0xFF4A0E20), Color(0xFFB3892D)];
+        return const [Color(0xFF3F0E1D), Color(0xFF9E7B2B)];
       case 'architecture':
-        return const [Color(0xFF243447), Color(0xFF4E6B8A)];
+        return const [Color(0xFF1F2F42), Color(0xFF466280)];
       case 'food':
-        return const [Color(0xFF5E2F1A), Color(0xFFA86A3B)];
+        return const [Color(0xFF542C19), Color(0xFF996238)];
       case 'sports':
-        return const [Color(0xFF164A2C), Color(0xFF358A52)];
+        return const [Color(0xFF144226), Color(0xFF2F7D4A)];
       case 'civic':
-        return const [Color(0xFF38291E), Color(0xFF7D5C43)];
+        return const [Color(0xFF33261C), Color(0xFF6E533E)];
       case 'etiquette':
-        return const [Color(0xFF26384B), Color(0xFF54728C)];
+        return const [Color(0xFF203242), Color(0xFF4C6880)];
       case 'morals':
-        return const [Color(0xFF14244C), Color(0xFFB58932)];
+        return const [Color(0xFF122142), Color(0xFFA68232)];
       default:
-        return const [Color(0xFF2A2E3B), Color(0xFF4D566E)];
+        return const [Color(0xFF252935), Color(0xFF4A5368)];
     }
   }
 
@@ -215,7 +224,7 @@ class HeritageTheme {
       case 'etiquette':
         return Icons.explore_outlined;
       case 'morals':
-        return Icons.verified_user_outlined;
+        return Icons.auto_awesome_outlined;
       default:
         return Icons.auto_stories_outlined;
     }
@@ -224,15 +233,15 @@ class HeritageTheme {
   static Color nationColor(String nation) {
     switch (nation) {
       case 'Scotland':
-        return const Color(0xFF2E6DB4);
+        return const Color(0xFF245EA8);
       case 'Wales':
-        return const Color(0xFFC82D37);
+        return const Color(0xFFAA2630);
       case 'Northern Ireland':
-        return const Color(0xFF2A8A62);
+        return const Color(0xFF217A54);
       case 'England':
-        return const Color(0xFFD4AF37);
+        return const Color(0xFFB58E30);
       default:
-        return crimsonBright;
+        return burgundy;
     }
   }
 }

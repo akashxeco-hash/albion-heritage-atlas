@@ -1,8 +1,8 @@
 {
   "app": {
-    "name": "Albion Heritage Atlas",
-    "subtitle": "Traditional British & Christian Heritage Across the United Kingdom",
-    "version": "2.0.0",
+    "name": "Midnight White",
+    "subtitle": "British Heritage, Fine Art & Virtue",
+    "version": "3.0.0",
     "nations": [
       "England",
       "Scotland",
@@ -710,7 +710,7 @@
       ],
       "lat": 51.2798,
       "lon": 1.083,
-      "image": "assets/images/cat_literature.jpg"
+      "image": "assets/images/paintings/m14_hardwork.jpg"
     },
     {
       "id": "lit-king-james-bible",
@@ -880,7 +880,7 @@
       ],
       "lat": 51.1328,
       "lon": -0.9888,
-      "image": "assets/images/cat_literature.jpg"
+      "image": "assets/images/paintings/m03_respect.jpg"
     },
     {
       "id": "lit-christmas-carol",
@@ -923,7 +923,7 @@
       ],
       "lat": 51.5194,
       "lon": -0.118,
-      "image": "assets/images/cat_literature.jpg"
+      "image": "assets/images/paintings/m15_family.jpg"
     },
     {
       "id": "lit-burns-poems",
@@ -1345,7 +1345,7 @@
       ],
       "lat": 51.8152,
       "lon": -2.1597,
-      "image": "assets/images/cat_hymns.jpg"
+      "image": "assets/images/paintings/m09_purity.jpg"
     },
     {
       "id": "hym-dear-lord-father",
@@ -1596,7 +1596,7 @@
       ],
       "lat": 52.1112,
       "lon": -2.3257,
-      "image": "assets/images/hero_cathedral.jpg"
+      "image": "assets/images/paintings/art_gainsborough.jpg"
     },
     {
       "id": "mus-vaughan-williams-lark",
@@ -1638,7 +1638,7 @@
       ],
       "lat": 51.1869,
       "lon": -0.351,
-      "image": "assets/images/hero_cathedral.jpg"
+      "image": "assets/images/paintings/art_constable.jpg"
     },
     {
       "id": "mus-gilbert-sullivan",
@@ -1722,7 +1722,7 @@
       ],
       "lat": 51.4993,
       "lon": -0.1273,
-      "image": "assets/images/hero_cathedral.jpg"
+      "image": "assets/images/paintings/art_turner.jpg"
     },
     {
       "id": "mus-britten-war-requiem",
@@ -2765,7 +2765,7 @@
       ],
       "lat": 50.9102,
       "lon": -4.5579,
-      "image": "assets/images/cat_hymns.jpg"
+      "image": "assets/images/paintings/m12_gratitude.jpg"
     },
     {
       "id": "fes-remembrance",
@@ -2934,7 +2934,7 @@
       ],
       "lat": 51.4995,
       "lon": -0.1275,
-      "image": "assets/images/hero_cathedral.jpg"
+      "image": "assets/images/paintings/m13_justice.jpg"
     },
     {
       "id": "roy-christmas-broadcast",
@@ -3142,7 +3142,7 @@
       ],
       "lat": 51.4836,
       "lon": -0.6074,
-      "image": "assets/images/hero_cathedral.jpg"
+      "image": "assets/images/paintings/art_preraph.jpg"
     },
     {
       "id": "roy-swan-upping",
@@ -3227,7 +3227,7 @@
       ],
       "lat": 51.2798,
       "lon": 1.083,
-      "image": "assets/images/hero_cathedral.jpg"
+      "image": "assets/images/paintings/m01_faith.jpg"
     },
     {
       "id": "arc-westminster-abbey",
@@ -3396,7 +3396,7 @@
       ],
       "lat": 51.0649,
       "lon": -1.7975,
-      "image": "assets/images/hero_cathedral.jpg"
+      "image": "assets/images/paintings/m11_patience.jpg"
     },
     {
       "id": "arc-st-pauls",
@@ -3859,7 +3859,7 @@
       ],
       "lat": 50.7184,
       "lon": -3.5339,
-      "image": "assets/images/cat_food.jpg"
+      "image": "assets/images/paintings/m16_manners.jpg"
     },
     {
       "id": "foo-christmas-pudding",
@@ -4797,7 +4797,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/cat_food.jpg"
+      "image": "assets/images/paintings/m16_manners.jpg"
     },
     {
       "id": "eti-correspondence",
@@ -5056,7 +5056,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m01_faith.jpg"
     },
     {
       "id": "mor-02-obedience",
@@ -5092,7 +5092,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m02_obedience.jpg"
     },
     {
       "id": "mor-03-respect",
@@ -5128,7 +5128,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m03_respect.jpg"
     },
     {
       "id": "mor-04-kindness",
@@ -5164,7 +5164,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m04_kindness.jpg"
     },
     {
       "id": "mor-05-honesty",
@@ -5200,7 +5200,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m05_honesty.jpg"
     },
     {
       "id": "mor-06-self-control",
@@ -5236,7 +5236,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m06_selfcontrol.jpg"
     },
     {
       "id": "mor-07-diligence",
@@ -5272,7 +5272,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m07_diligence.jpg"
     },
     {
       "id": "mor-08-modesty",
@@ -5308,7 +5308,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m08_modesty.jpg"
     },
     {
       "id": "mor-09-purity",
@@ -5344,7 +5344,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m09_purity.jpg"
     },
     {
       "id": "mor-10-charity",
@@ -5380,7 +5380,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m10_charity.jpg"
     },
     {
       "id": "mor-11-patience",
@@ -5416,7 +5416,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m11_patience.jpg"
     },
     {
       "id": "mor-12-gratitude",
@@ -5452,7 +5452,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m12_gratitude.jpg"
     },
     {
       "id": "mor-13-justice",
@@ -5488,7 +5488,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m13_justice.jpg"
     },
     {
       "id": "mor-14-hard-work",
@@ -5524,7 +5524,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m14_hardwork.jpg"
     },
     {
       "id": "mor-15-family-duty",
@@ -5560,7 +5560,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m15_family.jpg"
     },
     {
       "id": "mor-16-good-manners",
@@ -5596,7 +5596,7 @@
           "type": "official"
         }
       ],
-      "image": "assets/images/victorian_morals.jpg"
+      "image": "assets/images/paintings/m16_manners.jpg"
     }
   ]
 }

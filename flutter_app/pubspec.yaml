@@ -1,7 +1,7 @@
 name: albion_heritage_atlas
-description: "Albion Heritage Atlas — Traditional British & Christian Heritage reference app for iOS and Android."
+description: "Midnight White — British Heritage, Fine Art & Victorian Morals for iOS and Android."
 publish_to: "none"
-version: 2.0.0+4
+version: 3.0.0+5
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -24,6 +24,7 @@ flutter:
   assets:
     - assets/data/heritage_catalog.json
     - assets/data/uk_subunits.geojson
+    - assets/data/paintings_meta.json
     - assets/images/app_logo.png
     - assets/images/hero_heritage_painting.jpg
     - assets/images/hero_cathedral.jpg
@@ -34,3 +35,4 @@ flutter:
     - assets/images/cat_sports.jpg
     - assets/images/site_iona.jpg
     - assets/images/victorian_morals.jpg
+    - assets/images/paintings/

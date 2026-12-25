@@ -1,10 +1,13 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../models/heritage_item.dart';
 import '../theme/heritage_theme.dart';
+
+/// Connected CARTO Basemaps API key passed via --dart-define=CARTO_API_KEY=...
+const String _cartoApiKey = String.fromEnvironment('CARTO_API_KEY');
 
 class UkMapScreen extends StatefulWidget {
   final HeritageCatalog catalog;
@@ -22,11 +25,11 @@ class UkMapScreen extends StatefulWidget {
   State<UkMapScreen> createState() => _UkMapScreenState();
 }
 
-enum _MapStyle { standard, dark, terrain, offlineGeo }
+enum _MapStyle { positronWhite, voyager, darkMatter, terrain, offlineGeo }
 
 class _UkMapScreenState extends State<UkMapScreen> {
   final MapController _mapCtrl = MapController();
-  _MapStyle _style = _MapStyle.standard;
+  _MapStyle _style = _MapStyle.positronWhite;
   String _nation = 'All';
   String _layer = 'All';
   HeritageItem? _selected;
@@ -63,8 +66,8 @@ class _UkMapScreenState extends State<UkMapScreen> {
 
         final color = _polygonColor(name);
         final border = name == 'Ireland'
-            ? const Color(0xFF475569)
-            : Colors.white.withValues(alpha: 0.72);
+            ? const Color(0xFF94A3B8)
+            : const Color(0xFF334155);
 
         List<List<dynamic>> ringsList = [];
         if (type == 'Polygon') {
@@ -95,15 +98,35 @@ class _UkMapScreenState extends State<UkMapScreen> {
     final active = _nation == 'All' || _nation == name;
     switch (name) {
       case 'England':
-        return HeritageTheme.gold.withValues(alpha: active ? 0.30 : 0.08);
+        return HeritageTheme.gold.withValues(alpha: active ? 0.28 : 0.08);
       case 'Scotland':
-        return const Color(0xFF2E6DB4).withValues(alpha: active ? 0.34 : 0.08);
+        return const Color(0xFF245EA8).withValues(alpha: active ? 0.30 : 0.08);
       case 'Wales':
-        return HeritageTheme.crimson.withValues(alpha: active ? 0.34 : 0.08);
+        return HeritageTheme.crimson.withValues(alpha: active ? 0.30 : 0.08);
       case 'Northern Ireland':
-        return HeritageTheme.emerald.withValues(alpha: active ? 0.34 : 0.08);
+        return HeritageTheme.emerald.withValues(alpha: active ? 0.30 : 0.08);
       default:
-        return const Color(0xFF64748B).withValues(alpha: 0.14);
+        return const Color(0xFFCBD5E1).withValues(alpha: 0.45);
+    }
+  }
+
+  String _cartoUrl(String path) {
+    final q = _cartoApiKey.isNotEmpty ? '?key=$_cartoApiKey' : '';
+    return 'https://basemaps.cartocdn.com/$path/{z}/{x}/{y}.png$q';
+  }
+
+  String _tileUrl() {
+    switch (_style) {
+      case _MapStyle.positronWhite:
+        return _cartoUrl('light_all');
+      case _MapStyle.voyager:
+        return _cartoUrl('rastertiles/voyager');
+      case _MapStyle.darkMatter:
+        return _cartoUrl('dark_all');
+      case _MapStyle.terrain:
+        return 'https://tile.opentopomap.org/{z}/{x}/{y}.png';
+      case _MapStyle.offlineGeo:
+        return _cartoUrl('light_all');
     }
   }
 
@@ -134,6 +157,7 @@ class _UkMapScreenState extends State<UkMapScreen> {
       }).toList();
 
   void _flyToNation(String nation) {
+    HapticFeedback.selectionClick();
     setState(() => _nation = nation);
     switch (nation) {
       case 'Scotland':
@@ -153,44 +177,30 @@ class _UkMapScreenState extends State<UkMapScreen> {
     }
   }
 
-  String _tileUrl() {
-    switch (_style) {
-      case _MapStyle.dark:
-        return 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
-      case _MapStyle.terrain:
-        return 'https://tile.opentopomap.org/{z}/{x}/{y}.png';
-      case _MapStyle.standard:
-      case _MapStyle.offlineGeo:
-        return 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final pins = _pins;
     final sel = _selected;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDarkMap = _style == _MapStyle.darkMatter;
 
     return Stack(
       children: [
-        // Real interactive zoom/pan UK map (OSM/CartoDB tiles + Natural Earth 10m offline coastlines)
         FlutterMap(
           mapController: _mapCtrl,
           options: MapOptions(
             initialCenter: const LatLng(54.40, -2.80),
             initialZoom: 5.3,
             minZoom: 4.5,
-            maxZoom: 17.0,
-            backgroundColor: _style == _MapStyle.offlineGeo
-                ? (isDark ? const Color(0xFF0A1628) : const Color(0xFFD6E6F2))
-                : const Color(0xFF1A2230),
+            maxZoom: 18.0,
+            backgroundColor:
+                isDarkMap ? const Color(0xFF0A0D13) : const Color(0xFFE6EEF4),
           ),
           children: [
             if (_style != _MapStyle.offlineGeo)
               TileLayer(
                 urlTemplate: _tileUrl(),
                 userAgentPackageName: 'uk.albionheritage.albion_heritage_atlas',
-                maxZoom: 18,
+                maxZoom: 19,
               ),
             if (_ukPolygons.isNotEmpty)
               PolygonLayer(
@@ -200,10 +210,10 @@ class _UkMapScreenState extends State<UkMapScreen> {
                         .map((p) => Polygon(
                               points: p.points,
                               color: Colors.transparent,
-                              borderColor: _style == _MapStyle.dark
-                                  ? Colors.white.withValues(alpha: 0.35)
-                                  : Colors.black.withValues(alpha: 0.25),
-                              borderStrokeWidth: 1.2,
+                              borderColor: isDarkMap
+                                  ? Colors.white.withValues(alpha: 0.28)
+                                  : Colors.black.withValues(alpha: 0.20),
+                              borderStrokeWidth: 1.0,
                             ))
                         .toList(),
               ),
@@ -211,23 +221,23 @@ class _UkMapScreenState extends State<UkMapScreen> {
               markers: pins.map((it) {
                 final active = sel?.id == it.id;
                 final col = it.category == 'architecture'
-                    ? HeritageTheme.crimsonBright
+                    ? HeritageTheme.burgundy
                     : HeritageTheme.nationColor(it.nation);
                 return Marker(
                   point: LatLng(it.lat!, it.lon!),
-                  width: active ? 40 : 28,
-                  height: active ? 40 : 28,
+                  width: active ? 42 : 28,
+                  height: active ? 42 : 28,
                   child: GestureDetector(
                     onTap: () {
+                      HapticFeedback.lightImpact();
                       setState(() => _selected = it);
                       _mapCtrl.move(
-                          LatLng(it.lat!, it.lon!),
-                          _mapCtrl.camera.zoom < 7.5
-                              ? 7.5
-                              : _mapCtrl.camera.zoom);
+                        LatLng(it.lat!, it.lon!),
+                        _mapCtrl.camera.zoom < 7.5 ? 7.5 : _mapCtrl.camera.zoom,
+                      );
                     },
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 160),
+                      duration: const Duration(milliseconds: 180),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: col,
@@ -237,14 +247,14 @@ class _UkMapScreenState extends State<UkMapScreen> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.45),
+                            color: Colors.black.withValues(alpha: 0.35),
                             blurRadius: active ? 10 : 4,
                           ),
                         ],
                       ),
                       child: Icon(
                         HeritageTheme.categoryIcon(it.category),
-                        size: active ? 18 : 13,
+                        size: active ? 19 : 13,
                         color: Colors.white,
                       ),
                     ),
@@ -252,10 +262,37 @@ class _UkMapScreenState extends State<UkMapScreen> {
                 );
               }).toList(),
             ),
+            // Visible required CARTO & OpenStreetMap Attribution
+            if (_style != _MapStyle.offlineGeo)
+              Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 86, right: 8),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: isDarkMap
+                          ? Colors.black.withValues(alpha: 0.55)
+                          : Colors.white.withValues(alpha: 0.80),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      _style == _MapStyle.terrain
+                          ? '© OpenTopoMap · © OSM'
+                          : '© CARTO · © OpenStreetMap',
+                      style: TextStyle(
+                        fontSize: 9,
+                        color: isDarkMap ? Colors.white70 : Colors.black54,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
 
-        // Top Floating Controls: Nation pills + Layer chips
+        // Floating Nation & Layer Pills
         Positioned(
           top: 10,
           left: 10,
@@ -277,11 +314,11 @@ class _UkMapScreenState extends State<UkMapScreen> {
                     return Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: Material(
-                        elevation: 3,
+                        elevation: 2,
                         borderRadius: BorderRadius.circular(20),
                         color: active
-                            ? HeritageTheme.crimson
-                            : const Color(0xE8131722),
+                            ? HeritageTheme.midnightInk
+                            : Colors.white.withValues(alpha: 0.94),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(20),
                           onTap: () => _flyToNation(n),
@@ -290,8 +327,10 @@ class _UkMapScreenState extends State<UkMapScreen> {
                                 horizontal: 12, vertical: 7),
                             child: Text(
                               n == 'All' ? 'All UK (${pins.length})' : n,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: active
+                                    ? Colors.white
+                                    : HeritageTheme.midnightInk,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -319,19 +358,26 @@ class _UkMapScreenState extends State<UkMapScreen> {
                     return Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: Material(
-                        elevation: 2,
+                        elevation: 1,
                         borderRadius: BorderRadius.circular(16),
-                        color: active ? Colors.white : const Color(0xD91A1F2B),
+                        color: active
+                            ? HeritageTheme.gold
+                            : Colors.white.withValues(alpha: 0.90),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(16),
-                          onTap: () => setState(() => _layer = l),
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            setState(() => _layer = l);
+                          },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
                             child: Text(
                               l,
                               style: TextStyle(
-                                color: active ? Colors.black : Colors.white70,
+                                color: active
+                                    ? Colors.white
+                                    : HeritageTheme.midnightInk,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -347,36 +393,32 @@ class _UkMapScreenState extends State<UkMapScreen> {
           ),
         ),
 
-        // Right-side Map Style & Zoom Buttons
+        // Map style & zoom buttons
         Positioned(
           right: 10,
-          bottom: sel != null ? 175 : 24,
+          bottom: sel != null ? 168 : 24,
           child: Column(
             children: [
               _floatingMapBtn(
-                Icons.layers_rounded,
-                'Map style',
-                () => _showStylePicker(context),
-              ),
+                  Icons.layers_rounded, 'Map style', () => _showStylePicker()),
               const SizedBox(height: 8),
               _floatingMapBtn(Icons.add, 'Zoom in', () {
                 _mapCtrl.move(_mapCtrl.camera.center,
-                    (_mapCtrl.camera.zoom + 1).clamp(4.5, 17.0));
+                    (_mapCtrl.camera.zoom + 1).clamp(4.5, 18.0));
               }),
               const SizedBox(height: 6),
               _floatingMapBtn(Icons.remove, 'Zoom out', () {
                 _mapCtrl.move(_mapCtrl.camera.center,
-                    (_mapCtrl.camera.zoom - 1).clamp(4.5, 17.0));
+                    (_mapCtrl.camera.zoom - 1).clamp(4.5, 18.0));
               }),
               const SizedBox(height: 6),
-              _floatingMapBtn(Icons.my_location_rounded, 'Reset UK', () {
-                _flyToNation('All');
-              }),
+              _floatingMapBtn(Icons.my_location_rounded, 'Reset UK',
+                  () => _flyToNation('All')),
             ],
           ),
         ),
 
-        // Bottom Rich Photo Inspector Card
+        // Bottom Rich Photo Sheet
         if (sel != null)
           Positioned(
             left: 10,
@@ -384,21 +426,21 @@ class _UkMapScreenState extends State<UkMapScreen> {
             bottom: 10,
             child: Material(
               elevation: 10,
-              borderRadius: BorderRadius.circular(18),
-              color: const Color(0xF5141821),
+              borderRadius: BorderRadius.circular(20),
+              color: Colors.white,
               child: InkWell(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(20),
                 onTap: () => widget.onOpenItem(sel),
                 child: Padding(
                   padding: const EdgeInsets.all(10),
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                         child: Image.asset(
                           sel.image,
                           width: 92,
-                          height: 112,
+                          height: 108,
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -409,11 +451,12 @@ class _UkMapScreenState extends State<UkMapScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              '${sel.nation} · ${sel.county}',
+                              '${sel.nation.toUpperCase()} · ${sel.county.toUpperCase()}',
                               style: const TextStyle(
                                 color: HeritageTheme.gold,
-                                fontSize: 11,
+                                fontSize: 10,
                                 fontWeight: FontWeight.w700,
+                                letterSpacing: 1.0,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -423,7 +466,7 @@ class _UkMapScreenState extends State<UkMapScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontFamily: 'Georgia',
-                                color: Colors.white,
+                                color: HeritageTheme.midnightInk,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                                 height: 1.15,
@@ -435,7 +478,7 @@ class _UkMapScreenState extends State<UkMapScreen> {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: Colors.white70,
+                                color: HeritageTheme.slateMuted,
                                 fontSize: 11,
                               ),
                             ),
@@ -446,16 +489,16 @@ class _UkMapScreenState extends State<UkMapScreen> {
                                 Text(
                                   '${sel.lat?.toStringAsFixed(3)}°N, ${sel.lon?.toStringAsFixed(3)}°E',
                                   style: const TextStyle(
-                                    color: Colors.white54,
+                                    color: Colors.black45,
                                     fontSize: 10,
                                   ),
                                 ),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 4),
+                                      horizontal: 11, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: HeritageTheme.crimson,
-                                    borderRadius: BorderRadius.circular(12),
+                                    color: HeritageTheme.midnightInk,
+                                    borderRadius: BorderRadius.circular(14),
                                   ),
                                   child: const Text(
                                     'Open →',
@@ -485,16 +528,16 @@ class _UkMapScreenState extends State<UkMapScreen> {
     return Material(
       elevation: 4,
       shape: const CircleBorder(),
-      color: const Color(0xE8131722),
+      color: Colors.white.withValues(alpha: 0.95),
       child: IconButton(
         tooltip: tip,
         onPressed: onTap,
-        icon: Icon(icon, color: Colors.white, size: 20),
+        icon: Icon(icon, color: HeritageTheme.midnightInk, size: 20),
       ),
     );
   }
 
-  void _showStylePicker(BuildContext context) {
+  void _showStylePicker() {
     showModalBottomSheet(
       context: context,
       builder: (_) => SafeArea(
@@ -505,23 +548,28 @@ class _UkMapScreenState extends State<UkMapScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Map Layer Style',
+                'CARTO Atlas Layer Style',
                 style: TextStyle(
                     fontFamily: 'Georgia',
                     fontSize: 18,
                     fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               ...const [
                 [
-                  _MapStyle.standard,
-                  'Voyager Atlas',
-                  'Clean crisp road & coastline map (CartoDB)'
+                  _MapStyle.positronWhite,
+                  'Positron White',
+                  'Clean gallery white atlas (CARTO API)'
                 ],
                 [
-                  _MapStyle.dark,
-                  'Dark Heritage',
-                  'Obsidian night atlas matching cinema theme'
+                  _MapStyle.voyager,
+                  'Voyager Classic',
+                  'Detailed roads, towns & labels (CARTO API)'
+                ],
+                [
+                  _MapStyle.darkMatter,
+                  'Midnight Atlas',
+                  'Deep obsidian night map (CARTO API)'
                 ],
                 [
                   _MapStyle.terrain,
@@ -531,7 +579,7 @@ class _UkMapScreenState extends State<UkMapScreen> {
                 [
                   _MapStyle.offlineGeo,
                   'Offline Coastline',
-                  'Real Natural Earth 10m GeoJSON (zero data)'
+                  'Real Natural Earth 10m UK GeoJSON (zero data)'
                 ],
               ].map((row) {
                 final st = row[0] as _MapStyle;

@@ -1,12 +1,12 @@
-# Albion Heritage Atlas
+# Midnight White
 
-A comprehensive reference app exploring **traditional British and Christian heritage** across **England, Scotland, Wales, and Northern Ireland**, including a dedicated **Victorian Morals** section featuring all 16 classic virtues.
+A prestige gallery & reference app exploring **traditional British and Christian heritage, fine art paintings, and the 16 Victorian Morals** across **England, Scotland, Wales, and Northern Ireland**.
 
 ## Download Android APK
 
 Get the latest properly signed release APK directly from **[GitHub Releases](https://github.com/akashxeco-hash/albion-heritage-atlas/releases/latest)**:
-- **`albion-heritage-atlas-v2.0.0-arm64.apk`** — recommended for modern Android phones (smaller download)
-- **`albion-heritage-atlas-v2.0.0.apk`** — universal APK (all Android architectures)
+- **`midnight-white-v3.0.0-arm64.apk`** — recommended for modern Android phones (smaller download)
+- **`midnight-white-v3.0.0.apk`** — universal APK (all Android architectures)
 
 ## What's Inside
 
